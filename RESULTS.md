@@ -2,7 +2,7 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
-## 2026-12-01 · T6 dilation + T7 coverage checkpoints · truck (+4 scenes) · `configs/protocol_v1.yaml` · commit (pending)
+## 2026-12-01 · T6 dilation + T7 coverage checkpoints · truck (+4 scenes) · `configs/protocol_v1.yaml` · commit e2fa1b3
 - T6 (seen, L1+ 1,068,450 vs L1− 1,462,379): median shift volume +0.728 dec [+0.721, +0.734], scale_max +0.209, anisotropy −0.010, planarity −0.033. Truck fits the dilation pattern; anisotropy moves on the other 4 scenes (leakage). Correlational; depth not controlled. Report `out/reports/T6_dilation.md`, figure `out/figures/3_dilation.png`.
 - T7: 197,473 of 2,541,226 (7.77 %) seen by < 3 of 40 views (other scenes 10.98–23.19 %); ≥ 10 views but parallax < 5°: 1,642 of 1,317,986 (0.12 %), 0 elsewhere. Report `out/reports/T7_coverage.md`, figure `out/figures/4_coverage.png`.
 - Truck re-run with `--canonical` reproduced the 52cab86 stdout and CSVs byte for byte. L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop).
