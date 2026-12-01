@@ -14,7 +14,11 @@ needle-like Gaussians that distance to verified geometry cannot place.
 for later human inspection. They are NOT classified here (AGENTS.md §2).
 
 Usage:
-    python src/t5_needles.py --config configs/T1_<scene>.yaml
+    python src/t5_needles.py --config configs/T1_<scene>.yaml [--fig-also PATH]
+
+--fig-also writes the same figure to a second path (used for the AGENTS.md
+T5 checkpoint figure out/figures/2_needle_split.png, from truck). The sample
+table is also written as markdown (<scene>_T5_sample.md) for the report.
 """
 
 import argparse
@@ -41,6 +45,7 @@ SAMPLE_COLS = ["gaussian_id", "x", "y", "z", "opacity", "scale_max", "scale_min"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
+    ap.add_argument("--fig-also", default=None)
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     T = yaml.safe_load(open(PROTOCOL))["needles_T5"]
@@ -101,6 +106,14 @@ def main():
     samp = pool.sample(n=k, random_state=T["sample_seed"])[SAMPLE_COLS]
     samp.insert(0, "scene", scene)
     samp.to_csv(f"out/reports/protocol_v1/{scene}_T5_sample.csv", index=False)
+    with open(f"out/reports/protocol_v1/{scene}_T5_sample.md", "w") as fh:
+        cols = SAMPLE_COLS
+        fh.write("| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n")
+        for r in samp.itertuples(index=False):
+            v = r._asdict()
+            fh.write("| " + " | ".join(
+                str(v[c]) if c in ("gaussian_id", "view_count") else f"{v[c]:.4g}"
+                for c in cols) + " |\n")
     print(f"  sample: {k} ambiguous Gaussians -> out/reports/protocol_v1/{scene}_T5_sample.csv "
           f"(not classified)")
 
@@ -121,6 +134,8 @@ def main():
     ax.legend(frameon=False, fontsize=9, markerscale=4, loc="upper left")
     fig.tight_layout()
     fig.savefig(f"out/figures/protocol_v1/{scene}_2_needle_split.png", dpi=DPI)
+    if args.fig_also:
+        fig.savefig(args.fig_also, dpi=DPI)
     plt.close(fig)
 
 
