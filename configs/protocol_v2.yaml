@@ -1,0 +1,158 @@
+# Evaluation protocol v2 — cluster-level, label-free evidence
+#
+# Status: DRAFT 2026-12-01. NOT approved. No v2 number has been computed.
+# Needs: researcher sign-off, then professor review. Items marked
+# `status: gated` need a decision before they may run (see `open_decisions`).
+# Once signed, nothing below changes; later changes go to `changes` with old
+# value, new value, reason, and both results re-reported (AGENTS.md §1.2).
+#
+# What changes from v1 (configs/protocol_v1.yaml, frozen, unchanged):
+#   - Unit of evidence: groups of Gaussians (clusters), not single Gaussians.
+#     Labels stay per primitive: every member inherits its cluster's evidence
+#     (AGENTS.md §0 premise kept).
+#   - Evidence must be label-free and general: computed only from what every
+#     3DGS scene carries (Gaussians, cameras, images). No per-scene annotation,
+#     no human gold set, no trained classifier.
+#   - Labels are used ONLY to evaluate, never to build or tune a score.
+# What does not change: scenes, inputs, v1 features, no GPU / training /
+# rendering, depth-stratified AUC, stability rule.
+
+version: 2
+draft_date: 2026-12-01
+supersedes: none            # v1 stays frozen; v2 is reported alongside it
+
+scenes:                     # same five; no new downloads
+  truck:    {dataset: tandt,        role: development, laser: true}
+  bicycle:  {dataset: mipnerf360,   laser: false}
+  garden:   {dataset: mipnerf360,   laser: false}
+  room:     {dataset: mipnerf360,   laser: false}
+  playroom: {dataset: deepblending, laser: false}
+
+inputs:
+  same_as: protocol_v1.inputs  # pre-trained model, COLMAP sparse/0, training resolution,
+                               # eval_holdout 8, max_views 40 (same views as v1)
+  per_gaussian_features: out/features/<scene>.parquet + <scene>_extra.parquet (v1, reused as is)
+
+# ---------------------------------------------------------------- clustering
+# A floater is a group suspended in free space; real surfaces form large
+# connected sheets. So: build a neighbour graph on Gaussian centres and take
+# connected components. Large components = scene surfaces; small detached
+# components = candidates.
+clustering:
+  points: gaussian_centres            # all Gaussians, no opacity filter
+  graph: knn_radius                   # edge i-j if j is among i's k nearest
+  knn_k: 8                            #   neighbours AND within link radius
+                                      #   (k = v1 knn_k; bounded memory, no N^2)
+  symmetric: true                     # an edge from either side links both
+  link_spacing_mult: 1.0              # PRIMARY radius = 1.0 x median COLMAP
+                                      #   spacing (= v1 human_review link rule)
+  sensitivity_link_mults: [0.5, 2.0]  # also run, ALL reported in full; the
+                                      #   primary is fixed now and never swapped
+  main_component: largest             # the single largest component = "main
+                                      #   surface"; every other component is a
+                                      #   candidate cluster
+  min_cluster_size: 1                 # singletons are clusters too (count reported)
+  # Scale note: the median COLMAP spacing is the only scene statistic used;
+  # no metric distance appears anywhere (AGENTS.md §7).
+
+# ---------------------------------------------------------------- cluster evidence
+# All label-free. Directions ("artefact if") fixed now, before any v2 run.
+# Members inherit their cluster's value; the main component's members keep
+# their per-Gaussian v1 value for comparison (they are not scored as clusters).
+cluster_features:
+  n_members:                {direction: low}    # small groups detach more easily
+  extent:                   {direction: none}   # max PCA std of member centres, in
+                                                #   spacing units; descriptive only
+  opacity_mass:             {direction: none}   # sum of member opacity; descriptive
+  union_view_frac:          {direction: low}    # share of the 40 views that see ANY member
+  union_max_parallax_deg:   {direction: low}    # widest pair among views seeing any member
+  union_angular_spread:     {direction: low}    # 1 - |mean unit direction| over those views
+  detachment:               {direction: high}   # min distance from the cluster to the main
+                                                #   component, in spacing units (>= link
+                                                #   radius by construction)
+  linearity:                {direction: none}   # (l1 - l2) / l1 of member PCA; DESCRIPTIVE
+                                                #   ONLY: never used to separate wires from
+                                                #   needles (AGENTS.md §2)
+  # Not a feature: no combination or weighting of the above is learned.
+  combined_score: {status: open}                # see open_decisions.combined_score
+
+# Gated evidence: designed now, runs only after the decision it depends on.
+gated_evidence:
+  occlusion_visibility:
+    status: gated                     # open_decisions.zbuffer
+    what: per-view visibility with a depth test against the main component,
+          so "seen" excludes members hidden behind surfaces
+  in_front_of_surface:
+    status: gated                     # open_decisions.zbuffer
+    what: share of seeing views in which the cluster lies between the camera
+          and the main surface along the ray (the floater geometry)
+  heldout_view_consistency:
+    status: gated                     # needs occlusion first: v1 photo-consistency
+                                      # without occlusion failed its positive
+                                      # control (out/reports/photo_consistency_matched.md)
+    what: colour of the cluster projected into the eval_holdout views vs the
+          training views that see it
+  vlm_review:
+    status: gated                     # open_decisions.vlm
+    what: a vision-language model judges top-ranked clusters overlaid on
+          wide-baseline training photos (v1 human_review view_selection),
+          in place of the researcher; outputs recorded verbatim
+
+# ---------------------------------------------------------------- evaluation
+# Labels evaluate; they never enter a feature or a threshold.
+evaluation:
+  primary_label: L2_laser_truck       # independent of COLMAP; truck crop only
+  l2_variants: [raw, wire_excluded]   # wire_excluded = v1 decision (2,103 Gaussians
+                                      #   on the RANSAC line, configs/layer_split.yaml)
+  secondary_label: L1_colmap          # all 5 scenes; weak, restate its failure
+                                      #   modes in every report (v1 label section)
+  per_gaussian:                       # comparable to v1 numbers
+    auc: mann_whitney_tie_aware
+    exclude_unseen: true
+    depth_strata: same_as protocol_v1.evaluation.depth_strata
+    suspicious_auc: 0.98
+  baseline: [view_frac, isolation]    # the two stable v1 features; v2 is an
+                                      #   improvement only if a cluster feature
+                                      #   beats BOTH, within depth, on the same
+                                      #   label and the same Gaussians
+  cluster_level:                      # descriptive, per scene
+    report:
+      - share of Gaussians in the main component
+      - number and size distribution of candidate clusters
+      - share of L2+ (truck) and L1+ Gaussians inside candidate clusters
+      - share of candidate-cluster Gaussians that are L2+ / L1+
+  stability_rule: same_as protocol_v1.evaluation.stability_rule
+  sensitivity: every number for every link multiplier, no selection
+
+# ---------------------------------------------------------------- open decisions
+open_decisions:
+  premise_unit:
+    question: AGENTS.md §0 frames evidence per primitive. v2 keeps labels per
+      primitive but takes evidence from the cluster. Does the professor accept
+      this as within scope?
+    owner: professor
+  zbuffer:
+    question: does a CPU depth test (z-buffer of Gaussian centres per view,
+      no colour, no image formation) count as "rendering" under AGENTS.md §1.5?
+    unlocks: occlusion_visibility, in_front_of_surface, heldout_view_consistency
+    owner: professor
+  vlm:
+    question: may a vision-language model inspect clusters (new external API
+      dependency, AGENTS.md §8)? It would replace human review in the agent.
+    owner: professor
+  combined_score:
+    question: report cluster features only one by one (as v1), or also a
+      pre-registered, untrained rank average of features with fixed directions?
+      A learned combination is excluded either way (AGENTS.md §0).
+    proposal: one by one only, for v2
+    owner: researcher
+  main_component_rule:
+    question: one largest component as "main surface", or all components above
+      a size fixed now? Scenes with disconnected real objects (garden table,
+      bicycle) may split into several large components.
+    proposal: largest only for the primary run; report the size of the 2nd-5th
+      components so the effect is visible
+    owner: researcher
+
+# ---------------------------------------------------------------- change log
+changes: []
