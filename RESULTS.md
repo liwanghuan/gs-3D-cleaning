@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-01 · T6 dilation + T7 coverage checkpoints · truck (+4 scenes) · `configs/protocol_v1.yaml` · commit (pending)
+- T6 (seen, L1+ 1,068,450 vs L1− 1,462,379): median shift volume +0.728 dec [+0.721, +0.734], scale_max +0.209, anisotropy −0.010, planarity −0.033. Truck fits the dilation pattern; anisotropy moves on the other 4 scenes (leakage). Correlational; depth not controlled. Report `out/reports/T6_dilation.md`, figure `out/figures/3_dilation.png`.
+- T7: 197,473 of 2,541,226 (7.77 %) seen by < 3 of 40 views (other scenes 10.98–23.19 %); ≥ 10 views but parallax < 5°: 1,642 of 1,317,986 (0.12 %), 0 elsewhere. Report `out/reports/T7_coverage.md`, figure `out/figures/4_coverage.png`.
+- Truck re-run with `--canonical` reproduced the 52cab86 stdout and CSVs byte for byte. L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop).
+
 ## 2026-12-01 · T5 needles checkpoint · truck (+4 scenes) · `configs/protocol_v1.yaml` `needles_T5` · commit 2879582
 - Option B (near ≤ 1 × spacing, far > 20 × = L1+). Truck: top 2 % by anisotropy n = 50,825 (≥ 4.77e4); near 312 (0.61 %), **ambiguous 18,470 (36.34 %)**, far 32,043 (63.05 %). Other scenes ambiguous 56.67–78.78 %. Report: `out/reports/T5_needles.md`, figure `out/figures/2_needle_split.png`.
 - The share depends on the fixed 1×–20× band; "far" equals the label by construction; the subset is mostly near-transparent (median opacity 0.023–0.035 on truck). L1 is high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop) and misses the real overhead wire.

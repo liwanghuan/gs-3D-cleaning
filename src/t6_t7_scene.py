@@ -15,7 +15,10 @@ Figures go to out/figures/protocol_v1/<scene>_{3_dilation,4_coverage}.png
 at 7.4 x 4.3 in, 200 dpi.
 
 Usage:
-    python src/t6_t7_scene.py --config configs/T1_<scene>.yaml
+    python src/t6_t7_scene.py --config configs/T1_<scene>.yaml [--canonical]
+
+--canonical also writes the figures to out/figures/3_dilation.png and
+out/figures/4_coverage.png (the AGENTS.md T6/T7 checkpoint paths; truck).
 """
 
 import argparse
@@ -47,6 +50,7 @@ def boot_median_shift(a, b, n, rng, ci):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
+    ap.add_argument("--canonical", action="store_true")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(args.config))
     P = yaml.safe_load(open(PROTOCOL))
@@ -102,6 +106,8 @@ def main():
     ax.legend(frameon=False, fontsize=10)
     fig.tight_layout()
     fig.savefig(f"out/figures/protocol_v1/{scene}_3_dilation.png", dpi=DPI)
+    if args.canonical:
+        fig.savefig("out/figures/3_dilation.png", dpi=DPI)
     plt.close(fig)
 
     # ---------------- T7
@@ -147,6 +153,8 @@ def main():
     a2.set_xlabel("max parallax angle (deg)"); a2.set_ylabel("Gaussians")
     fig.tight_layout()
     fig.savefig(f"out/figures/protocol_v1/{scene}_4_coverage.png", dpi=DPI)
+    if args.canonical:
+        fig.savefig("out/figures/4_coverage.png", dpi=DPI)
     plt.close(fig)
 
 
