@@ -65,14 +65,14 @@ Figure: `out/figures/2_needle_split.png` (7.4 × 4.3 in, 200 dpi), a copy of `ou
 | 2410678 | 8.298 | -3.044 | 5.657 | 0.06041 | 0.05216 | 9.101e-07 | 5.725e+04 | 0.001404 | 3.477e-12 | 3.099 | 0.228 | 7 | 0.1472 | 13.04 | 26.94 |
 
 Directly from the table, as a description, not a classification:
-- 16 of the 20 have x between 8.3 and 12.5. In those rows view_count is 7–14 and max parallax is 22–32°.
+- 16 of the 20 have x between 8.3 and 12.5. In those rows view_count is 7–14 and max parallax is 21.8–31.7°.
 - 3 of the 20 have opacity above 0.3.
 
 N = 20 is a sample for a human to look at. It does not estimate the spatial distribution of the ambiguous band.
 
 ## What this does and does not show
 - **The headline depends on the band.** 36.34 % (truck) is the share between 1× and 20× spacing. Those bounds come from two thresholds already in the protocol (the T3 near-init radius and the L1 τ). They were not chosen from the T5 data, but a different, equally defensible band would give a different number. The fraction measures how much of the most anisotropic set lies in that gap, not some intrinsic "needle ambiguity" of the scene.
-- **"Far" is the label, by construction.** The 63.05 % far share is the L1+ rate inside the subset, so it is not independent evidence that these Gaussians are artefacts. **The reference label is weak supervision, not ground truth.** L1 is high-precision / low-recall: on truck, scored against the laser scan, L1 has precision 97.6 % and recall 35.2 % (`out/reports/L2_scan_label.md`). On this scene it fails in two specific ways:
+- **"Far" is the label, by construction.** The 63.05 % far share is the L1+ rate inside the subset, so it is not independent evidence that these Gaussians are artefacts. **The reference label is weak supervision, not ground truth.** L1 is high-precision / low-recall: on truck, scored against the laser scan inside the official crop, L1 has precision 97.57 % and recall 35.23 % (`out/reports/L2_scan_label.md`). On this scene it fails in two specific ways:
   - Real thin structures get no COLMAP points and land in "far". The human-confirmed overhead electric wire (2,103 Gaussians; see `out/reports/T4_floaters_wire_excluded.md`) is L2-positive, i.e. unsupported, although it is real.
   - COLMAP density follows texture, so real but weakly textured surface is pushed outwards in distance. That inflates both the ambiguous and the far bands.
 - **"Near" is not "real".** A Gaussian within one spacing of a sparse point can still be a needle artefact lying along a real surface. Distance cannot tell.

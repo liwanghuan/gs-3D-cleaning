@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-01 · T5 needles checkpoint · truck (+4 scenes) · `configs/protocol_v1.yaml` `needles_T5` · commit 2879582
+- Option B (near ≤ 1 × spacing, far > 20 × = L1+). Truck: top 2 % by anisotropy n = 50,825 (≥ 4.77e4); near 312 (0.61 %), **ambiguous 18,470 (36.34 %)**, far 32,043 (63.05 %). Other scenes ambiguous 56.67–78.78 %. Report: `out/reports/T5_needles.md`, figure `out/figures/2_needle_split.png`.
+- The share depends on the fixed 1×–20× band; "far" equals the label by construction; the subset is mostly near-transparent (median opacity 0.023–0.035 on truck). L1 is high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop) and misses the real overhead wire.
+- 20 ambiguous Gaussians per scene dumped unclassified for human review (16 of truck's 20 lie at x 8.3–12.5). Re-run reproduced the 52cab86 outputs byte for byte.
+
 ## 2026-11-24 · T8 cross-scene, protocol v1 · truck, bicycle, garden, room, playroom · `configs/protocol_v1.yaml` · commit 52cab86
 - One frozen pipeline (signed off before download) on 5 scenes vs L1. Within-depth AUC range: view_frac 0.690–0.845 and isolation 0.587–0.715 stable on 5/5; contrib_ratio 0.271–0.437 and F2 0.248–0.428 inverted on 5/5; max_parallax (4/5), opacity (3/5), sh_rest_ratio (1/5) not stable. Report: `out/reports/T8_cross_scene.md`.
 - F1 is stable but is view_count re-expressed (Spearman −0.69 to −0.98); isolation is the only stable signal nearly independent of view_count (|ρ| ≤ 0.41). Garden's AUC > 0.98 stratum is a shared cause (positives outside the camera ring, seen by ≤ 2 views), reported not removed.
