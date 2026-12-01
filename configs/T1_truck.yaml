@@ -31,8 +31,8 @@ projection:
 # so only they count as evidence. 0 = use every view.
 eval_holdout: 8
 
-# used by make_plots.py / T5; inherited from the starting script, fixed before T5 runs
-needle:
-  top_pct: 2.0               # top 2% by anisotropy
-  band_lo_pct: 35            # ambiguous band = 35th..65th percentile of
-  band_hi_pct: 65            #   dist_to_reference within the top-2% subset
+# T5 needle split is NOT read from here any more. The original band
+# (35th-65th percentile of dist_to_reference within the top-2% subset) fixed
+# the ambiguous fraction at ~30% by construction. Since 2026-11-24 T5 uses
+# configs/protocol_v1.yaml `needles_T5` (near <= 1 x median COLMAP spacing,
+# far > 20 x), implemented in src/t5_needles.py.

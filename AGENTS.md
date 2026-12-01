@@ -202,11 +202,21 @@ begins. Do not batch them.
 
 ### T5 — Needles
 
-> Take the top 2% by `anisotropy`. Split by `dist_to_reference` into clearly
-> near, clearly far, and an ambiguous middle band whose percentile bounds are
-> fixed in the config — not chosen after looking at the plot.
+> Take the top 2% by `anisotropy` (over all Gaussians of the scene). Split by
+> `dist_to_reference` into clearly near, clearly far, and an ambiguous middle
+> band. The bounds are **multiples of the scene's median reference-point
+> spacing**, fixed in the config — not chosen after looking at the plot:
+> near ≤ 1 × spacing (the T3 near-init radius), far > 20 × spacing (the
+> `unsupported` threshold, so "far" equals the label), ambiguous in between.
 >
-> Report the ambiguous fraction with N. This is the headline number: the
+> Do **not** set the bounds as percentiles of distance *within the top-2%
+> subset*: that fixes the ambiguous fraction at (hi − lo)% by construction
+> (e.g. 35th–65th → 30% on every scene), so it measures nothing.
+> (Changed 2026-11-24, researcher's decision; logged in
+> `configs/protocol_v1.yaml` `changes`.)
+>
+> Report the ambiguous fraction with N, and state that it depends on the
+> band width the config fixed. This is the headline number: the
 > empirical size of the problem geometry cannot solve.
 >
 > Then sample 20 Gaussians from the ambiguous band and dump their raw attributes
@@ -214,7 +224,9 @@ begins. Do not batch them.
 > yourself** — see §2.
 >
 > **Checkpoint:** `out/figures/2_needle_split.png` and `out/reports/T5_needles.md`
-> with the fraction, N, and the sample table.
+> with the fraction, N, and the sample table. (Protocol v1 implementation:
+> `src/t5_needles.py`; per-scene figures `out/figures/protocol_v1/<scene>_2_needle_split.png`,
+> results in `out/reports/T8_cross_scene.md`.)
 
 ### T6 — Dilation
 

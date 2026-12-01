@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Make the four week-1 result figures from the feature table.
+Make the week-1 result figures (1, 3, 4) from the feature table.
 
 Every figure is saved at exactly 7.4 x 4.3 inches, which is the size of the
 image frame on the result slides, so you can drop the PNG straight in with no
@@ -9,7 +9,9 @@ across slides).
 
     python src/make_plots.py --config configs/T1_truck.yaml --out out/figures
 
-Thresholds (needle top-%, ambiguous band percentiles) come from the config.
+The needle split (figure 2) is no longer made here: its percentile band
+within the top-2% subset fixed the ambiguous fraction by construction. T5 is
+src/t5_needles.py, with bounds from configs/protocol_v1.yaml `needles_T5`.
 
 No GPU, no sklearn. ROC is computed directly.
 """
@@ -88,40 +90,6 @@ def plot_floater_roc(df, path):
     print(f"  {path}")
 
 
-def plot_needle_split(df, path, top_pct, band_lo_pct, band_hi_pct):
-    """The experiment that sizes the semantic problem: among the most
-    anisotropic Gaussians, how many sit on verified surface (real thin
-    structure) versus far from it (artefact)?"""
-    thr = np.percentile(df["anisotropy"], 100 - top_pct)
-    sub = df[df["anisotropy"] >= thr]
-
-    d = np.maximum(sub["dist_to_reference"].values, 1e-4)
-    a = sub["anisotropy"].values
-
-    # the band where distance alone cannot decide
-    lo, hi = np.percentile(d, band_lo_pct), np.percentile(d, band_hi_pct)
-    ambiguous = ((d > lo) & (d < hi)).mean() * 100
-
-    fig, ax = plt.subplots(figsize=FIGSIZE, dpi=DPI)
-    ax.axvspan(lo, hi, color=RULE, alpha=0.35, zorder=0)
-    near, far = d <= lo, d >= hi
-    mid = ~near & ~far
-    ax.scatter(d[near], a[near], s=4, c=VERIF, alpha=0.45, lw=0, label="on verified surface")
-    ax.scatter(d[far],  a[far],  s=4, c=ACCENT, alpha=0.45, lw=0, label="far from any surface")
-    ax.scatter(d[mid],  a[mid],  s=4, c=MUTED,  alpha=0.35, lw=0, label=f"ambiguous ({ambiguous:.0f}%)")
-
-    ax.set_xscale("log"); ax.set_yscale("log")
-    ax.set_xlabel("distance to nearest reference point  (scene units, log)")
-    ax.set_ylabel("anisotropy  $s_{max}/s_{min}$  (log)")
-    ax.set_title(f"top {top_pct:g}% most anisotropic Gaussians", fontsize=11, color=MUTED, loc="left")
-    ax.legend(frameon=False, fontsize=9.5, markerscale=2.5, loc="upper right")
-    fig.tight_layout()
-    fig.savefig(path, dpi=DPI)
-    plt.close(fig)
-    print(f"  {path}   ambiguous fraction = {ambiguous:.1f}%")
-    return ambiguous
-
-
 def plot_dilation(df, path):
     """CPU version: dilated Gaussians should be both large and unsupported.
     Compare the volume distributions of the two label groups."""
@@ -186,13 +154,10 @@ def main():
     print(f"{len(df):,} Gaussians, {df.unsupported.mean()*100:.1f}% unsupported\n")
 
     plot_floater_roc(df,   os.path.join(args.out, "1_floater_roc.png"))
-    nc = cfg["needle"]
-    plot_needle_split(df,  os.path.join(args.out, "2_needle_split.png"),
-                      nc["top_pct"], nc["band_lo_pct"], nc["band_hi_pct"])
     plot_dilation(df,      os.path.join(args.out, "3_dilation.png"))
     plot_coverage(df,      os.path.join(args.out, "4_coverage.png"))
 
-    print(f"\nfour PNGs at {FIGSIZE[0]}x{FIGSIZE[1]} in @ {DPI} dpi — "
+    print(f"\nthree PNGs at {FIGSIZE[0]}x{FIGSIZE[1]} in @ {DPI} dpi — "
           f"drop straight onto the slide frames, no resizing")
 
 

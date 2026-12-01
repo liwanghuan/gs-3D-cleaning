@@ -16,10 +16,6 @@ projection:
   train_max_width: 1297
   train_height: 840
 eval_holdout: 8
-needle:
-  top_pct: 2.0
-  band_lo_pct: 35
-  band_hi_pct: 65
 model_cameras_json:
   n: 185
   width: 5187

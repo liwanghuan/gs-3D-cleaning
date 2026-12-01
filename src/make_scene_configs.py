@@ -3,7 +3,8 @@
 Write configs/T1_<scene>.yaml for each multi-scene scene from the frozen
 protocol (configs/protocol_v1.yaml). Nothing is chosen here:
 
-  - feature constants, knn_k, label multiplier, needle band: copied from the protocol
+  - feature constants, knn_k, label multiplier: copied from the protocol
+    (the T5 needle band is read from the protocol by src/t5_needles.py)
   - training size: configs/train_image_sizes.yaml (pixel size of the images
     cfg_args names; cameras.json holds the COLMAP size, see protocol `changes`)
   - eval split: read from the model's cfg_args (eval=True -> every 8th held out)
@@ -30,7 +31,7 @@ PATHS = {
 
 def main():
     P = yaml.safe_load(open(PROTOCOL))
-    f, lab, nd = P["features"], P["label"], P["needles_T5"]
+    f, lab = P["features"], P["label"]
 
     truck = yaml.safe_load(open("configs/T1_truck.yaml"))
     assert truck["knn_k"] == f["knn_k"]
@@ -68,8 +69,6 @@ def main():
             "projection": dict(f["projection"], train_max_width=sz["width"],
                                train_height=sz["height"]),
             "eval_holdout": P["inputs"]["eval_holdout"] if ev else 0,
-            "needle": {"top_pct": nd["top_pct"], "band_lo_pct": nd["band_lo_pct"],
-                       "band_hi_pct": nd["band_hi_pct"]},
             "model_cameras_json": {"n": len(cj), "width": widths[0], "height": heights},
             "model_cfg_args": {"eval": ev, "images": images, "resolution": int(res)},
         }
