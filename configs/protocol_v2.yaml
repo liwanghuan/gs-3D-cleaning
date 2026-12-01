@@ -123,6 +123,58 @@ evaluation:
       - share of candidate-cluster Gaussians that are L2+ / L1+
   stability_rule: same_as protocol_v1.evaluation.stability_rule
   sensitivity: every number for every link multiplier, no selection
+  external_references: see external_references below (L2 is its first entry)
+
+# ---------------------------------------------------------------- external references
+# Pluggable, independent references for EVALUATION ONLY. Any geometry that does
+# not come from the training photos (laser scan, terrestrial laser scan, points
+# sampled from BIM surfaces) plugs in through the same interface and is scored
+# with the same metrics as L2. A reference never feeds a feature, a threshold
+# or the clustering (the v2 core stays general: Gaussians, cameras, images).
+external_references:
+  interface:
+    geometry: point set in metres (scan points, or points sampled on model surfaces)
+    registration:
+      # Into the 3DGS / COLMAP frame. Never a guessed transform (AGENTS.md T2 check 5).
+      allowed: [camera_fit, control_points, icp_refinement_after_either]
+      report: [residual_rms, residual_max, independent_check]
+      accept_rule: fixed in the reference's own config BEFORE the label is computed
+    threshold:
+      # Same physical distance as L1, as L2 did: tau_ref = L1 tau (scene units)
+      # x registration scale. No reference gets its own tuned tau.
+      rule: l1_tau_times_registration_scale
+    scope:
+      # Only Gaussians inside the reference's coverage get a label; outside it
+      # the label is missing (NA), never 0.
+      coverage: explicit_region_or_crop
+    output: per-Gaussian label unsupported_<name> in {0, 1, NA}; per-cluster share of positives
+    report_per_reference: same per_gaussian and cluster_level metrics as the primary label,
+                          plus coverage share of Gaussians and depth deciles covered
+  references:
+    L2_truck_laser:
+      status: active                       # v1, configs/L2_scan_label.yaml + align_truck.yaml
+      kind: laser_scan
+      scenes: [truck]
+      tau_scan_m: 0.289                    # = 0.22589 x 1.280941 (v1 derivation)
+      scope: official_crop
+      variants: [raw, wire_excluded]
+    tls_scan:
+      status: gated                        # open_decisions.new_scenes_compute
+      kind: terrestrial_laser_scan         # as-built geometry; the preferred BIM companion
+    bim_surface:
+      status: gated                        # open_decisions.new_scenes_compute
+      kind: points_sampled_on_bim_surfaces
+      caveat: >
+        As-designed, not as-built. A cluster far from every BIM surface may be an
+        artefact OR a real object the model lacks (furniture, people, temporary
+        works, deviations). Reported as "outside BIM", never as "artefact", unless
+        paired with a TLS reference on the same scene.
+    bim_semantics:
+      status: gated                        # open_decisions.new_scenes_compute
+      kind: bim_element_classes            # e.g. IfcRailing, IfcWindow, pipes and cables
+      use: MEASUREMENT ONLY. Share of thin / elongated clusters that lie on a thin
+           BIM element, to size the needle / real-thin-structure ambiguity (T5).
+           Never a rule or feature that separates wires from needles (AGENTS.md §2).
 
 # ---------------------------------------------------------------- open decisions
 open_decisions:
@@ -146,6 +198,15 @@ open_decisions:
       A learned combination is excluded either way (AGENTS.md §0).
     proposal: one by one only, for v2
     owner: researcher
+  new_scenes_compute:
+    question: scenes with TLS or BIM have no published pre-trained 3DGS model.
+      "No training" (AGENTS.md §1.5) is a resource constraint (no GPU available),
+      not a methodological one (researcher, 2026-12-01). If GPU access is found,
+      may such scenes be trained with the unmodified reference recipe (official
+      3DGS code, default settings, 30k iterations, recipe and commit recorded in
+      the scene config) and then analysed on CPU as now?
+    unlocks: tls_scan, bim_surface, bim_semantics
+    owner: professor
   main_component_rule:
     question: one largest component as "main surface", or all components above
       a size fixed now? Scenes with disconnected real objects (garden table,
