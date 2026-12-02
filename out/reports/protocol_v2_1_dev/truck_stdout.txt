@@ -1,0 +1,120 @@
+view mask: cached out/features/truck_viewmask.npy (consistent with T1 view_count)
+[truck] N = 2,541,226; candidate directed edges 20,329,808
+  overlap (3 sigma) edges: 18,525,172 (91.12%)
+  colour threshold = median |dRGB| over overlap edges = 0.13689
+  visibility: Jaccard >= 0.5: 99.72% of candidate edges
+=========== A_overlap: conditions ['overlap']; kept directed edges 18,525,172
+  clusters 14,956; singletons 6,012 (0.24% of Gaussians are alone)
+  largest 5: 1,980,763, 46,323, 43,526, 29,321, 23,265 (largest = 77.95% of N)
+  cluster size seen by a Gaussian, p10/p50/p90/p99: 367/1980763/1980763/1980763
+  reproduction check (L1, L2 raw, L2 wire-excluded): PASS
+           label                feature  auc_pooled  auc_within_depth  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members      0.6748            0.5824                 0 1068450 1462379       False
+              L1        union_view_frac      0.6787            0.5870                 0 1068450 1462379       False
+              L1 union_max_parallax_deg      0.6829            0.5539                 1 1068450 1462379       False
+              L1   union_angular_spread      0.6827            0.5543                 1 1068450 1462379       False
+              L1              view_frac      0.8294            0.6900                 0 1068450 1462379       False
+              L1              isolation      0.7265            0.6203                 0 1068450 1462379       False
+          L2_raw              n_members      0.6221            0.5893                 0    4985  511506       False
+          L2_raw        union_view_frac      0.6226            0.5900                 0    4985  511506       False
+          L2_raw union_max_parallax_deg      0.5193            0.4655                 4    4985  511506       False
+          L2_raw   union_angular_spread      0.5217            0.4658                 4    4985  511506       False
+          L2_raw              view_frac      0.8610            0.7104                 1    4985  511506        True
+          L2_raw              isolation      0.5718            0.7801                 1    4985  511506       False
+L2_wire_excluded              n_members      0.6272            0.5882                 0    2882  511506       False
+L2_wire_excluded        union_view_frac      0.6277            0.5888                 0    2882  511506       False
+L2_wire_excluded union_max_parallax_deg      0.4525            0.4641                 4    2882  511506       False
+L2_wire_excluded   union_angular_spread      0.4521            0.4635                 4    2882  511506       False
+L2_wire_excluded              view_frac      0.7596            0.7050                 1    2882  511506       False
+L2_wire_excluded              isolation      0.7782            0.8345                 0    2882  511506       False
+=========== B_overlap_colour: conditions ['overlap', 'colour']; kept directed edges 9,262,586
+  clusters 480,275; singletons 316,738 (12.46% of Gaussians are alone)
+  largest 5: 298,245, 17,144, 13,505, 12,709, 11,915 (largest = 11.74% of N)
+  cluster size seen by a Gaussian, p10/p50/p90/p99: 1/33/298245/298245
+  reproduction check (L1, L2 raw, L2 wire-excluded): PASS
+           label                feature  auc_pooled  auc_within_depth  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members      0.6309            0.5279                 2 1068450 1462379       False
+              L1        union_view_frac      0.8044            0.6243                 0 1068450 1462379       False
+              L1 union_max_parallax_deg      0.8411            0.6536                 0 1068450 1462379       False
+              L1   union_angular_spread      0.8381            0.6317                 0 1068450 1462379       False
+              L1              view_frac      0.8294            0.6900                 0 1068450 1462379       False
+              L1              isolation      0.7265            0.6203                 0 1068450 1462379       False
+          L2_raw              n_members      0.6272            0.5945                 0    4985  511506       False
+          L2_raw        union_view_frac      0.8170            0.6435                 1    4985  511506       False
+          L2_raw union_max_parallax_deg      0.8543            0.6808                 2    4985  511506       False
+          L2_raw   union_angular_spread      0.8388            0.7007                 1    4985  511506       False
+          L2_raw              view_frac      0.8610            0.7104                 1    4985  511506        True
+          L2_raw              isolation      0.5718            0.7801                 1    4985  511506       False
+L2_wire_excluded              n_members      0.6125            0.5948                 0    2882  511506       False
+L2_wire_excluded        union_view_frac      0.6973            0.6296                 1    2882  511506       False
+L2_wire_excluded union_max_parallax_deg      0.7487            0.6709                 2    2882  511506       False
+L2_wire_excluded   union_angular_spread      0.7240            0.6700                 1    2882  511506       False
+L2_wire_excluded              view_frac      0.7596            0.7050                 1    2882  511506       False
+L2_wire_excluded              isolation      0.7782            0.8345                 0    2882  511506       False
+=========== B_overlap_visibility: conditions ['overlap', 'visibility']; kept directed edges 18,473,588
+  clusters 16,898; singletons 7,035 (0.28% of Gaussians are alone)
+  largest 5: 1,961,774, 46,322, 43,430, 29,178, 22,901 (largest = 77.20% of N)
+  cluster size seen by a Gaussian, p10/p50/p90/p99: 271/1961774/1961774/1961774
+  reproduction check (L1, L2 raw, L2 wire-excluded): PASS
+           label                feature  auc_pooled  auc_within_depth  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members      0.6805            0.6053                 0 1068450 1462379       False
+              L1        union_view_frac      0.6843            0.6071                 0 1068450 1462379       False
+              L1 union_max_parallax_deg      0.6886            0.6012                 0 1068450 1462379       False
+              L1   union_angular_spread      0.6886            0.6017                 0 1068450 1462379       False
+              L1              view_frac      0.8294            0.6900                 0 1068450 1462379       False
+              L1              isolation      0.7265            0.6203                 0 1068450 1462379       False
+          L2_raw              n_members      0.6861            0.6736                 0    4985  511506       False
+          L2_raw        union_view_frac      0.6783            0.6653                 0    4985  511506       False
+          L2_raw union_max_parallax_deg      0.6392            0.6163                 0    4985  511506       False
+          L2_raw   union_angular_spread      0.6362            0.6070                 0    4985  511506       False
+          L2_raw              view_frac      0.8610            0.7104                 1    4985  511506        True
+          L2_raw              isolation      0.5718            0.7801                 1    4985  511506       False
+L2_wire_excluded              n_members      0.7379            0.6940                 0    2882  511506       False
+L2_wire_excluded        union_view_frac      0.7240            0.6835                 0    2882  511506       False
+L2_wire_excluded union_max_parallax_deg      0.6552            0.6231                 0    2882  511506       False
+L2_wire_excluded   union_angular_spread      0.6501            0.6138                 0    2882  511506       False
+L2_wire_excluded              view_frac      0.7596            0.7050                 1    2882  511506       False
+L2_wire_excluded              isolation      0.7782            0.8345                 0    2882  511506       False
+=========== B_all: conditions ['overlap', 'colour', 'visibility']; kept directed edges 9,241,593
+  clusters 482,942; singletons 318,565 (12.54% of Gaussians are alone)
+  largest 5: 297,788, 17,114, 13,505, 12,495, 10,977 (largest = 11.72% of N)
+  cluster size seen by a Gaussian, p10/p50/p90/p99: 1/33/297788/297788
+  reproduction check (L1, L2 raw, L2 wire-excluded): PASS
+           label                feature  auc_pooled  auc_within_depth  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members      0.6330            0.5340                 2 1068450 1462379       False
+              L1        union_view_frac      0.8080            0.6454                 0 1068450 1462379       False
+              L1 union_max_parallax_deg      0.8431            0.6614                 0 1068450 1462379       False
+              L1   union_angular_spread      0.8397            0.6426                 0 1068450 1462379       False
+              L1              view_frac      0.8294            0.6900                 0 1068450 1462379       False
+              L1              isolation      0.7265            0.6203                 0 1068450 1462379       False
+          L2_raw              n_members      0.6385            0.6108                 0    4985  511506       False
+          L2_raw        union_view_frac      0.8776            0.7469                 0    4985  511506        True
+          L2_raw union_max_parallax_deg      0.8581            0.6847                 2    4985  511506        True
+          L2_raw   union_angular_spread      0.8602            0.7192                 1    4985  511506       False
+          L2_raw              view_frac      0.8610            0.7104                 1    4985  511506        True
+          L2_raw              isolation      0.5718            0.7801                 1    4985  511506       False
+L2_wire_excluded              n_members      0.6321            0.6143                 0    2882  511506       False
+L2_wire_excluded        union_view_frac      0.7882            0.7395                 0    2882  511506       False
+L2_wire_excluded union_max_parallax_deg      0.7545            0.6786                 2    2882  511506       False
+L2_wire_excluded   union_angular_spread      0.7582            0.7065                 1    2882  511506       False
+L2_wire_excluded              view_frac      0.7596            0.7050                 1    2882  511506       False
+L2_wire_excluded              isolation      0.7782            0.8345                 0    2882  511506       False
+done in 116 s
+      118.46 real       181.34 user        11.42 sys
+           967917568  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1402747  page reclaims
+              248612  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                6464  voluntary context switches
+              631587  involuntary context switches
+       1298328868326  instructions retired
+        629397779821  cycles elapsed
+          1900011136  peak memory footprint

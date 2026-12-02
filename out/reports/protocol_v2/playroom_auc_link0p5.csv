@@ -1,0 +1,8 @@
+scene,link_mult,label,feature,artefact_if,auc_pooled,auc_within_depth,strata_used,strata_below_0_5,n_pos,n_neg,suspicious
+playroom,0.5,L1,n_members,low,0.6733206575921632,0.6853933891440405,10,0,187112,2358184,False
+playroom,0.5,L1,union_view_frac,low,0.6965547790956714,0.733142076771778,10,0,187112,2358184,False
+playroom,0.5,L1,union_max_parallax_deg,low,0.5081976404131325,0.4988450146057264,10,4,187112,2358184,False
+playroom,0.5,L1,union_angular_spread,low,0.4816968838362928,0.4098678111717825,10,8,187112,2358184,False
+playroom,0.5,L1,detachment,high,0.5905072412059478,0.5858985208888988,10,3,187112,2358184,False
+playroom,0.5,L1,view_frac,low,0.6801406217564175,0.7030959385708516,10,0,187112,2358184,False
+playroom,0.5,L1,isolation,high,0.6470795584435981,0.6592693098387133,10,0,187112,2358184,False

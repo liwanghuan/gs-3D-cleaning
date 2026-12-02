@@ -28,7 +28,12 @@ def md(t, fmt="{:.3f}"):
         cells = []
         for v in r:
             if isinstance(v, (float, np.floating)):
-                cells.append("—" if np.isnan(v) else fmt.format(v))
+                if np.isnan(v):
+                    cells.append("—")
+                elif float(v).is_integer() and abs(v) >= 2:   # counts lost their int dtype in iterrows
+                    cells.append(f"{int(v):,}")
+                else:
+                    cells.append(fmt.format(v))
             else:
                 cells.append(f"{v:,}" if isinstance(v, (int, np.integer)) else str(v))
         out.append("| " + " | ".join([str(i)] + cells) + " |")

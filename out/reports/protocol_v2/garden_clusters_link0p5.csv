@@ -1,0 +1,2 @@
+scene,link_mult,radius,spacing,N,n_components,main_size,main_share,size_2,size_3,size_4,size_5,n_candidates,n_singletons,cand_gaussians
+garden,0.5,0.010624621735039193,0.021249243470078387,5834784,2120421,356496,0.061098405699336944,60152,45192,43131,38101,2120420,1668214,5478288

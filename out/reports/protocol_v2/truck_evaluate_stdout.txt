@@ -1,0 +1,93 @@
+=========== [truck] link 1.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+reproduction check L2_raw (view_frac, isolation): PASS
+reproduction check L2_wire_excluded (view_frac, isolation): PASS
+           label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members         low      0.7147            0.6054            9                 0 1068450 1462379       False
+              L1        union_view_frac         low      0.8313            0.6943            9                 0 1068450 1462379       False
+              L1 union_max_parallax_deg         low      0.8594            0.7056            9                 0 1068450 1462379       False
+              L1   union_angular_spread         low      0.8543            0.6891            9                 0 1068450 1462379       False
+              L1             detachment        high      0.8348            0.6197            9                 1 1068450 1462379       False
+              L1              view_frac         low      0.8294            0.6900            9                 0 1068450 1462379       False
+              L1              isolation        high      0.7265            0.6203            9                 0 1068450 1462379       False
+          L2_raw              n_members         low      0.7952            0.8646            5                 0    4985  511506       False
+          L2_raw        union_view_frac         low      0.8935            0.8316            5                 0    4985  511506        True
+          L2_raw union_max_parallax_deg         low      0.8733            0.7008            5                 2    4985  511506        True
+          L2_raw   union_angular_spread         low      0.8838            0.7882            5                 1    4985  511506        True
+          L2_raw             detachment        high      0.6974            0.6766            5                 1    4985  511506       False
+          L2_raw              view_frac         low      0.8610            0.7104            5                 1    4985  511506        True
+          L2_raw              isolation        high      0.5718            0.7801            5                 1    4985  511506       False
+L2_wire_excluded              n_members         low      0.8581            0.8763            5                 0    2882  511506       False
+L2_wire_excluded        union_view_frac         low      0.8157            0.8275            5                 0    2882  511506       False
+L2_wire_excluded union_max_parallax_deg         low      0.7808            0.6985            5                 2    2882  511506        True
+L2_wire_excluded   union_angular_spread         low      0.7990            0.7864            5                 0    2882  511506        True
+L2_wire_excluded             detachment        high      0.7108            0.7093            5                 1    2882  511506       False
+L2_wire_excluded              view_frac         low      0.7596            0.7050            5                 1    2882  511506       False
+L2_wire_excluded              isolation        high      0.7782            0.8345            5                 0    2882  511506       False
+!! AUC above 0.98 for: L2_raw/union_view_frac, L2_raw/union_max_parallax_deg, L2_raw/union_angular_spread, L2_raw/view_frac, L2_wire_excluded/union_max_parallax_deg, L2_wire_excluded/union_angular_spread -> shared-input check required
+           label  N_scope   n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+              L1  2530829 1068450 2444773               0.9660      1068450                1.0000            0.4370            0.0000
+          L2_raw   516491    4985  430435               0.8334         4985                1.0000            0.0116            0.0000
+L2_wire_excluded   514388    2882  428332               0.8327         2882                1.0000            0.0067            0.0000
+=========== [truck] link 0.5 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+reproduction check L2_raw (view_frac, isolation): PASS
+reproduction check L2_wire_excluded (view_frac, isolation): PASS
+           label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members         low      0.6353            0.5651            9                 0 1068450 1462379       False
+              L1        union_view_frac         low      0.8301            0.6905            9                 0 1068450 1462379       False
+              L1 union_max_parallax_deg         low      0.8596            0.7044            9                 0 1068450 1462379       False
+              L1   union_angular_spread         low      0.8546            0.6887            9                 0 1068450 1462379       False
+              L1             detachment        high      0.8356            0.6177            9                 0 1068450 1462379       False
+              L1              view_frac         low      0.8294            0.6900            9                 0 1068450 1462379       False
+              L1              isolation        high      0.7265            0.6203            9                 0 1068450 1462379       False
+          L2_raw              n_members         low      0.5454            0.6964            5                 0    4985  511506       False
+          L2_raw        union_view_frac         low      0.8652            0.7288            5                 0    4985  511506        True
+          L2_raw union_max_parallax_deg         low      0.8741            0.7112            5                 2    4985  511506        True
+          L2_raw   union_angular_spread         low      0.8783            0.7898            5                 1    4985  511506        True
+          L2_raw             detachment        high      0.6082            0.5920            5                 1    4985  511506       False
+          L2_raw              view_frac         low      0.8610            0.7104            5                 1    4985  511506        True
+          L2_raw              isolation        high      0.5718            0.7801            5                 1    4985  511506       False
+L2_wire_excluded              n_members         low      0.6914            0.7313            5                 0    2882  511506       False
+L2_wire_excluded        union_view_frac         low      0.7669            0.7236            5                 0    2882  511506       False
+L2_wire_excluded union_max_parallax_deg         low      0.7822            0.7090            5                 2    2882  511506        True
+L2_wire_excluded   union_angular_spread         low      0.7895            0.7877            5                 1    2882  511506        True
+L2_wire_excluded             detachment        high      0.6775            0.6335            5                 0    2882  511506       False
+L2_wire_excluded              view_frac         low      0.7596            0.7050            5                 1    2882  511506       False
+L2_wire_excluded              isolation        high      0.7782            0.8345            5                 0    2882  511506       False
+!! AUC above 0.98 for: L2_raw/union_view_frac, L2_raw/union_max_parallax_deg, L2_raw/union_angular_spread, L2_raw/view_frac, L2_wire_excluded/union_max_parallax_deg, L2_wire_excluded/union_angular_spread -> shared-input check required
+           label  N_scope   n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+              L1  2530829 1068450 2527036               0.9985      1068450                1.0000            0.4228            0.0000
+          L2_raw   516491    4985  512698               0.9927         4985                1.0000            0.0097            0.0000
+L2_wire_excluded   514388    2882  510595               0.9926         2882                1.0000            0.0056            0.0000
+=========== [truck] link 2.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+reproduction check L2_raw (view_frac, isolation): PASS
+reproduction check L2_wire_excluded (view_frac, isolation): PASS
+           label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5   n_pos   n_neg  suspicious
+              L1              n_members         low      0.7752            0.6487            9                 0 1068450 1462379       False
+              L1        union_view_frac         low      0.8337            0.7028            9                 0 1068450 1462379       False
+              L1 union_max_parallax_deg         low      0.8581            0.7074            9                 0 1068450 1462379       False
+              L1   union_angular_spread         low      0.8533            0.6920            9                 0 1068450 1462379       False
+              L1             detachment        high      0.8365            0.6393            9                 0 1068450 1462379       False
+              L1              view_frac         low      0.8294            0.6900            9                 0 1068450 1462379       False
+              L1              isolation        high      0.7265            0.6203            9                 0 1068450 1462379       False
+          L2_raw              n_members         low      0.9461            0.9584            5                 0    4985  511506        True
+          L2_raw        union_view_frac         low      0.9487            0.9038            5                 0    4985  511506        True
+          L2_raw union_max_parallax_deg         low      0.8717            0.6687            5                 2    4985  511506        True
+          L2_raw   union_angular_spread         low      0.8886            0.7026            5                 2    4985  511506        True
+          L2_raw             detachment        high      0.9296            0.9387            5                 0    4985  511506        True
+          L2_raw              view_frac         low      0.8610            0.7104            5                 1    4985  511506        True
+          L2_raw              isolation        high      0.5718            0.7801            5                 1    4985  511506       False
+L2_wire_excluded              n_members         low      0.9600            0.9625            5                 0    2882  511506        True
+L2_wire_excluded        union_view_frac         low      0.9112            0.9031            5                 0    2882  511506        True
+L2_wire_excluded union_max_parallax_deg         low      0.7781            0.6667            5                 2    2882  511506        True
+L2_wire_excluded   union_angular_spread         low      0.8074            0.7017            5                 2    2882  511506        True
+L2_wire_excluded             detachment        high      0.9384            0.9392            5                 0    2882  511506        True
+L2_wire_excluded              view_frac         low      0.7596            0.7050            5                 1    2882  511506       False
+L2_wire_excluded              isolation        high      0.7782            0.8345            5                 0    2882  511506       False
+!! AUC above 0.98 for: L2_raw/n_members, L2_raw/union_view_frac, L2_raw/union_max_parallax_deg, L2_raw/union_angular_spread, L2_raw/detachment, L2_raw/view_frac, L2_wire_excluded/n_members, L2_wire_excluded/union_view_frac, L2_wire_excluded/union_max_parallax_deg, L2_wire_excluded/union_angular_spread, L2_wire_excluded/detachment -> shared-input check required
+           label  N_scope   n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+              L1  2530829 1068450 2320564               0.9169      1068450                1.0000            0.4604            0.0000
+          L2_raw   516491    4985  306226               0.5929         4985                1.0000            0.0163            0.0000
+L2_wire_excluded   514388    2882  304123               0.5912         2882                1.0000            0.0095            0.0000

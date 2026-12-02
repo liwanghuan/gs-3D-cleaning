@@ -1,0 +1,2 @@
+scene,link_mult,radius,spacing,N,n_components,main_size,main_share,size_2,size_3,size_4,size_5,n_candidates,n_singletons,cand_gaussians
+truck,2.0,0.0225891600337173,0.01129458001685865,2541226,719899,210265,0.0827415586020291,180954,29258,18939,18912,719898,548756,2330961

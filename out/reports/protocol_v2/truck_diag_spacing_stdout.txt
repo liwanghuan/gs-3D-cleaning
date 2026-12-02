@@ -1,0 +1,7 @@
+[truck] N = 2,541,226; COLMAP points 136,029; median spacing 0.0112946
+  1st-NN Gaussian distance   in spacing units p[10, 25, 50, 75, 90]: 0.111, 0.240, 0.580, 1.642, 4.747
+  mean of 8-NN (knn_mean)    in spacing units p[10, 25, 50, 75, 90]: 0.321, 0.623, 1.460, 4.224, 9.968
+  8th-NN (knn_max)           in spacing units p[10, 25, 50, 75, 90]: 0.458, 0.882, 2.105, 6.275, 14.079
+  link 1 x spacing: share with 1st-NN within radius 64.58%
+  link 0.5 x spacing: share with 1st-NN within radius 45.66%
+  link 2 x spacing: share with 1st-NN within radius 78.41%

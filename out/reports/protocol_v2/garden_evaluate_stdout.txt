@@ -1,0 +1,39 @@
+=========== [garden] link 1.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5  n_pos   n_neg  suspicious
+   L1              n_members         low      0.8386            0.7220            8                 0 529539 5172370       False
+   L1        union_view_frac         low      0.9182            0.8494            8                 0 529539 5172370        True
+   L1 union_max_parallax_deg         low      0.9150            0.8210            8                 0 529539 5172370        True
+   L1   union_angular_spread         low      0.9093            0.7748            8                 0 529539 5172370        True
+   L1             detachment        high      0.9150            0.8471            8                 0 529539 5172370        True
+   L1              view_frac         low      0.9151            0.8447            8                 0 529539 5172370        True
+   L1              isolation        high      0.7647            0.6388            8                 0 529539 5172370       False
+!! AUC above 0.98 for: L1/union_view_frac, L1/union_max_parallax_deg, L1/union_angular_spread, L1/detachment, L1/view_frac -> shared-input check required
+label  N_scope  n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  5701909 529539 4483475               0.7863       529539                1.0000            0.1181            0.0000
+=========== [garden] link 0.5 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5  n_pos   n_neg  suspicious
+   L1              n_members         low      0.7160            0.6103            8                 0 529539 5172370       False
+   L1        union_view_frac         low      0.9158            0.8452            8                 0 529539 5172370        True
+   L1 union_max_parallax_deg         low      0.9141            0.8156            8                 0 529539 5172370        True
+   L1   union_angular_spread         low      0.9099            0.7732            8                 0 529539 5172370        True
+   L1             detachment        high      0.9137            0.8510            8                 0 529539 5172370        True
+   L1              view_frac         low      0.9151            0.8447            8                 0 529539 5172370        True
+   L1              isolation        high      0.7647            0.6388            8                 0 529539 5172370       False
+!! AUC above 0.98 for: L1/union_view_frac, L1/union_max_parallax_deg, L1/union_angular_spread, L1/detachment, L1/view_frac -> shared-input check required
+label  N_scope  n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  5701909 529539 5345413               0.9375       529539                1.0000            0.0991            0.0000
+=========== [garden] link 2.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5  n_pos   n_neg  suspicious
+   L1              n_members         low      0.9191            0.7989            8                 0 529539 5172370       False
+   L1        union_view_frac         low      0.9388            0.8424            8                 0 529539 5172370       False
+   L1 union_max_parallax_deg         low      0.9310            0.8299            8                 0 529539 5172370       False
+   L1   union_angular_spread         low      0.9230            0.8033            8                 0 529539 5172370       False
+   L1             detachment        high      0.9271            0.8329            8                 0 529539 5172370       False
+   L1              view_frac         low      0.9151            0.8447            8                 0 529539 5172370        True
+   L1              isolation        high      0.7647            0.6388            8                 0 529539 5172370       False
+!! AUC above 0.98 for: L1/view_frac -> shared-input check required
+label  N_scope  n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  5701909 529539 2845576               0.4991       524859                0.9912            0.1844            0.0016

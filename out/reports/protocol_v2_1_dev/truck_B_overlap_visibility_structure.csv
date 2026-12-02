@@ -1,0 +1,2 @@
+scene,variant,conditions,N,kept_edges,n_clusters,n_singletons,largest,size_2,size_3,member_size_p50,member_size_p90,colour_threshold
+truck,B_overlap_visibility,overlap+visibility,2541226,18473588,16898,7035,1961774,46322,43430,1961774.0,1961774.0,0.13688714802265167

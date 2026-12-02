@@ -1,0 +1,37 @@
+=========== [bicycle] link 1.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5   n_pos   n_neg  suspicious
+   L1              n_members         low      0.7517            0.6330            8                 0 1962278 4109285       False
+   L1        union_view_frac         low      0.8232            0.7102            8                 1 1962278 4109285       False
+   L1 union_max_parallax_deg         low      0.7952            0.6595            8                 1 1962278 4109285       False
+   L1   union_angular_spread         low      0.7873            0.6219            8                 0 1962278 4109285       False
+   L1             detachment        high      0.7551            0.7051            8                 0 1962278 4109285       False
+   L1              view_frac         low      0.8178            0.7028            8                 1 1962278 4109285       False
+   L1              isolation        high      0.6990            0.5867            8                 0 1962278 4109285       False
+label  N_scope   n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  6071563 1962278 4559076               0.7509      1962278                1.0000            0.4304            0.0000
+=========== [bicycle] link 0.5 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5   n_pos   n_neg  suspicious
+   L1              n_members         low      0.7212            0.5839            8                 0 1962278 4109285       False
+   L1        union_view_frac         low      0.8191            0.7046            8                 1 1962278 4109285       False
+   L1 union_max_parallax_deg         low      0.7975            0.6384            8                 1 1962278 4109285       False
+   L1   union_angular_spread         low      0.7901            0.6081            8                 0 1962278 4109285       False
+   L1             detachment        high      0.7463            0.6856            8                 1 1962278 4109285       False
+   L1              view_frac         low      0.8178            0.7028            8                 1 1962278 4109285       False
+   L1              isolation        high      0.6990            0.5867            8                 0 1962278 4109285       False
+label  N_scope   n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  6071563 1962278 4766543               0.7851      1962278                1.0000            0.4117            0.0000
+=========== [bicycle] link 2.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5   n_pos   n_neg  suspicious
+   L1              n_members         low      0.7893            0.7129            8                 0 1962278 4109285       False
+   L1        union_view_frac         low      0.8357            0.7325            8                 1 1962278 4109285        True
+   L1 union_max_parallax_deg         low      0.7819            0.6785            8                 0 1962278 4109285       False
+   L1   union_angular_spread         low      0.7730            0.6504            8                 0 1962278 4109285       False
+   L1             detachment        high      0.7577            0.6990            8                 1 1962278 4109285        True
+   L1              view_frac         low      0.8178            0.7028            8                 1 1962278 4109285       False
+   L1              isolation        high      0.6990            0.5867            8                 0 1962278 4109285       False
+!! AUC above 0.98 for: L1/union_view_frac, L1/detachment -> shared-input check required
+label  N_scope   n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  6071563 1962278 4213300               0.6939      1949126                0.9933            0.4626            0.0071

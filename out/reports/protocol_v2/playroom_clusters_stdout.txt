@@ -1,0 +1,42 @@
+[playroom] N = 2,546,116; views 40; median COLMAP spacing 0.0250055
+view mask: computed, identical to T1 view_count; saved out/features/playroom_viewmask.npy
+[link 1.0 x spacing = 0.025006] directed kNN edges kept 16,283,784; components 261,357
+  main component: 507,761 Gaussians (19.94%); next 4 sizes: 346,427, 191,831, 158,341, 57,225
+  candidate clusters: 261,356 holding 2,038,355 Gaussians (80.06%); singletons 210,886; size p50/p90/p99/max 1/2/21/346427
+                           count   mean     std       min     10%     50%    90%       max
+n_members              2.614e+05  7.799     867         1       1       1      2 3.464e+05
+extent                 5.047e+04 0.5327   1.172  0.002173  0.2361  0.4358 0.7552     93.49
+opacity_mass           2.614e+05  3.005     295  0.001024 0.03485  0.4286  1.182 1.088e+05
+union_view_frac        2.614e+05 0.1236 0.05421         0    0.05   0.125    0.2      0.65
+union_n_views          2.614e+05  4.943   2.168         0       2       5      8        26
+union_max_parallax_deg 2.614e+05  62.67   31.06         0   28.97   58.96  101.5     177.8
+union_angular_spread   2.611e+05 0.1075 0.08618 5.895e-14 0.02229 0.08174 0.2279    0.7735
+detachment             2.614e+05  120.4   99.52    0.8531   2.517   110.1  276.2     467.6
+linearity               2.29e+04 0.7425  0.2014   0.00693   0.444  0.7921 0.9616         1
+[link 0.5 x spacing = 0.012503] directed kNN edges kept 10,311,488; components 785,160
+  main component: 48,497 Gaussians (1.90%); next 4 sizes: 44,808, 27,481, 17,451, 14,590
+  candidate clusters: 785,159 holding 2,497,619 Gaussians (98.10%); singletons 638,497; size p50/p90/p99/max 1/2/24/44808
+                           count   mean     std       min     10%     50%    90%       max
+n_members              7.852e+05  3.181   90.29         1       1       1      2 4.481e+04
+extent                 1.467e+05 0.2688  0.3862  0.002173  0.1233  0.2222 0.4096     34.41
+opacity_mass           7.852e+05  1.232   27.63 0.0009289  0.0308  0.4391  1.125 1.201e+04
+union_view_frac        7.852e+05 0.1226 0.05142         0    0.05   0.125    0.2      0.65
+union_n_views          7.852e+05  4.902   2.057         0       2       5      8        26
+union_max_parallax_deg 7.852e+05  64.15   31.43         0   29.95    59.6  102.9     177.8
+union_angular_spread   7.846e+05 0.1119 0.08783 5.895e-14 0.02361 0.08477 0.2362    0.7735
+detachment             7.852e+05  217.8   114.3    0.4909   48.14   236.5    368     573.9
+linearity              6.857e+04 0.7334  0.2031  0.008524   0.431  0.7806 0.9572         1
+[link 2.0 x spacing = 0.050011] directed kNN edges kept 19,192,037; components 71,582
+  main component: 2,212,405 Gaussians (86.89%); next 4 sizes: 41,144, 34,779, 24,938, 12,204
+  candidate clusters: 71,581 holding 333,711 Gaussians (13.11%); singletons 59,928; size p50/p90/p99/max 1/2/12/41144
+                           count   mean     std       min     10%     50%    90%       max
+n_members              7.158e+04  4.662   236.1         1       1       1      2 4.114e+04
+extent                 1.165e+04 0.9853   1.758   0.01369  0.4435  0.8461  1.385     101.7
+opacity_mass           7.158e+04  1.918   90.45  0.001453 0.02883  0.3796      1 1.692e+04
+union_view_frac        7.158e+04 0.1267 0.05867         0    0.05   0.125    0.2      0.65
+union_n_views          7.158e+04  5.066   2.347         0       2       5      8        26
+union_max_parallax_deg 7.158e+04  61.66   31.43         0    26.6   58.41  101.9     177.8
+union_angular_spread    7.15e+04 0.1039 0.08679 5.895e-14 0.01984 0.07799 0.2235    0.7735
+detachment             7.158e+04     30   41.48    0.6704   2.243   7.853  100.2     377.6
+linearity                   4898 0.7584  0.1973   0.06527  0.4635  0.8103   0.97         1
+done in 157 s

@@ -1,0 +1,37 @@
+=========== [playroom] link 1.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5  n_pos   n_neg  suspicious
+   L1              n_members         low      0.7524            0.7594           10                 0 187112 2358184       False
+   L1        union_view_frac         low      0.7450            0.7653           10                 0 187112 2358184       False
+   L1 union_max_parallax_deg         low      0.5889            0.5955           10                 3 187112 2358184       False
+   L1   union_angular_spread         low      0.5144            0.5005           10                 4 187112 2358184       False
+   L1             detachment        high      0.8012            0.7887           10                 0 187112 2358184        True
+   L1              view_frac         low      0.6801            0.7031           10                 0 187112 2358184       False
+   L1              isolation        high      0.6471            0.6593           10                 0 187112 2358184       False
+!! AUC above 0.98 for: L1/detachment -> shared-input check required
+label  N_scope  n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  2545296 187112 2037535               0.8005       177290                0.9475            0.0870            0.0193
+=========== [playroom] link 0.5 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5  n_pos   n_neg  suspicious
+   L1              n_members         low      0.6733            0.6854           10                 0 187112 2358184       False
+   L1        union_view_frac         low      0.6966            0.7331           10                 0 187112 2358184       False
+   L1 union_max_parallax_deg         low      0.5082            0.4988           10                 4 187112 2358184       False
+   L1   union_angular_spread         low      0.4817            0.4099           10                 8 187112 2358184       False
+   L1             detachment        high      0.5905            0.5859           10                 3 187112 2358184       False
+   L1              view_frac         low      0.6801            0.7031           10                 0 187112 2358184       False
+   L1              isolation        high      0.6471            0.6593           10                 0 187112 2358184       False
+label  N_scope  n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  2545296 187112 2496799               0.9809       187112                1.0000            0.0749            0.0000
+=========== [playroom] link 2.0 x spacing
+reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+label                feature artefact_if  auc_pooled  auc_within_depth  strata_used  strata_below_0_5  n_pos   n_neg  suspicious
+   L1              n_members         low      0.6902            0.7070           10                 0 187112 2358184       False
+   L1        union_view_frac         low      0.6913            0.7076           10                 0 187112 2358184       False
+   L1 union_max_parallax_deg         low      0.6859            0.7042           10                 0 187112 2358184       False
+   L1   union_angular_spread         low      0.6848            0.7031           10                 0 187112 2358184       False
+   L1             detachment        high      0.6972            0.7102           10                 0 187112 2358184       False
+   L1              view_frac         low      0.6801            0.7031           10                 0 187112 2358184       False
+   L1              isolation        high      0.6471            0.6593           10                 0 187112 2358184       False
+label  N_scope  n_pos  cand_N  cand_share_of_scope  pos_in_cand  share_of_pos_in_cand  pos_rate_in_cand  pos_rate_in_main
+   L1  2545296 187112  332891               0.1308        89763                0.4797            0.2696            0.0440

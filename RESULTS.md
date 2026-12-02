@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-02 · Protocol v2 (frozen, 5 scenes) + v2.1 development (truck) · `configs/protocol_v2.yaml`, `configs/protocol_v2_1_dev.yaml` · commit (pending)
+- The main-surface assumption fails: at 1 × spacing the largest component is 3.03–24.67 % of each scene; most clusters are 1–3 Gaussians. Reproduction of v1 baselines passed in all 15 runs. Report: `out/reports/V2_clusters.md`.
+- Under L1, union_view_frac beats both v1 baselines on 5/5 scenes, but is view_frac re-expressed on 4 (ρ 0.93–1.00; gain +0.004 to +0.029); playroom is the exception (ρ 0.29, +0.062). On truck vs L2 (wire-excluded), n_members 0.876 > isolation 0.835 but ρ −0.865 with isolation and strongly radius-dependent.
+- v2.1 option B on truck (4 pre-registered variants): no variant beats isolation vs L2 (best 0.740). L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop); playroom stratum-1 detachment flag (0.9998) not yet examined.
+
 ## 2026-12-01 · Milestone summary T1–T8 · all scenes · no new computation
 - Summary of protocol v1: L1 precision 97.57 % / recall 35.23 % vs laser; view_frac and isolation the only stable independent signals; contrib_ratio inverted everywhere. Report: `out/reports/milestone_T1_T8.md`.
 - Every number quoted from an earlier committed report; nothing recomputed.

@@ -1,0 +1,2 @@
+scene,link_mult,radius,spacing,N,n_components,main_size,main_share,size_2,size_3,size_4,size_5,n_candidates,n_singletons,cand_gaussians
+bicycle,1.0,0.03375651823428205,0.03375651823428205,6131954,884965,1512487,0.2466566122315986,120151,25832,17143,16228,884964,577362,4619467

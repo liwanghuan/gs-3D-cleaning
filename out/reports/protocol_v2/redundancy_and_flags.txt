@@ -1,0 +1,52 @@
+Spearman rho, seen Gaussians, random 500,000 per scene (seed 0), link 1 x spacing
+
+scene                             truck    bicycle     garden       room   playroom
+n_sample                     500000.000 500000.000 500000.000 500000.000 500000.000
+union_view_frac~view_frac         0.996      0.971      0.977      0.928      0.293
+n_members~isolation              -0.865     -0.750     -0.552     -0.731     -0.425
+n_members~view_count              0.396      0.593      0.707      0.145      0.119
+detachment~dist_to_reference      0.748      0.674      0.725      0.524      0.327
+detachment~isolation              0.527      0.586      0.309      0.185      0.194
+
+Strata with AUC > 0.98 (all links, all labels)
+
+   scene  link_mult            label                feature  stratum  depth_lo  depth_hi      N  n_pos    auc
+   truck     1.0000           L2_raw        union_view_frac        5    4.2074    5.8775 103299   3060 0.9906
+   truck     1.0000           L2_raw union_max_parallax_deg        5    4.2074    5.8775 103299   3060 0.9954
+   truck     1.0000           L2_raw   union_angular_spread        5    4.2074    5.8775 103299   3060 0.9967
+   truck     1.0000           L2_raw              view_frac        5    4.2074    5.8775 103299   3060 0.9888
+   truck     1.0000 L2_wire_excluded union_max_parallax_deg        5    4.2035    5.8775 102878    962 0.9853
+   truck     1.0000 L2_wire_excluded   union_angular_spread        5    4.2035    5.8775 102878    962 0.9879
+   truck     0.5000           L2_raw        union_view_frac        5    4.2074    5.8775 103299   3060 0.9891
+   truck     0.5000           L2_raw union_max_parallax_deg        5    4.2074    5.8775 103299   3060 0.9954
+   truck     0.5000           L2_raw   union_angular_spread        5    4.2074    5.8775 103299   3060 0.9956
+   truck     0.5000           L2_raw              view_frac        5    4.2074    5.8775 103299   3060 0.9888
+   truck     0.5000 L2_wire_excluded union_max_parallax_deg        5    4.2035    5.8775 102878    962 0.9849
+   truck     0.5000 L2_wire_excluded   union_angular_spread        5    4.2035    5.8775 102878    962 0.9843
+   truck     2.0000           L2_raw              n_members        1    3.1723    3.5921 103298    220 0.9826
+   truck     2.0000           L2_raw        union_view_frac        5    4.2074    5.8775 103299   3060 0.9982
+   truck     2.0000           L2_raw union_max_parallax_deg        5    4.2074    5.8775 103299   3060 0.9959
+   truck     2.0000           L2_raw   union_angular_spread        5    4.2074    5.8775 103299   3060 0.9984
+   truck     2.0000           L2_raw             detachment        1    3.1723    3.5921 103298    220 0.9830
+   truck     2.0000           L2_raw              view_frac        5    4.2074    5.8775 103299   3060 0.9888
+   truck     2.0000 L2_wire_excluded              n_members        1    3.1723    3.5915 102878    219 0.9827
+   truck     2.0000 L2_wire_excluded        union_view_frac        5    4.2035    5.8775 102878    962 0.9940
+   truck     2.0000 L2_wire_excluded union_max_parallax_deg        5    4.2035    5.8775 102878    962 0.9868
+   truck     2.0000 L2_wire_excluded   union_angular_spread        5    4.2035    5.8775 102878    962 0.9950
+   truck     2.0000 L2_wire_excluded             detachment        1    3.1723    3.5915 102878    219 0.9833
+ bicycle     2.0000               L1        union_view_frac        3    5.0695    7.9523 607156  51161 0.9836
+ bicycle     2.0000               L1             detachment        3    5.0695    7.9523 607156  51161 0.9859
+  garden     1.0000               L1        union_view_frac        3    6.1892    7.7398 570191   1409 0.9963
+  garden     1.0000               L1 union_max_parallax_deg        3    6.1892    7.7398 570191   1409 0.9970
+  garden     1.0000               L1   union_angular_spread        3    6.1892    7.7398 570191   1409 0.9962
+  garden     1.0000               L1             detachment        3    6.1892    7.7398 570191   1409 0.9959
+  garden     1.0000               L1              view_frac        3    6.1892    7.7398 570191   1409 0.9926
+  garden     0.5000               L1        union_view_frac        3    6.1892    7.7398 570191   1409 0.9929
+  garden     0.5000               L1 union_max_parallax_deg        3    6.1892    7.7398 570191   1409 0.9950
+  garden     0.5000               L1   union_angular_spread        3    6.1892    7.7398 570191   1409 0.9931
+  garden     0.5000               L1             detachment        3    6.1892    7.7398 570191   1409 0.9861
+  garden     0.5000               L1             detachment        5    8.9659    9.9343 570190  14241 0.9808
+  garden     0.5000               L1              view_frac        3    6.1892    7.7398 570191   1409 0.9926
+  garden     2.0000               L1              view_frac        3    6.1892    7.7398 570191   1409 0.9926
+    room     2.0000               L1        union_view_frac        2    5.2726    5.5308 137170   1065 0.9906
+playroom     1.0000               L1             detachment        1    1.9914    4.6835 254530   5449 0.9998
