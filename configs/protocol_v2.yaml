@@ -1,8 +1,10 @@
 # Evaluation protocol v2 — cluster-level, label-free evidence
 #
-# Status: DRAFT 2026-12-01. NOT approved. No v2 number has been computed.
-# Needs: researcher sign-off, then professor review. Items marked
-# `status: gated` need a decision before they may run (see `open_decisions`).
+# Status: FROZEN 2026-12-02 — signed off by the researcher ("Freeze and run"),
+# before any v2 number was computed. Professor review pending; any change it
+# brings is logged under `changes` and both results are re-reported (as v1).
+# Only the non-gated parts run. Items marked `status: gated` need a decision
+# before they may run (see `open_decisions`).
 # Once signed, nothing below changes; later changes go to `changes` with old
 # value, new value, reason, and both results re-reported (AGENTS.md §1.2).
 #
@@ -57,8 +59,8 @@ clustering:
 
 # ---------------------------------------------------------------- cluster evidence
 # All label-free. Directions ("artefact if") fixed now, before any v2 run.
-# Members inherit their cluster's value; the main component's members keep
-# their per-Gaussian v1 value for comparison (they are not scored as clusters).
+# Every Gaussian inherits its own cluster's value, the main component included
+# (it is one cluster; its detachment is 0 by definition). See `definitions`.
 cluster_features:
   n_members:                {direction: low}    # small groups detach more easily
   extent:                   {direction: none}   # max PCA std of member centres, in
@@ -74,7 +76,43 @@ cluster_features:
                                                 #   ONLY: never used to separate wires from
                                                 #   needles (AGENTS.md §2)
   # Not a feature: no combination or weighting of the above is learned.
-  combined_score: {status: open}                # see open_decisions.combined_score
+  combined_score: none                          # resolved 2026-12-02: one by one only
+
+# Exact definitions, fixed at freeze (2026-12-02) before any v2 computation.
+definitions:
+  spacing: median nearest-neighbour distance of COLMAP points3D (the L1 statistic)
+  member_inheritance: every Gaussian takes its own cluster's value, main component
+    included. (The draft said main-component members keep per-Gaussian v1 values;
+    replaced before any computation because it would put two different quantities
+    on one scale.)
+  sees: the T1 per-view test (asserted equal to T1 view_count); a view sees a
+    cluster if it sees at least one member
+  union_view_frac: views seeing the cluster / max_views (40)
+  cluster_centroid: mean of member centres
+  union_max_parallax_deg: largest angle at the centroid between any two seeing
+    cameras' centres; 0 if seen by < 2 views
+  union_angular_spread: 1 - |mean unit direction centroid -> seeing cameras|;
+    NaN if seen by no view
+  extent: sqrt(largest eigenvalue of member-centre covariance) / spacing; NaN if n < 2
+  linearity: (l1 - l2) / l1 of member-centre covariance eigenvalues; NaN if n < 3
+  detachment: min over members of distance to the nearest main-component centre,
+    / spacing; 0 for the main component
+  unseen: Gaussians with view_count == 0 are excluded from every AUC (as v1),
+    whatever their cluster
+  strata_L1: protocol_v1.evaluation.depth_strata (10 bins, >= 1,000 per class)
+  strata_L2: configs/T4_floaters.yaml (5 bins, >= 100 per class, within scope),
+    because L2 has ~5,000 positives; set from the class count, as in v1
+  depth: mean camera depth over seeing views (out/features/<scene>_extra.parquet)
+  L2_scope: in official crop AND seen; wire_excluded drops the 2,103 Gaussians of
+    configs/layer_split.yaml's RANSAC line
+  reproduction_check: >
+    Before any v2 number is reported, the baselines view_frac and isolation must
+    reproduce v1. L1 within-depth and pooled - equal to
+    out/reports/protocol_v1/<scene>_auc.csv within 1e-9. L2 on truck - equal to the
+    4-decimal values in out/reports/T4_floaters_stdout.txt (raw - view_frac 0.8610 /
+    0.7104, isolation 0.5718 / 0.7801, pooled / within depth) and
+    T4_floaters_wire_excluded_stdout.txt (0.7596 / 0.7050, 0.7782 / 0.8345).
+    If not reproduced, stop and report.
 
 # Gated evidence: designed now, runs only after the decision it depends on.
 gated_evidence:
@@ -196,7 +234,7 @@ open_decisions:
     question: report cluster features only one by one (as v1), or also a
       pre-registered, untrained rank average of features with fixed directions?
       A learned combination is excluded either way (AGENTS.md §0).
-    proposal: one by one only, for v2
+    resolved: one by one only (researcher, 2026-12-02)
     owner: researcher
   new_scenes_compute:
     question: scenes with TLS or BIM have no published pre-trained 3DGS model.
@@ -211,8 +249,8 @@ open_decisions:
     question: one largest component as "main surface", or all components above
       a size fixed now? Scenes with disconnected real objects (garden table,
       bicycle) may split into several large components.
-    proposal: largest only for the primary run; report the size of the 2nd-5th
-      components so the effect is visible
+    resolved: largest only; the sizes of the 2nd-5th components are reported so
+      the effect is visible (researcher, 2026-12-02)
     owner: researcher
 
 # ---------------------------------------------------------------- change log
