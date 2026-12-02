@@ -1,0 +1,63 @@
+# Protocol v2.1 — DEVELOPMENT run on truck only (option B: group by position AND features)
+#
+# Status: written 2026-12-02 BEFORE any v2.1 computation, at the researcher's
+# request ("B 会好一些, 你先拿一个卡车场景跑"). Truck is the development scene
+# (as in v1): these numbers are exploratory, not a test. Every variant below
+# is run and reported; none is picked by its AUC. A final v2.1 is frozen
+# afterwards and tested on bicycle, garden, room, playroom.
+#
+# Why: under frozen v2, a single global link radius (1 x COLMAP spacing) left
+# the largest component at 3.39 % of truck and 900,162 singletons among
+# 1,103,738 clusters (median size 1): for most Gaussians the "cluster" was the
+# Gaussian itself (out/reports/protocol_v2/truck_clusters_stdout.txt). Gaussian
+# nearest-neighbour distances span 0.11 to 4.75 spacings (p10-p90,
+# truck_diag_spacing_stdout.txt), so one radius cannot fit dense and sparse
+# regions. The main-surface idea is dropped: the goal is cluster features.
+
+base: configs/protocol_v2.yaml      # inputs, views, scoring, strata, reproduction check
+
+grouping:
+  candidates: knn                    # each Gaussian's k nearest centres, symmetric
+  knn_k: 8                           # = v1 knn_k
+  # An edge i-j survives only if EVERY condition of the variant holds.
+  conditions:
+    overlap:
+      # Size-adaptive spatial link: the two Gaussians' 3-sigma ellipsoids touch
+      # along the line joining their centres: d_ij <= k (sigma_i(u) + sigma_j(u)),
+      # sigma(u) = sqrt(u^T Sigma u), u = unit vector i -> j. Coincident centres
+      # count as overlapping. No global distance.
+      sigma_mult: 3.0                # = protocol_v1 features.projection.footprint_sigma
+    colour:
+      # Base colour (SH degree 0 -> RGB = 0.5 + C0 * f_dc) close: |dRGB| <= the
+      # scene's median |dRGB| over all candidate edges that pass `overlap`.
+      # Scene statistic, fixed here; not tuned.
+      threshold: median_over_overlap_edges
+    visibility:
+      # Seen by mostly the same sampled views: Jaccard(view set i, view set j)
+      # >= 0.5 (more shared than not). Two unseen Gaussians count as identical.
+      jaccard_min: 0.5
+
+  variants:                          # all four run and reported
+    A_overlap:            [overlap]
+    B_overlap_colour:     [overlap, colour]
+    B_overlap_visibility: [overlap, visibility]
+    B_all:                [overlap, colour, visibility]
+
+# Features scored (directions fixed now). detachment is dropped with the
+# main-surface idea; extent / linearity / opacity_mass stay descriptive.
+features:
+  n_members: low
+  union_view_frac: low
+  union_max_parallax_deg: low
+  union_angular_spread: low
+
+# Known coupling, stated before running: in the variants that group by
+# visibility, clusters are built from view sets, so union_view_frac /
+# union_max_parallax / union_angular_spread are partly a consequence of the
+# grouping. Label-free either way, but read those cells with that in mind.
+
+evaluation:
+  same_as: configs/protocol_v2.yaml evaluation   # L1 (10 strata), L2 raw / wire-excluded (5 strata)
+  baselines: [view_frac, isolation]
+  reproduction_check: same_as configs/protocol_v2.yaml definitions.reproduction_check
+  report: [cluster structure per variant, AUC pooled and within depth per variant]
