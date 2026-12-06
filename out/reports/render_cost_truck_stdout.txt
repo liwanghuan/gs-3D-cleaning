@@ -1,0 +1,9 @@
+[truck] N = 2,541,226; views measured 5; image 1957x1091 px
+per-pair compositing cost (numpy, synthetic, best of 5): 14.20 ns
+  view: in frame 1,112,201; pairs ellipse 4.91e+08 (230 per pixel), square 2.73e+09 (1278 per pixel); projection 0.78 s
+  view: in frame 1,031,367; pairs ellipse 5.15e+08 (241 per pixel), square 3.24e+09 (1518 per pixel); projection 0.57 s
+  view: in frame 1,088,309; pairs ellipse 4.32e+08 (202 per pixel), square 2.24e+09 (1050 per pixel); projection 0.56 s
+  view: in frame 697,443; pairs ellipse 5.39e+08 (252 per pixel), square 3.41e+09 (1598 per pixel); projection 0.52 s
+  view: in frame 1,141,256; pairs ellipse 5.37e+08 (252 per pixel), square 3.38e+09 (1585 per pixel); projection 0.59 s
+median per view: projection 0.57 s; pairs ellipse 5.15e+08, square 3.24e+09
+estimated single-process time per view: 0.1 min (ellipse) to 0.8 min (square), before early termination
