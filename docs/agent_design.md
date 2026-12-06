@@ -3,7 +3,7 @@
 Status: DRAFT v0.2 2026-12-06 (v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate). For discussion with the researcher, then the professor. Nothing here is built yet.
 
 ## 1. What the agent is for
-The agent takes a trained 3DGS scene and returns **per-Gaussian labels with evidence**: artefact class, how sure, and why. It never deletes anything on its own. Removal is a separate step that a person confirms.
+The agent takes a trained 3DGS scene and returns **per-Gaussian labels with evidence**: artefact class, how sure, and why. It never deletes or edits anything on its own. Repair (removal or soft edits, §2 [7]) runs only on reviewed units and needs confirmation.
 
 The design follows directly from protocol v1 and v2 (`out/reports/milestone_T1_T8.md`, `out/reports/V2_clusters.md`):
 
