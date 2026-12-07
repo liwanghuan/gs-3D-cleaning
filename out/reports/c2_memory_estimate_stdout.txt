@@ -1,0 +1,7 @@
+physical RAM: 8.59 GB (shared by CPU and GPU)
+scene        N_gauss  params_GB  train_GB(README)
+room       1,593,376       0.38              3.19
+truck      2,541,226       0.60              5.08
+playroom   2,546,116       0.60              5.09
+garden     5,834,784       1.38             11.67
+bicycle    6,131,954       1.45             12.26

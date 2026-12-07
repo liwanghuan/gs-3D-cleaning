@@ -1,6 +1,6 @@
-# Cleaning agent — design draft v0.2
+# Cleaning agent — design draft v0.3
 
-Status: DRAFT v0.2 2026-12-06 (v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate). For discussion with the researcher, then the professor. Nothing here is built yet.
+Status: DRAFT v0.3 2026-12-07 (v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate; v0.3 fixes the toolchain to C2 OpenSplat, splits R3 into local and full refit, and adds the compute plan in §2c). For discussion with the researcher, then the professor. Nothing here is built yet.
 
 ## 1. What the agent is for
 The agent takes a trained 3DGS scene and returns **per-Gaussian labels with evidence**: artefact class, how sure, and why. It never deletes or edits anything on its own. Repair (removal or soft edits, §2 [7]) runs only on reviewed units and needs confirmation.
@@ -35,7 +35,7 @@ The design follows directly from protocol v1 and v2 (`out/reports/milestone_T1_T
         │
  [6] Label & log          per-Gaussian labels, reviewer, evidence pointer    (NEW)
         │
- [7] Repair (on request)  per-class edits of reviewed units → new .ply       (NEW, §2a)
+ [7] Repair (on request)  R1/R2 edits on CPU; R3 refit with OpenSplat      (NEW, §2c)
         │
  [8] Verify repair        held-out views before / after                     (NEW, gated: rendering)
         │
@@ -103,12 +103,15 @@ Labels say **where** to act; repair says **how**. Repair runs only on reviewed u
 |---|---|---|---|---|
 | **R1 Remove** | drop the unit's Gaussians from a copy of the .ply | `floater`; `needle` confirmed as artefact | CPU | a floater that fakes a highlight leaves the highlight missing in the training views it served |
 | **R2 Soft edit** | change attributes, keep the Gaussian: scale opacity by a fixed factor; cap a needle's long axis at a fixed multiple of its middle axis; shrink an oversized blob's scales | `floater` (opacity); `needle` (axis cap); `dilation` (scale) | CPU | holes or seams where the edited Gaussian used to cover; nothing refills them without optimisation |
-| **R3 Local refit** | after R1/R2, optimise only the Gaussians near the edited region for a few hundred steps on the training views, the rest frozen | all classes | a differentiable rasteriser (GPU, or Apple Metal, see §2b) and approval to train | the refit can recreate the same artefact; must be checked on held-out views |
+| **R3a Local refit** | after R1/R2, optimise only the Gaussians within a fixed radius of the edited units for a fixed number of steps on the training views; all others frozen; no densification | all classes | patched OpenSplat on a CUDA GPU (§2c) and approval to train | the refit can recreate the same artefact; must be checked on held-out views |
+| **R3b Full refit** | after R1/R2, resume from the repaired .ply and optimise **all** Gaussians for the same fixed number of steps; no densification | all classes | as R3a | can move real geometry far from the edits; it is the comparison that shows whether freezing matters |
+
+R3a and R3b are always run on the same repaired .ply with the same steps, seeds and backend, so the only difference is what is allowed to move.
 
 **Fixed rules:**
 - **Never edited:** `real thin structure`, `real object/surface`, `cannot tell`, and every unit not reviewed. Wires and needles are never separated by a geometric rule (AGENTS.md §2).
-- **`dilation` stops at R2 at most.** It comes from views disagreeing about the surface (pose error); without a refit, shrinking cannot resolve that.
-- **Parameters fixed in the run config before any repair is verified:** the opacity factor, the needle axis cap, and the dilation shrink factor. One value each, never tuned on held-out results.
+- **`dilation` stops at R2 without a refit.** It comes from views disagreeing about the surface (pose error). R3 may reduce it, but a refit with the same poses can rebuild it; held-out views decide.
+- **Parameters fixed in the run config before any repair is verified:** the opacity factor, the needle axis cap, the dilation shrink factor, and for R3 the refit radius (in spacing units), the step count and the seeds. One value each, never tuned on held-out results.
 - **Every repair writes a log:** unit, class, level, Gaussians touched, before/after attributes. A repair can be undone exactly from the log.
 
 ### [8] Verify repair (gated: rendering)
@@ -116,7 +119,8 @@ The dataset already contains the right test: every 8th image is held out of trai
 
 - Render the held-out views before and after repair and compare with the photographs (PSNR, SSIM; LPIPS only if it can run on CPU).
 - Also render the training views. A floater fitted to its training views should, once removed, make **training** views slightly worse and **held-out** views better. Measuring both directly tests the project's premise (§0 of AGENTS.md).
-- **Renderer correctness check before any repair is scored:** the unmodified model must reproduce the published held-out PSNR of the reference implementation within a tolerance fixed in the config. If it does not, stop.
+- **Renderer:** patched OpenSplat in evaluation mode (§2c, P3). Before / after comparisons always use the same build and backend.
+- **Renderer correctness check before any repair is scored:** render the unmodified model on the held-out views and compare with the published held-out PSNR, within a tolerance fixed in the config. Caveat found 2026-12-07: the photos we have are 979 × 546 px, while the published model was trained and scored at 1957 × 1091 (`cameras.json`). The published value is therefore only an approximate reference; the tolerance must be set with this in mind before the run. If the check fails, stop.
 - Report per scene, per repair level, with N views. Regions are not cherry-picked: full images, all held-out views.
 
 Until rendering is approved, a repair can only be reported as "what was changed" (counts per class and level), never as "the scene got better".
@@ -128,6 +132,8 @@ Until rendering is approved, a repair can only be reported as "what was changed"
 - The original file is never modified.
 
 ## 2b. Can we render on this machine? (feasibility, 2026-12-06)
+
+> **Correction 2026-12-07.** The estimate below assumed 1957 × 1091 px. The held-out photos available locally are 979 × 546 px, about 4 × fewer pixels, so verification renders cost roughly a quarter of the figures below. The table is kept as measured.
 Measured with `src/render_cost_estimate.py` (`out/reports/render_cost_truck_stdout.txt`). **No image was rendered.** The script measures the two quantities a tile rasteriser's cost is made of, using the T1 projection code and a synthetic numpy benchmark:
 
 | quantity (truck, 5 training views, 1957 × 1091 px) | value |
@@ -149,9 +155,50 @@ What the product leaves out: tile binning, per-tile depth sort, per-pair gathers
 | **C2 OpenSplat on Apple Metal** | existing C++ 3DGS implementation with Metal (MPS) and CPU backends | yes (C++ build, Xcode Metal toolchain; AGPL-3.0) | yes (it is a trainer) | the CPU backend is reported as ~100 × slower than GPU |
 | C3 other Apple-silicon ports | e.g. gsplat-mps, msplat | yes | possibly | not checked beyond their READMEs |
 
+**Decision 2026-12-07 (researcher): C2.** See §2c.
+
 "No GPU" in AGENTS.md means no CUDA. This Mac's Metal GPU is not used yet, and C2 would use it. Both C1 and C2 need the professor's decision on rendering; C2 also needs a decision on the dependency and, for R3, on training.
 
 Sources: [OpenSplat README](https://github.com/pierotofy/OpenSplat/blob/main/README.md) (CPU and Metal backends, CPU ~100 × slower); [OpenSplat adds Mac GPU acceleration](https://radiancefields.com/opensplat-adds-mac-gpu-acceleration); [gsplat-mps](https://github.com/iffyloop/gsplat-mps); [msplat](https://github.com/rayanht/msplat); [gsplat paper](https://arxiv.org/html/2409.06765v1) (pure-PyTorch reference implementation).
+
+## 2c. C2 plan: OpenSplat for verification and refit (v0.3, 2026-12-07)
+The researcher chose C2 for the whole repair stage (R3a, R3b) and for verification ([8]). R1 and R2 stay numpy edits of the .ply on CPU.
+
+**What OpenSplat already has** (read from its source, main branch, 2026-12-07):
+- reads and writes the Inria .ply layout (`savePly` matches it; `loadPly` was checked only from a summary, so a round-trip test is the first task);
+- `--resume <ply>` to continue from a trained model;
+- COLMAP input; CUDA, HIP, Metal (MPS) and CPU backends; one Adam per parameter tensor.
+
+**What it lacks, and the patches we need** (kept as small patch files against a pinned commit):
+
+| patch | why |
+|---|---|
+| **P1 Freeze mask** | load a per-Gaussian mask; zero the gradients (and Adam updates) of frozen rows. Needed for R3a; OpenSplat has no freezing. |
+| **P2 No densification** | one switch that disables clone / split / prune, opacity reset and the final pruning at multiples of 3000 steps. Today these can only be partly switched off with options. |
+| **P3 Evaluation mode** | render a given list of cameras from a .ply without training, write the images and per-image PSNR / SSIM. Today it evaluates one random held-out image, once. |
+| **P4 Constant optimiser cadence** | after the densification phase OpenSplat updates parameters only every 32 or 64 steps; a short refit needs an update every step. |
+
+Each patch gets a synthetic test before use (as `checks_v2.py`): a frozen row must not move; a model with densification off must keep its Gaussian count; the evaluation mode must reproduce the image of a one-Gaussian scene computed by hand.
+
+**Memory and where each step runs** (`src/c2_memory_estimate.py`, arithmetic from the OpenSplat README figure of ~2,000 bytes per Gaussian during training; not measured):
+
+| scene | Gaussians | training (README figure) |
+|---|---|---|
+| room | 1,593,376 | 3.19 GB |
+| truck | 2,541,226 | 5.08 GB |
+| playroom | 2,546,116 | 5.09 GB |
+| garden | 5,834,784 | 11.67 GB |
+| bicycle | 6,131,954 | 12.26 GB |
+
+- **R3a, R3b, and any retraining: CUDA GPU on Google Cloud** (one NVIDIA L4, 24 GB). This Mac (Apple M3, 8 GB shared with the CPU) cannot hold truck training. R3a still keeps Adam state for all rows in OpenSplat, so it needs about the full training memory. A research-credit application was submitted on 2026-12-07; no GPU work starts before the credits are active.
+- **Verification renders (P3):** on the same cloud build as the repair they check, so before and after use one backend. Running P3 on the Mac (Metal) is optional and only for development.
+- **Calibration run B0:** before any repair, train OpenSplat from scratch on the same training split (unmodified recipe) and score it on the held-out views. This tells us whether OpenSplat-trained and Inria-trained models are comparable, and gives the noise level between seeds.
+
+**Reproducibility:** GPU training is not bitwise deterministic (atomic adds in the backward pass). Every R3 result is reported over several fixed seeds as mean and range, never as a single run. Pinned OpenSplat commit, patch files, build flags and configs are committed.
+
+**License:** OpenSplat is AGPL-3.0. Our patches to it are AGPL as well and are kept separate from this repository's own code, which only calls the binary. To be confirmed with the professor before any public release.
+
+**Open risks:** `--resume` sets the starting step from `loadPly`, so learning-rate schedules may start mid-way. P4 and a fixed learning rate per tensor in the refit config avoid that. The Metal and CUDA backends may differ numerically, so we never mix backends within one comparison.
 
 ## 3. Operating modes
 
@@ -189,6 +236,7 @@ There is no fully automatic mode. Under the current evidence, automatic deletion
 | 5 | z-buffer for occlusion-aware visibility (better "seen", unlocks colour evidence) | professor | gated |
 | 6 | First scene for an end-to-end run | researcher | truck (has L2 and existing human judgements) |
 | 7 | Rendering allowed **for verification only** (held-out and training views, before / after repair) | professor | gated; without it repairs are reported as changes, not improvements |
-| 8 | Renderer: C1 numpy in repo, or C2 OpenSplat on Metal (new dependency, AGPL) | professor + researcher | C1 first: no dependency, transparent; C2 if R3 refit is wanted |
-| 9 | R3 local refit (training on Metal) | professor | after 7 and 8 |
+| 8 | Renderer and trainer | researcher (2026-12-07) | **decided: C2 OpenSplat**, patched (§2c); professor to confirm the new dependency and its AGPL license |
+| 9 | R3a / R3b refit and B0 retraining on a cloud GPU (changes AGENTS.md §1.5, to be logged) | professor | gated; needs the research credits |
 | 10 | Repair parameters: opacity factor, needle axis cap, dilation shrink | researcher | fixed before the first verified repair |
+| 11 | R3 settings: refit radius (spacing units), step count, seeds | researcher | fixed before the first R3 run |
