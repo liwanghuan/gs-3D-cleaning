@@ -1,6 +1,6 @@
 # Cleaning agent — design draft v0.3
 
-Status: DRAFT v0.3 2026-12-07 (v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate; v0.3 fixes the toolchain to C2 OpenSplat, splits R3 into local and full refit, and adds the compute plan in §2c). For discussion with the researcher, then the professor. Nothing here is built yet.
+Status: DRAFT v0.3 2026-12-07 (v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate; v0.3 fixes the toolchain to C2 OpenSplat, splits R3 into local and full refit, adds the compute plan in §2c and the open-source plan in §7). For discussion with the researcher, then the professor. Nothing here is built yet.
 
 ## 1. What the agent is for
 The agent takes a trained 3DGS scene and returns **per-Gaussian labels with evidence**: artefact class, how sure, and why. It never deletes or edits anything on its own. Repair (removal or soft edits, §2 [7]) runs only on reviewed units and needs confirmation.
@@ -240,3 +240,41 @@ There is no fully automatic mode. Under the current evidence, automatic deletion
 | 9 | R3a / R3b refit and B0 retraining on a cloud GPU (changes AGENTS.md §1.5, to be logged) | professor | gated; needs the research credits |
 | 10 | Repair parameters: opacity factor, needle axis cap, dilation shrink | researcher | fixed before the first verified repair |
 | 11 | R3 settings: refit radius (spacing units), step count, seeds | researcher | fixed before the first R3 run |
+
+## 7. Open-source release plan (v0.3, 2026-12-07)
+
+**License:** MIT for this repository (researcher's decision, 2026-12-07; `LICENSE`). The OpenSplat patches (§2c) are AGPL-3.0 because OpenSplat is, and live in a separate fork that this tool only calls as an external program. Check NTU's software / IP rules with the professor before the first tagged release.
+
+### 7.1 What the tool is, and is not
+A tool to **audit and repair a trained 3DGS scene**: per-Gaussian evidence → triage → review units → labels → graded, reversible repair → verification on held-out views. It is not a one-click cleaner. The measured signals can rank candidates, not decide them, and the tool says so in its output.
+
+### 7.2 Where the novelty is
+Claims below are "to our knowledge". A systematic related-work search (3DGS pruning and compaction, floater removal, artefact taxonomies such as ArtifactWorld) has **not** been done yet and is required before any of them goes into a paper.
+
+| # | Contribution | Why it is new or different | Evidence we already have |
+|---|---|---|---|
+| N1 | **Per-primitive, observation-only evidence.** Each Gaussian gets evidence computed from camera geometry alone (view coverage, isolation, footprint ratios), on CPU, without retraining or rendering. | Pruning methods usually score Gaussians by their contribution inside a renderer or training loop, to make the model smaller. We score them to **explain** them, so the evidence can be shown to a reviewer. | T1–T8; `view_frac` and `isolation` stable on 5 / 5 scenes (within-depth AUC 0.59–0.85). |
+| N2 | **An honest measurement protocol for artefact signals.** AUC within depth strata (removes the camera-distance confound), a cross-scene stability rule, pre-registered configs, a per-Gaussian laser-scan reference (L2, truck), and full reporting of negative results. | Cleaning papers usually report image metrics after cleaning. We measure **how well each signal separates artefacts from real geometry**, and how much the reference label itself can be trusted (L1 vs laser: precision 97.57 %, recall 35.23 %). | protocol v1 / v2 reports; negatives: cluster-level features add no independent signal, colour consistency fails without occlusion handling. |
+| N3 | **Sizing the needle / wire ambiguity.** The tool does not try to separate real thin structures from needle artefacts by geometry. It measures how large the ambiguous set is and always sends it to a reviewer. | Methods that delete by geometric thresholds remove real thin structures silently. We make the limit explicit and measured. | T5: 36–79 % of the top-2 % anisotropy set is ambiguous, depending on scene, with the band fixed in the config. |
+| N4 | **Review design based on measured reviewer failure.** Score per Gaussian, review per cluster; every unit is shown from wide-baseline views, and units with no wide views are flagged as not judgeable. | Interactive editors show the scene from whatever view the user picks. We found adjacent-frame judgements flip, and design around it. | truck review: calls on adjacent frames flipped 4 of 4 times; 864 of 1,495 reviewed Gaussians were visible only within a narrow cone. |
+| N5 | **Label first, then graded and reversible repair.** R1 remove, R2 soft edit, R3a local refit (rest frozen), R3b full refit; every edit logged and exactly undoable; real structure and unreviewed units never edited. | Most cleaning is a one-way deletion. Graded repair lets the effect of each level be measured separately; R3a vs R3b isolates whether freezing matters. | design only (§2 [7], §2c); not built. |
+| N6 | **Verification that tests the premise.** Removing a floater should make **training** views slightly worse and **held-out** views better, because the floater was fitted to the training views. Measuring both directly tests why floaters exist. | Cleaning results are usually reported on one split, or visually. | design only (§2 [8]); needs rendering (gated) and the cloud GPU. |
+
+What is **not** ours and must be credited: 3DGS itself, the reference rasteriser conventions we follow (EWA projection, 0.3 low-pass), OpenSplat, COLMAP, the ArtifactWorld taxonomy, and the public datasets.
+
+### 7.3 Package layout
+- `gscleaning/` (MIT, numpy, CPU only): a CLI with `extract`, `triage`, `package`, `review` (local web page), `repair` (R1 / R2), `verify` (calls the renderer), `export`. Input: a 3DGS `.ply` plus a COLMAP `sparse/0`.
+- `experiments/`: the current research scripts (T1–T8, protocol v2), kept as the reproducible record behind every number in the reports.
+- `tests/`: the synthetic checks from `checks.py` and `checks_v2.py` turned into unit tests.
+- Separate repository: OpenSplat fork with patches P1–P4 (AGPL-3.0).
+- Outputs stay in common formats: labels as extra `.ply` properties, plus a removal mask other 3DGS editors can load.
+
+### 7.4 Release milestones
+| version | content | depends on |
+|---|---|---|
+| v0.1 | extract → triage → package → review → label on truck, mode A; R1 / R2 with repair log; no verification claims | decisions 1–3, 6, 10 |
+| v0.2 | `verify` with patched OpenSplat (P3); B0 calibration; R1 / R2 verified on held-out views | decisions 7–9; research credits |
+| v0.3 | R3a / R3b; results over 5 scenes and several seeds | v0.2 |
+| paper | measurement + tool paper (for example a software journal or a workshop) | related-work search (§7.2) |
+
+Data, features and models are never committed; examples download the public scenes.
