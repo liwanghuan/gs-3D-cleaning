@@ -90,7 +90,7 @@ signals:
       source: "TIDI-GS, arXiv 2601.09291v2, isolation term of Alg. 1"
       definition: mean distance to the 16 nearest centres (its other floater terms need training)
       direction: high
-    vis4gs_view_coverage:
+    vis4gs_view_coverage:   # SUPERSEDED 2026-12-14 before any computation: = view_frac (see `changes`)
       source: "Vis4GS, arXiv 2606.26985v2, E_VC"
       definition: >
         fraction of the 40 evidence views in which the 3-sigma footprint ellipse
@@ -182,4 +182,37 @@ decisions:
   - {id: D4, decision: "max_views = all_training_views on truck is run, as listed under sensitivity"}
 
 # ================================================================ change log
-changes: []
+changes:
+  - date: 2026-12-14
+    field: signals.published_geometric.vis4gs_view_coverage
+    old: computed separately as "footprint overlaps the image" (draft said our view_frac uses the centre)
+    new: not computed separately; reported as view_frac, labelled "view_frac (= Vis4GS E_VC up to footprint shape)"
+    reason: >
+      Factual error in the draft, found while reading src/extract_features.py before
+      any computation. Our view_frac already counts a view when the 3-sigma footprint
+      (square of radius 3 sqrt(lambda_max), the reference rasteriser's tile test)
+      overlaps the image, which is Vis4GS's rule up to square-vs-exact footprint.
+      Nothing had been computed; no result involved.
+  - date: 2026-12-14
+    field: signals.published_geometric.splataudit_confidence (fidelity resolution)
+    old: "resolved by their code"
+    new: >
+      Read (not run) github.com/Gearoid522/SplatAudit splataudit/geometry/*.py at HEAD
+      on 2026-12-14. Resolved: N_i excludes i; s_i uses the coverers' centres only
+      (not mu_i), opacity weights of the coverers; eigenvalues clipped at 0, trace
+      <= 1e-12 -> 1/3; v_j = 1/3 when j covers no valid i; v_hat = clip(3 v, 0, 1);
+      C = 0 when |N_i| < 4; reciprocity tested with Sigma_i. Differences from their
+      code: float64 and an exact Sigma^-1 = R diag(1/s^2) R^T (theirs: float32
+      numerical inverse), so edges exactly on the 3-sigma boundary may differ.
+    reason: >
+      Their loader needs CUDA, and running downloaded code is not allowed here, so
+      fidelity is checked by src/checks_paper.py: a brute-force O(N^2) transcription
+      of the equations (exact match, max diff 3e-16, 3,073 edges) and a hand value
+      (planar grid C = 8/9). Done before any scene was scored.
+  - date: 2026-12-14
+    field: signals.published_geometric.tidi_isolation_k16
+    old: separate signal
+    new: computed as knn_mean_k16, the same column as the isolation k = 16 sensitivity variant
+    reason: >
+      TIDI-GS divides by scene extent and protocol v1 by the median; both are a
+      constant per scene, so the AUC is identical. One column, reported under both names.
