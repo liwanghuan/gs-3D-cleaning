@@ -216,3 +216,17 @@ changes:
     reason: >
       TIDI-GS divides by scene extent and protocol v1 by the median; both are a
       constant per scene, so the AUC is identical. One column, reported under both names.
+  - date: 2026-12-14
+    field: sensitivity.evidence_views (implementation, logged before computation)
+    old: 'config says "view-dependent signals only"; scope and strata not specified'
+    new: >
+      Recompute view_frac, contrib_ratio, max_parallax_deg and refine_view_weight with
+      all training views. Hold the evaluation scope (seen by >= 1 of the 40 views) and
+      the depth strata (mean_depth over the 40 views) fixed, so only the signal changes
+      between the two cells. Point estimates against L1, L2 raw and L2 wire-excluded.
+      The 40-view cell is recomputed by the same script and must reproduce the stored
+      signals and the main table, or the script stops.
+    reason: >
+      The config did not say whether scope and strata follow the views. Fixing them is
+      the only choice that isolates the signal; letting them move would change the
+      population being scored as well. Decided before any all-view number existed.
