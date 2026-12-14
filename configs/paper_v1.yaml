@@ -1,0 +1,185 @@
+# Paper protocol v1: per-Gaussian benchmark of artefact signals against a laser reference
+#
+# Status: FROZEN 2026-12-14, signed by the researcher ("ok 没问题 请继续", reply to the
+# draft listing D1-D4). Professor review pending. Nothing below had been computed when it was signed.
+# Once the researcher signs it, it is FROZEN: any change is logged under
+# `changes` with old value, new value and reason, and both results are
+# re-reported (AGENTS.md §1.2). This file is the "thresholds fixed in a
+# committed config before outcomes were inspected" claim of the paper, so it
+# must be committed (with its sha cited) before any A2/A3 computation.
+#
+# Purpose (docs/agent_design.md §7, reports/3DGS artefact audit related work.md):
+#   N2: measure how well per-Gaussian artefact signals separate artefacts from
+#       real geometry, against an independent 3D label (laser scan), for our
+#       signals AND for published signals that can be computed without rendering.
+#   N3: size the needle / thin-structure ambiguity, with its sensitivity to the
+#       fixed band.
+# Everything inherits protocol v1 (configs/protocol_v1.yaml) unless stated here.
+
+version: paper_v1
+inherits: configs/protocol_v1.yaml
+
+# ================================================================ scenes
+scenes:
+  available_now:            # published Inria models, features already extracted
+    truck:    {labels: [L1, L2]}      # L2 = T&T laser, official crop (configs/L2_scan_label.yaml)
+    bicycle:  {labels: [L1]}
+    garden:   {labels: [L1]}
+    room:     {labels: [L1]}
+    playroom: {labels: [L1]}
+  gated_gpu:                # T&T training scenes with laser GT but no published model.
+    # Trained with the unmodified Inria recipe on a cloud GPU once the research
+    # credits are active AND the professor has approved training (AGENTS.md §1.5).
+    # Same evaluation as truck. Alignment: T&T-provided alignment file +
+    # the align_reference.py procedure, checked by the T2 frame test.
+    # The L2 threshold rule is the same as truck: tau_scan = L1 tau x alignment scale.
+    names: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]
+    status: not started; data download needs the researcher's OK (sizes listed first)
+
+# ================================================================ labels
+labels:
+  L1: protocol_v1.label                     # COLMAP distance > 20 x spacing; weak
+  L2: configs/L2_scan_label.yaml            # truck: tau_scan 0.289 m, official crop
+  L2_variants: [raw, wire_excluded]         # wire_excluded drops the 2,103 RANSAC-line Gaussians
+  # Restate in every report: L1 is high-precision / low-recall against L2
+  # (truck: 97.57 % / 35.23 %), tracks camera distance, is blind near cameras
+  # and absent on textureless surfaces. L2 exists on one scene until gated_gpu runs.
+
+# ================================================================ signals (A1/A2)
+# Every signal has a fixed "artefact" direction, taken from the source paper's
+# intent (what it prunes / flags), never from our results. An AUC < 0.5 is
+# reported as is. All are computed post-hoc on the published .ply, CPU only,
+# on the same 40 evidence views as protocol v1 where cameras are needed.
+signals:
+  ours:                     # already computed (out/features), protocol v1 definitions
+    view_frac:      {direction: low}
+    isolation:      {direction: high}     # mean distance to k = 8 nearest centres
+    contrib_ratio:  {direction: high}
+    anisotropy:     {direction: high}
+    max_parallax_deg: {direction: low}
+  simple_baselines:         # attributes any cleaning tool can threshold
+    opacity:        {direction: low}      # protocol v1 direction, unchanged
+    volume:         {direction: high}
+    scale_max:      {direction: high}
+  published_geometric:      # re-implemented in numpy from the papers (A2)
+    splataudit_confidence:
+      source: "SplatAudit, KDD UC 2026, Eqs. 3-8 (github.com/Gearoid522/SplatAudit)"
+      definition: >
+        N_i = {j != i : (mu_i - mu_j)^T Sigma_j^-1 (mu_i - mu_j) < 9};
+        for |N_i| >= 4: s_i = lambda_3 / (lambda_1 + lambda_2 + lambda_3) of the
+        opacity-weighted covariance of the centres in N_i about their
+        opacity-weighted centroid; v_j = mean of s_i over i with j in N_i,
+        v_hat = 3 v; R_i = m_i / (d_i + 1), d_i = |N_i|, m_i = reciprocal members;
+        C_i = (1 - v_hat_i) R_i; no surface evidence -> C_i = 0.
+      direction: low
+      fidelity_check: >
+        Before use, compare with the authors' released code on one scene if it
+        runs on CPU; otherwise on a synthetic scene computed by hand. Any
+        ambiguity in the paper is resolved by their code, and the resolution is
+        written here before A3 runs.
+    refine_view_weight:
+      source: "REFINE, arXiv 2606.09074v4, weight w_i (zero-occlusion)"
+      definition: >
+        (1/|V|) sum over V of opacity_i / (z_i_v^2 + 0.05), V = the 40 protocol-v1
+        evidence views, z = camera-space depth, views with z <= near_plane (0.2)
+        contribute 0. The lambda^k attribute factors are omitted (their inputs
+        are only described in words); this is stated in the paper as a partial
+        re-implementation.
+      direction: low
+    tidi_isolation_k16:
+      source: "TIDI-GS, arXiv 2601.09291v2, isolation term of Alg. 1"
+      definition: mean distance to the 16 nearest centres (its other floater terms need training)
+      direction: high
+    vis4gs_view_coverage:
+      source: "Vis4GS, arXiv 2606.26985v2, E_VC"
+      definition: >
+        fraction of the 40 evidence views in which the 3-sigma footprint ellipse
+        (protocol-v1 projection, low-pass included) overlaps the image by at least
+        one pixel and the centre is in front of the near plane. Differs from our
+        view_frac only by footprint-vs-centre.
+      direction: low
+  controls:                 # not artefact signals; reported so readers can see the confound
+    mean_depth:     {direction: high, report: pooled_only}   # within-depth AUC ~0.5 by construction
+    dist_to_reference:
+      direction: high
+      report: L2_only       # the L1 input itself; against L1 it is circular (AUC = 1 by construction)
+  not_included:             # need rendering or training; listed, not silently dropped
+    items:
+    - "Vis4GS blur / needle scores (rendered-vs-photo loss)"
+    - "TIDI-GS visibility counter, gradient EMA, learnable importance"
+    - "LightGaussian, Mini-Splatting, EAGLES, RadSplat (alpha-blending contribution)"
+    - "PUP-3DGS, Speedy-Splat (gradients / Fisher)"
+    - "GaussFlaw (learned 2D detector)"
+    gated: may be added once rendering is approved; added as a logged change, never mixed into the frozen table
+
+# ================================================================ evaluation
+evaluation:
+  unseen: excluded (view_count == 0), count reported
+  auc: mann_whitney_tie_aware
+  strata_L1: {n: 10, min_per_class: 1000}       # protocol v1
+  strata_L2: {n: 5,  min_per_class: 100}        # configs/T4_floaters.yaml
+  depth: mean camera depth over seeing views
+  report: [pooled_auc, within_depth_auc, per_stratum_auc]
+  suspicious_auc: 0.98                          # any value above -> shared-input check before reporting
+  stability_rule: same side of 0.5 on every scene with that label
+  redundancy: Spearman rho of every signal with view_frac and with isolation, per scene
+  reproduction_check: >
+    Before any new number is reported, view_frac and isolation must reproduce
+    protocol v1 exactly (L1: out/reports/protocol_v1/<scene>_auc.csv within 1e-9;
+    L2 truck: the 4-decimal values in out/reports/T4_floaters_stdout.txt and
+    T4_floaters_wire_excluded_stdout.txt). If not, stop and report.
+
+uncertainty:
+  # Neighbouring Gaussians are not independent, so resampling single Gaussians
+  # would give intervals that are far too narrow. Resample spatial blocks.
+  method: spatial_block_bootstrap
+  block_side_spacing_mult: 20.0     # cube side = 20 x median COLMAP spacing (= L1 tau); no new number
+  n_resamples: 200
+  seed: 0
+  ci: 95
+  applies_to: [within_depth_auc, pooled_auc, delta_auc]
+  comparison_rule: >
+    Signal A "beats" signal B on a scene only if the 95 % CI of the paired
+    difference (A - B, same resampled blocks) excludes 0. Across scenes, A
+    "consistently beats" B only if it does so on every scene with that label.
+    No p-values, no correction games: every pair in the table is reported.
+
+# ================================================================ sensitivity (A3)
+# The headline numbers stay those of the frozen setting (`frozen`). The grid is
+# reported in full beside them; no setting is picked as "best".
+sensitivity:
+  needle_band_N3:
+    top_pct: {values: [1.0, 2.0, 5.0], frozen: 2.0}
+    near_spacing_mult: {values: [0.5, 1.0, 2.0], frozen: 1.0}
+    far_spacing_mult: {values: [10.0, 20.0, 40.0], frozen: 20.0}
+    report: ambiguous fraction with N for every combination (27 per scene), plus min / max per scene
+  L1_threshold:
+    unsupported_spacing_mult: {values: [10.0, 20.0, 40.0], frozen: 20.0}
+    report: within-depth AUC of every signal against each L1 variant
+  L2_threshold:
+    tau_scan_factor: {values: [0.5, 1.0, 2.0], frozen: 1.0}   # x 0.289 m, truck
+    report: within-depth AUC of every signal, raw and wire_excluded
+  knn_k:
+    k: {values: [4, 8, 16], frozen: 8}        # isolation only (16 = tidi_isolation_k16)
+  depth_strata:
+    n_L1: {values: [5, 10, 20], frozen: 10}
+    n_L2: {values: [3, 5, 10], frozen: 5}
+  evidence_views:
+    max_views: {values: [40, all_training_views], frozen: 40}
+    scenes:             [truck]            # view-dependent signals only; cost-limited to truck
+
+# ================================================================ outputs
+outputs:
+  tables: out/reports/paper_v1/<scene>_<label>_auc.csv, _ci.csv, _delta.csv, _sensitivity.csv
+  report: out/reports/paper_v1/README.md (AGENTS.md §6 format)
+  figures: out/figures/paper_v1/ (7.4 x 4.3 in, 200 dpi)
+
+# ================================================================ decisions (resolved at signing, 2026-12-14)
+decisions:
+  - {id: D1, decision: "directions of the published signals as written above"}
+  - {id: D2, decision: "REFINE eta = 0.05 kept verbatim (paper's own units)"}
+  - {id: D3, decision: "block bootstrap, 200 resamples, 20 x spacing blocks"}
+  - {id: D4, decision: "max_views = all_training_views on truck is run, as listed under sensitivity"}
+
+# ================================================================ change log
+changes: []
