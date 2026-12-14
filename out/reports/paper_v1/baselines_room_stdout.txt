@@ -1,0 +1,14 @@
+[room] 1,593,376 Gaussians, 40 evidence views
+  splataudit pass 1: 36,508,797 edges, 126 s
+  splataudit pass 2: 114 s
+splataudit_confidence: 241 s; zero-confidence (d < 4) = 17.88%
+wrote out/features/room_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 1.593e+06  0.1706  0.2205  ...  0.07031   0.287 0.9815
+splataudit_n_cover    1.593e+06   22.91   31.41  ...       12      28    470
+splataudit_n_mutual   1.593e+06   8.034   19.05  ...        1       7    370
+refine_view_weight    1.593e+06 0.08782  0.1562  ...  0.02069  0.1009  2.547
+knn_mean_k4           1.593e+06 0.01658 0.03468  ... 0.009382 0.01746  14.61
+knn_mean_k16          1.593e+06  0.0269 0.05283  ...  0.01606 0.02857  21.73
+
+[6 rows x 8 columns]

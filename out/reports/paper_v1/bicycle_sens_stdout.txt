@@ -1,0 +1,5 @@
+[bicycle] N3 ambiguous %: frozen 56.67; grid min 21.20, max 85.79 (27 cells, reproduces T5)
+  L1 x10: pos 47.52%
+  L1 x20: pos 32.32%
+  L1 x40: pos 15.41%
+wrote out/reports/paper_v1/bicycle_sens_*.csv (75 AUC rows)

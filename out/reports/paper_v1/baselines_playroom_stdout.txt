@@ -1,0 +1,14 @@
+[playroom] 2,546,116 Gaussians, 40 evidence views
+  splataudit pass 1: 42,633,277 edges, 310 s
+  splataudit pass 2: 361 s
+splataudit_confidence: 672 s; zero-confidence (d < 4) = 15.24%
+wrote out/features/playroom_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 2.546e+06   0.111  0.1723  ...       0  0.1657 0.9845
+splataudit_n_cover    2.546e+06   16.74   22.13  ...      10      19    275
+splataudit_n_mutual   2.546e+06   3.866    10.5  ...       0       3    225
+refine_view_weight    2.546e+06  0.1241  0.1625  ... 0.04939  0.1881  1.356
+knn_mean_k4           2.546e+06 0.01585 0.02634  ... 0.01002 0.01743  6.694
+knn_mean_k16          2.546e+06 0.02425 0.03685  ... 0.01614 0.02681  7.702
+
+[6 rows x 8 columns]

@@ -1,0 +1,14 @@
+[garden] 5,834,784 Gaussians, 40 evidence views
+  splataudit pass 1: 36,425,673 edges, 255 s
+  splataudit pass 2: 296 s
+splataudit_confidence: 555 s; zero-confidence (d < 4) = 49.45%
+wrote out/features/garden_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 5.835e+06 0.06956  0.1629  ...        0       0 0.9764
+splataudit_n_cover    5.835e+06   6.243    9.34  ...        4       8    221
+splataudit_n_mutual   5.835e+06   1.415   5.542  ...        0       1    204
+refine_view_weight    5.835e+06 0.05241 0.09514  ...  0.01306 0.05737  1.351
+knn_mean_k4           5.835e+06 0.01524 0.02336  ... 0.009188 0.01771  2.964
+knn_mean_k16          5.835e+06 0.02654 0.03661  ...  0.01657 0.03037  3.672
+
+[6 rows x 8 columns]

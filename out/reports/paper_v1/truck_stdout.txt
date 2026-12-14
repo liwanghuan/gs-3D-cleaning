@@ -1,0 +1,61 @@
+[truck] N = 2,541,226; unseen excluded = 10,397; median COLMAP spacing = 0.011295
+  [L1] N = 2,530,829, pos = 1,068,450; strata used 9/10; 214,000 blocks of side 0.2259
+    view_frac                pooled 0.8294 [0.8208, 0.8376]   within 0.6900 [0.6787, 0.6995]
+    isolation                pooled 0.7265 [0.7191, 0.7337]   within 0.6203 [0.6081, 0.6370]
+    contrib_ratio            pooled 0.2215 [0.2129, 0.2329]   within 0.3970 [0.3862, 0.4112]
+    anisotropy               pooled 0.5020 [0.4967, 0.5077]   within 0.4874 [0.4784, 0.4976]
+    max_parallax_deg         pooled 0.8598 [0.8534, 0.8663]   within 0.7041 [0.6945, 0.7125]
+    opacity                  pooled 0.5314 [0.5261, 0.5352]   within 0.5178 [0.5123, 0.5238]
+    volume                   pooled 0.5872 [0.5796, 0.5944]   within 0.5594 [0.5513, 0.5708]
+    scale_max                pooled 0.6635 [0.6563, 0.6703]   within 0.5812 [0.5735, 0.5923]
+    splataudit_confidence    pooled 0.5429 [0.5386, 0.5468]   within 0.5151 [0.5041, 0.5282]
+    refine_view_weight       pooled 0.6577 [0.6503, 0.6631]   within 0.5349 [0.5277, 0.5419]
+    tidi_isolation_k16       pooled 0.7584 [0.7511, 0.7659]   within 0.6371 [0.6248, 0.6541]
+    mean_depth               pooled 0.8327 [0.8248, 0.8399]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 516,491, pos = 4,985; strata used 5/5; 1,907 blocks of side 0.2259
+    view_frac                pooled 0.8610 [0.7649, 0.9065]   within 0.7104 [0.6433, 0.7607]   !! >0.98
+    isolation                pooled 0.5718 [0.4799, 0.7270]   within 0.7801 [0.7483, 0.8450]
+    contrib_ratio            pooled 0.1423 [0.1053, 0.2015]   within 0.2909 [0.2451, 0.3421]
+    anisotropy               pooled 0.4459 [0.3894, 0.4992]   within 0.4478 [0.4085, 0.4892]
+    max_parallax_deg         pooled 0.8734 [0.7889, 0.9225]   within 0.7080 [0.6520, 0.7562]   !! >0.98
+    opacity                  pooled 0.6524 [0.6348, 0.6697]   within 0.6145 [0.5878, 0.6376]
+    volume                   pooled 0.5866 [0.5065, 0.6827]   within 0.7195 [0.6810, 0.7755]
+    scale_max                pooled 0.5654 [0.4893, 0.6785]   within 0.7329 [0.7069, 0.7742]
+    splataudit_confidence    pooled 0.4532 [0.4046, 0.5148]   within 0.4852 [0.4518, 0.5308]
+    refine_view_weight       pooled 0.6584 [0.6272, 0.6915]   within 0.6557 [0.6287, 0.6823]
+    tidi_isolation_k16       pooled 0.5893 [0.4934, 0.7498]   within 0.7992 [0.7645, 0.8628]   !! >0.98
+    mean_depth               pooled 0.7991 [0.6913, 0.8674]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8938 [0.8415, 0.9535]   within 0.9463 [0.9271, 0.9697]   !! >0.98
+  reproduction check L2_raw (view_frac, isolation): PASS
+  [L2_wire_excluded] N = 514,388, pos = 2,882; strata used 5/5; 1,905 blocks of side 0.2259
+    view_frac                pooled 0.7596 [0.6879, 0.8265]   within 0.7050 [0.6364, 0.7581]
+    isolation                pooled 0.7782 [0.6925, 0.8599]   within 0.8345 [0.7904, 0.8992]
+    contrib_ratio            pooled 0.2214 [0.1670, 0.2801]   within 0.2950 [0.2564, 0.3559]
+    anisotropy               pooled 0.3949 [0.3491, 0.4448]   within 0.4346 [0.4065, 0.4680]
+    max_parallax_deg         pooled 0.7810 [0.6957, 0.8510]   within 0.7058 [0.6503, 0.7639]   !! >0.98
+    opacity                  pooled 0.6413 [0.6063, 0.6661]   within 0.6178 [0.5895, 0.6434]
+    volume                   pooled 0.7546 [0.7068, 0.8009]   within 0.7604 [0.7308, 0.8069]
+    scale_max                pooled 0.7133 [0.6521, 0.7704]   within 0.7627 [0.7293, 0.8029]
+    splataudit_confidence    pooled 0.4627 [0.4061, 0.5255]   within 0.4927 [0.4610, 0.5330]
+    refine_view_weight       pooled 0.6757 [0.6357, 0.7047]   within 0.6608 [0.6313, 0.6870]
+    tidi_isolation_k16       pooled 0.7941 [0.7059, 0.8782]   within 0.8521 [0.8060, 0.9147]   !! >0.98
+    mean_depth               pooled 0.6547 [0.5839, 0.7187]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9678 [0.9456, 0.9812]   within 0.9655 [0.9515, 0.9802]   !! >0.98
+  reproduction check L2_wire_excluded (view_frac, isolation): PASS
+!! AUC above 0.98 for: L2_raw/view_frac, L2_raw/max_parallax_deg, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference, L2_wire_excluded/max_parallax_deg, L2_wire_excluded/tidi_isolation_k16, L2_wire_excluded/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.327
+            isolation         -0.327          1.000
+        contrib_ratio          0.794         -0.216
+           anisotropy          0.098         -0.115
+     max_parallax_deg          0.874         -0.445
+              opacity          0.124          0.265
+               volume         -0.221          0.406
+            scale_max         -0.248          0.454
+splataudit_confidence         -0.033         -0.351
+   refine_view_weight          0.361          0.018
+   tidi_isolation_k16         -0.395          0.972
+           mean_depth         -0.708          0.525
+    dist_to_reference         -0.720          0.506
+wrote out/reports/paper_v1/truck_*.csv

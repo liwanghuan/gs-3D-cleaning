@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-14 · Paper v1 A3: benchmark vs published geometric baselines (5 scenes) · `configs/paper_v1.yaml` · code a8122ac
+- Reproduction of v1 passed on all 5 scenes (L1) and both truck L2 variants. Stable on L1 (same side of 0.5 on 5/5): view_frac 0.690–0.845, isolation 0.587–0.715, TIDI k16 0.604–0.730, volume, scale_max; contrib_ratio stable but inverted (0.271–0.437). Report: `out/reports/paper_v1/A3_benchmark.md`.
+- Published geometry-only signals do not separate: SplatAudit (our re-implementation) 0.461–0.553 on L1, 0.485/0.493 on truck L2; REFINE 0.486–0.605. view_frac and isolation beat both on every scene (paired block-bootstrap CI). L1 is high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop) and absent on textureless surfaces.
+- Sensitivity: no stable L1 signal flips over L1 threshold or depth strata; isolation AUC rises with k on all scenes; truck L2 view_frac vs isolation order reverses at 2 x tau. N3 ambiguous fraction 36.3–78.8 % frozen, 9.9–93.6 % over the 27-cell band grid. evidence_views axis not yet run.
+
 ## 2026-12-02 · Protocol v2 (frozen, 5 scenes) + v2.1 development (truck) · `configs/protocol_v2.yaml`, `configs/protocol_v2_1_dev.yaml` · commit cc38ae1
 - The main-surface assumption fails: at 1 × spacing the largest component is 3.03–24.67 % of each scene; most clusters are 1–3 Gaussians. Reproduction of v1 baselines passed in all 15 runs. Report: `out/reports/V2_clusters.md`.
 - Under L1, union_view_frac beats both v1 baselines on 5/5 scenes, but is view_frac re-expressed on 4 (ρ 0.93–1.00; gain +0.004 to +0.029); playroom is the exception (ρ 0.29, +0.062). On truck vs L2 (wire-excluded), n_members 0.876 > isolation 0.835 but ρ −0.865 with isolation and strongly radius-dependent.

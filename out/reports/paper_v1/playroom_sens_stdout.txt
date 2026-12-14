@@ -1,0 +1,5 @@
+[playroom] N3 ambiguous %: frozen 66.68; grid min 35.39, max 92.09 (27 cells, reproduces T5)
+  L1 x10: pos 14.25%
+  L1 x20: pos 7.35%
+  L1 x40: pos 1.98%
+wrote out/reports/paper_v1/playroom_sens_*.csv (75 AUC rows)

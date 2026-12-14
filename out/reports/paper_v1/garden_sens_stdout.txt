@@ -1,0 +1,5 @@
+[garden] N3 ambiguous %: frozen 73.87; grid min 39.98, max 93.15 (27 cells, reproduces T5)
+  L1 x10: pos 15.15%
+  L1 x20: pos 9.29%
+  L1 x40: pos 4.89%
+wrote out/reports/paper_v1/garden_sens_*.csv (75 AUC rows)
