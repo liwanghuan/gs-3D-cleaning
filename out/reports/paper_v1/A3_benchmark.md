@@ -85,6 +85,32 @@ A "consistently beats" B means that on all 5 scenes the ΔAUC CI excludes 0 in A
   - The far bound dominates. On truck, far = 10 × gives ~12 % and far = 40 × gives ~72 %, whatever the near bound.
   - The fraction is therefore a function of the band the config fixed, not a scene constant.
 
+### Sensitivity: 40 vs all 219 training views (truck; scope and strata from the 40-view run)
+
+Scope: 2,530,829 Gaussians seen by ≥ 1 of the 40 views; all of them are also seen with 219 views. Another 10,183 Gaussians are seen only with 219 views and stay outside the scope.
+
+| label | signal | within depth, 40 views | within depth, 219 views | pooled, 40 views | pooled, 219 views |
+|---|---|---|---|---|---|
+| L1 | view_frac | 0.690 | 0.707 | 0.829 | 0.841 |
+| L1 | max_parallax_deg | 0.704 | 0.709 | 0.860 | 0.863 |
+| L1 | refine_view_weight | 0.535 | 0.527 | 0.658 | 0.639 |
+| L1 | contrib_ratio | 0.397 | 0.402 | 0.222 | 0.227 |
+| L2 raw | view_frac | 0.710 | 0.692 | 0.861 | 0.854 |
+| L2 raw | max_parallax_deg | 0.708 | 0.709 | 0.873 | 0.874 |
+| L2 raw | refine_view_weight | 0.656 | 0.646 | 0.658 | 0.645 |
+| L2 raw | contrib_ratio | 0.291 | 0.295 | 0.142 | 0.144 |
+| L2 wire-excl. | view_frac | 0.705 | 0.686 | 0.760 | 0.747 |
+| L2 wire-excl. | max_parallax_deg | 0.706 | 0.707 | 0.781 | 0.783 |
+| L2 wire-excl. | refine_view_weight | 0.661 | 0.653 | 0.676 | 0.668 |
+| L2 wire-excl. | contrib_ratio | 0.295 | 0.301 | 0.221 | 0.227 |
+
+- **Every change is at most 0.02, and no signal changes side of 0.5.**
+- **No conclusion depends on using 40 instead of 219 views.**
+  - `view_frac` moves +0.017 on L1 and −0.019 on L2 wire-excluded. Both changes lie inside the 40-view bootstrap CIs on L2; on L1 the 219-view value is just above the CI upper bound of 0.699.
+  - `contrib_ratio` stays inverted.
+  - REFINE stays near 0.5 on L1.
+- These are point estimates; no CI was computed for the 219-view cell.
+
 ## What this does and does not show
 
 **What it shows.**
@@ -125,6 +151,6 @@ A "consistently beats" B means that on all 5 scenes the ΔAUC CI excludes 0 in A
 
 - **The 0.98 flag fired** on 11 single-stratum values; see above. No script stopped.
 - **One flagged AUC was new in this run:** TIDI k16 in truck L2 stratum 1 (n_pos = 220). It is noted here, not investigated further.
-- **The `evidence_views` sensitivity axis (40 vs all training views, truck only) has not been run.** It needs a re-extraction of the evidential features. It is pending, not skipped silently.
+- **The `evidence_views` axis ran after the rest** (`src/paper_evidence_views.py`, commit 348a678). Scope and strata are held at the 40-view values; this was logged in the config before computation. The script recomputed the 40-view cell with its own code first: the stored signals were reproduced exactly (max_parallax |diff| = 0) and all three main-table AUC sets were reproduced. Run time: 17 min. Peak memory: 2.1 GB.
 - **A config error was found and logged before any AUC was computed:** the draft said `view_frac` used the footprint centre; it already used the 3σ footprint. Details are in the changes log, a8122ac.
 - **Order of runs.** The truck main-table run started a few minutes before the commit that holds the identical code. No output was read before the commit, as stated in the commit message.
