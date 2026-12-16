@@ -173,7 +173,7 @@ The researcher chose C2 for the whole repair stage (R3a, R3b) and for verificati
 
 | patch | why |
 |---|---|
-| **P1 Freeze mask** | load a per-Gaussian mask; zero the gradients (and Adam updates) of frozen rows. Needed for R3a; OpenSplat has no freezing. |
+| **P1 Freeze mask** | load a per-Gaussian mask; zero the gradients (and Adam updates) of frozen rows. Needed for R3a; OpenSplat has no freezing. **Definition of "frozen" (researcher, 2026-12-16): bitwise identical in the saved .ply.** Frozen rows are written back from the original file bytes, after a check that they did not move in memory during training. |
 | **P2 No densification** | one switch that disables clone / split / prune, opacity reset and the final pruning at multiples of 3000 steps. Today these can only be partly switched off with options. |
 | **P3 Evaluation mode** | render a given list of cameras from a .ply without training, write the images and per-image PSNR / SSIM. Today it evaluates one random held-out image, once. |
 | **P4 Constant optimiser cadence** | after the densification phase OpenSplat updates parameters only every 32 or 64 steps; a short refit needs an update every step. |
