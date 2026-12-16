@@ -47,9 +47,19 @@ def ransac_line(P, iters, tol, rng):
     return best, d, float(t.max() - t.min())
 
 
+def split_wire(layer_idx, xyz_gt_layer, scfg, rng):
+    """Boolean wire mask over the layer: the Gaussians the researcher judged, if
+    the config lists them (`wire_ids`), else the RANSAC line."""
+    mask, _, _ = ransac_line(xyz_gt_layer, scfg["ransac_iterations"], scfg["ransac_inlier_m"], rng)
+    if scfg.get("wire_ids"):
+        ids = np.loadtxt(scfg["wire_ids"], dtype=np.int64)
+        assert np.isin(ids, layer_idx).all(), "a judged wire Gaussian is no longer in the layer"
+        mask = np.isin(layer_idx, ids)
+    return mask
+
+
 def layer_wire_rest(split_config_path):
-    """Indices of the overhead layer's wire part and rest, by the fixed rule
-    in the split config (same layer cut, RANSAC parameters and seed)."""
+    """Indices of the overhead layer's wire part and rest (see split_wire)."""
     scfg = yaml.safe_load(open(split_config_path))
     icfg = yaml.safe_load(open(scfg["inspect_config"]))
     fcfg = yaml.safe_load(open(icfg["features_config"]))
@@ -61,8 +71,7 @@ def layer_wire_rest(split_config_path):
     pos = (lab.unsupported_scan == 1).to_numpy(dtype=bool, na_value=False)
     seen = df.view_count.to_numpy() > 0
     layer_idx = np.nonzero(pos & seen & (xyz_gt[:, 2] > icfg["layer_min_scan_z"]))[0]
-    wire, _, _ = ransac_line(xyz_gt[layer_idx], scfg["ransac_iterations"],
-                             scfg["ransac_inlier_m"], np.random.default_rng(scfg["seed"]))
+    wire = split_wire(layer_idx, xyz_gt[layer_idx], scfg, np.random.default_rng(scfg["seed"]))
     return layer_idx[wire], layer_idx[~wire]
 
 
@@ -89,11 +98,13 @@ def main():
     layer_idx = np.nonzero(pos & seen & (xyz_gt[:, 2] > icfg["layer_min_scan_z"]))[0]
 
     # ---- wire split
-    wire, direction, length = ransac_line(xyz_gt[layer_idx], cfg["ransac_iterations"],
-                                          cfg["ransac_inlier_m"], rng)
+    wire = split_wire(layer_idx, xyz_gt[layer_idx], cfg, rng)
+    Q = xyz_gt[layer_idx][wire]
+    direction = np.linalg.svd(Q - Q.mean(0))[2][0]
+    length = float(np.ptp((Q - Q.mean(0)) @ direction))
     wire_idx, rest_idx = layer_idx[wire], layer_idx[~wire]
     print(f"layer Gaussians: {len(layer_idx):,}")
-    print(f"wire part (RANSAC line, inlier {cfg['ransac_inlier_m']} m): {len(wire_idx):,} "
+    print(f"wire part ({cfg.get('wire_ids', 'RANSAC line')}): {len(wire_idx):,} "
           f"({len(wire_idx) / len(layer_idx) * 100:.1f}%); line extent {length:.2f} m; "
           f"direction (scan frame) {np.round(direction, 3)}")
     print(f"rest of layer: {len(rest_idx):,}")

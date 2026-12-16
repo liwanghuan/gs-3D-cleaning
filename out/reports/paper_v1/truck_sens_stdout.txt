@@ -1,6 +1,6 @@
 [truck] N3 ambiguous %: frozen 36.34; grid min 9.87, max 75.64 (27 cells, reproduces T5)
-  L1 x10: pos 59.83%
-  L1 x20: pos 42.22%
-  L1 x40: pos 23.73%
+  L1 x10: pos 59.84%
+  L1 x20: pos 42.23%
+  L1 x40: pos 23.75%
   L2 grids done (frozen cells reproduce the main table)
 wrote out/reports/paper_v1/truck_sens_*.csv (237 AUC rows)

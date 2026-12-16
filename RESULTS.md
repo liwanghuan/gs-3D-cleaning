@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-16 · Truck recomputed at 979 × 546 px (was 1957 × 1091) · `configs/T1_truck.yaml` · protocol change 956a45e
+- At the fixed thresholds no conclusion changes: 0 of 330 paired verdicts differ; view_frac and isolation move ≤ 0.0004 within depth; contrib_ratio 0.397 → 0.414 (L1, N = 2,531,534) and 0.295 → 0.341 (L2 wire-excluded, N = 514,394), still inverted. Report: `out/reports/truck_resolution_rerun.md`.
+- 4 of 219 sensitivity cells change side of 0.5. Against the laser at 0.5 × τ contrib_ratio is now uninformative (0.496 raw, 0.518 wire-excluded), not inverted.
+- The RANSAC wire set drifted on the rerun and took in 129 judged floaters; it is now pinned to the 2,103 judged Gaussians. L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop); L2 counts scanner-missed surfaces as positive.
+
 ## 2026-12-14 · Paper v1 A3: benchmark vs published geometric baselines (5 scenes) · `configs/paper_v1.yaml` · code a8122ac
 - Reproduction of v1 passed on all 5 scenes (L1) and both truck L2 variants. Stable on L1 (same side of 0.5 on 5/5): view_frac 0.690–0.845, isolation 0.587–0.715, TIDI k16 0.604–0.730, volume, scale_max; contrib_ratio stable but inverted (0.271–0.437). Report: `out/reports/paper_v1/A3_benchmark.md`.
 - Published geometry-only signals do not separate: SplatAudit (our re-implementation) 0.461–0.553 on L1, 0.485/0.493 on truck L2; REFINE 0.486–0.605. view_frac and isolation beat both on every scene (paired block-bootstrap CI). L1 is high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop) and absent on textureless surfaces.

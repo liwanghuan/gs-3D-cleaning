@@ -1,43 +1,44 @@
+
 N = 2,541,226; views = 40; unsupported = 1,078,846
 
 [A] opacity cancels out of contrib_ratio
-  ratio recomputed from area only vs T1 column (N seen = 2,530,829): max relative diff 1.534e-07, median 1.655e-08
+  ratio recomputed from area only vs T1 column (N seen = 2,531,534): max relative diff 1.499e-07, median 1.710e-08
 
 [B] contrib_ratio <= view_count (max of n values <= n x their mean)
   Gaussians with contrib_ratio > view_count: 0 of 2,541,226
-  Gaussians seen by exactly 1 view (ratio forced to 1): 97,414
-  unsupported N = 1,078,846: median view_count 6, median contrib_ratio 1.155
-  supported   N = 1,462,380: median view_count 14, median contrib_ratio 1.546
-  Spearman(contrib_ratio, view_count) = 0.7965
+  Gaussians seen by exactly 1 view (ratio forced to 1): 96,235
+  unsupported N = 1,078,846: median view_count 6, median contrib_ratio 1.115
+  supported   N = 1,462,380: median view_count 14, median contrib_ratio 1.389
+  Spearman(contrib_ratio, view_count) = 0.7829
 
 [C] AUC within view_count strata (min 1000 per class, v >= 2)
-  pooled AUC (all N) = 0.2194
-  strata used: 18 covering 1,834,889 Gaussians (72.2%)
-  N-weighted mean within-stratum AUC = 0.5135; strata with AUC < 0.5: 9 of 18
-  within-stratum AUC range: 0.4299 .. 0.7488
+  pooled AUC (all N) = 0.2298
+  strata used: 18 covering 1,836,742 Gaussians (72.3%)
+  N-weighted mean within-stratum AUC = 0.5261; strata with AUC < 0.5: 6 of 18
+  within-stratum AUC range: 0.4319 .. 0.7643
  view_count  n_pos  n_neg    auc
-          2  78584  11078 0.4462
-          3 148874  52698 0.6402
-          4  93931  35953 0.4952
-          5  84931  58022 0.5517
-          6  77964  71472 0.5222
-          7  91892  79232 0.4928
-          8  65914  61288 0.4783
-          9  60843  42753 0.4813
-         10  75659  57832 0.4299
-         11  58918  73265 0.4676
-         12  54070  82466 0.5087
-         13  34194  85113 0.4799
-         14  21937  40126 0.4993
-         15   9865  27762 0.5455
-         16   5425  31322 0.6070
-         17   2780  18194 0.5474
-         18   2466  20569 0.5433
-         19   1212  16285 0.7488
+          2  78439  10844 0.4521
+          3 149014  52368 0.6353
+          4  93863  35613 0.5174
+          5  85391  57482 0.5706
+          6  77850  71390 0.5441
+          7  92322  79377 0.5138
+          8  65968  61550 0.4911
+          9  60826  42735 0.4957
+         10  75910  58047 0.4319
+         11  59150  73486 0.4800
+         12  54108  82478 0.5163
+         13  34468  85272 0.4975
+         14  22033  40274 0.5077
+         15   9934  27948 0.5513
+         16   5465  31481 0.6298
+         17   2786  18260 0.5865
+         18   2473  20543 0.5644
+         19   1213  16381 0.7643
 
 [D] distance-only proxy dist_ratio = max(1/z^2) / mean(1/z^2) over seeing views
-  Spearman(contrib_ratio, dist_ratio), N seen = 2,530,829: 0.8486
-  AUC(dist_ratio, high = artefact)              = 0.1976
-  AUC(contrib_ratio / dist_ratio, high = artefact) = 0.5411
-  unsupported N = 1,068,450: median mean-depth 22.284 units, median dist_ratio 1.264
-  supported   N = 1,462,379: median mean-depth 9.810 units, median dist_ratio 1.565
+  Spearman(contrib_ratio, dist_ratio), N seen = 2,531,534: 0.8365
+  AUC(dist_ratio, high = artefact)              = 0.1978
+  AUC(contrib_ratio / dist_ratio, high = artefact) = 0.6294
+  unsupported N = 1,069,154: median mean-depth 22.280 units, median dist_ratio 1.265
+  supported   N = 1,462,380: median mean-depth 9.809 units, median dist_ratio 1.565

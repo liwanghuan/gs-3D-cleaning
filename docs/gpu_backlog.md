@@ -127,7 +127,7 @@ Budget in the credits application: one NVIDIA L4 (g2-standard-4) for about 100 h
 ## Before any render: truck image size (resolved 2026-12-16)
 - The photographs are 979×546 (all 251). The COLMAP camera is 1957×1091, and `cameras.json` repeats the COLMAP size, so it is no evidence of the training size. With `resolution=1`, 3DGS trains at the photograph's size. **Render truck at 979×546**, with the intrinsics scaled.
 - `src/views.py` refuses a photo whose size differs from its camera. The scaling rule still has to be added there, as an explicit config setting.
-- The `protocol_v1` changes log wrongly says truck is unaffected, and truck's stored features were computed at 1957×1091. Measured effect (`src/diag_truck_resolution.py`, N = 2,541,226): within-depth AUC changes by at most 0.0002 for `view_frac`, `max_parallax_deg` and `refine_view_weight`, and by +0.018 (L1) to +0.046 (L2) for `contrib_ratio`, which stays below 0.5. Whether to recompute truck is the researcher's decision.
+- The `protocol_v1` changes log wrongly says truck is unaffected, and truck's stored features were computed at 1957×1091. Measured effect (`src/diag_truck_resolution.py`, N = 2,541,226): within-depth AUC changes by at most 0.0002 for `view_frac`, `max_parallax_deg` and `refine_view_weight`, and by +0.018 (L1) to +0.046 (L2) for `contrib_ratio`, which stays below 0.5. Recomputed 2026-12-16 with the researcher's approval: `out/reports/truck_resolution_rerun.md`.
 
 ---
 

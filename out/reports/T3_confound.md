@@ -1,6 +1,8 @@
 # T3 Initialisation confound — truck
 Run: 2026-11-10 · config: `configs/T3_confound.yaml` (features from `configs/T1_truck.yaml`, 40 views) · commit: 21d2640 (code that produced these numbers)
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** restricted to the 89.73 % of Gaussians far from initialisation, the label still separates on `view_frac` (AUC 0.796) and `isolation` (0.690), losing only about 0.035 AUC to the confound. But `contrib_ratio`, the feature the project rests on, separates in the **opposite** direction to the hypothesis (AUC 0.262), and `opacity` carries almost no signal (0.522).
 
 ## What I did

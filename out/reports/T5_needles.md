@@ -1,6 +1,8 @@
 # T5 Needles — truck (with the four protocol-v1 scenes for comparison)
 Run: 2026-12-01 · config: `configs/protocol_v1.yaml` (`needles_T5`) + `configs/T1_truck.yaml` · commit: 2879582
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** of the 50,825 most anisotropic Gaussians on truck (top 2 %), 18,470 (36.34 %) sit between 1 and 20 median COLMAP spacings from the nearest sparse point, so distance to verified geometry places them neither on a surface nor in free space. On the other four scenes the same share is 56.7–78.8 %. That share depends on the band width the protocol fixed.
 
 ## What I did

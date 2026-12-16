@@ -1,7 +1,7 @@
 [truck] 2,541,226 Gaussians, 40 evidence views
-  splataudit pass 1: 16,986,661 edges, 126 s
-  splataudit pass 2: 123 s
-splataudit_confidence: 250 s; zero-confidence (d < 4) = 52.22%
+  splataudit pass 1: 16,986,661 edges, 107 s
+  splataudit pass 2: 122 s
+splataudit_confidence: 230 s; zero-confidence (d < 4) = 52.22%
 wrote out/features/truck_paper_baselines.parquet
                           count    mean     std  ...      50%     75%    max
 splataudit_confidence 2.541e+06 0.09169  0.2005  ...        0       0 0.9851
@@ -12,21 +12,3 @@ knn_mean_k4           2.541e+06 0.03205 0.05787  ...  0.01143 0.03299  3.881
 knn_mean_k16          2.541e+06 0.05987 0.09183  ...  0.02542 0.07149  4.295
 
 [6 rows x 8 columns]
-      259.70 real       314.23 user        83.34 sys
-          2582020096  maximum resident set size
-                   0  average shared memory size
-                   0  average unshared data size
-                   0  average unshared stack size
-            38347698  page reclaims
-               42431  page faults
-                   0  swaps
-                   0  block input operations
-                   0  block output operations
-                   0  messages sent
-                   0  messages received
-                   0  signals received
-               14896  voluntary context switches
-             1603993  involuntary context switches
-       2996287270758  instructions retired
-       1377724076316  cycles elapsed
-          4124341696  peak memory footprint

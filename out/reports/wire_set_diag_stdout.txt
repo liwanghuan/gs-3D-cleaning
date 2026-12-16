@@ -1,0 +1,13 @@
+layer: 3,941 -> 3,947; only in new 6, only in old 0
+wire: old 2,103, new 2,139, in both 1,983, only old 120, only new 156
+  'only new' members from reviewed cluster C2 (judged wire): 27 of 185
+  'only new' members from reviewed cluster C5 (judged floater): 80 of 127
+  'only new' members from reviewed cluster C10 (judged floater): 41 of 55
+  'only new' members from reviewed cluster C11 (judged floater): 8 of 47
+  'only new' members never shown for review: 0
+  of 'only new', already in the old layer (as non-wire): 156
+
+corrected features, L2 with each wire set excluded (pooled / within-depth AUC)
+  old wire set (the one the researcher was shown): N = 514,394, positives 2,888: view_frac 0.7602/0.7052, isolation 0.7779/0.8345, contrib_ratio 0.2591/0.3408, opacity 0.6418/0.6182
+  new wire set (RANSAC re-run): N = 514,358, positives 2,852: view_frac 0.7572/0.7049, isolation 0.7988/0.8477, contrib_ratio 0.2630/0.3417, opacity 0.6480/0.6220
+  union of both: N = 514,238, positives 2,732: view_frac 0.7465/0.7038, isolation 0.8122/0.8544, contrib_ratio 0.2725/0.3430, opacity 0.6439/0.6214

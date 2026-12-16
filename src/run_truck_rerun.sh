@@ -8,7 +8,7 @@ set -euo pipefail
 export PATH="$PWD/.venv/bin:$PATH"
 [ ! -e out/features/truck.parquet ] || { echo "move the old truck features first"; exit 1; }
 R=out/reports; C=configs/T1_truck.yaml
-run() { local log=$1; shift; echo ">> $*"; python "$@" 2>&1 | tr '\r' '\n' | { grep -v -E '(it/s|s/it|\?it/s)\]|^ *$' || true; } > "$log"; }
+run() { local log=$1; shift; echo ">> $*"; python "$@" 2>&1 | tr '\r' '\n' | { grep -v -E '(it/s|s/it|\?it/s)\]' || true; } > "$log"; }
 run $R/T1_truck_stdout.txt src/extract_features.py --config $C
 sha=$(shasum -a 256 out/features/truck.parquet | cut -d' ' -f1)
 echo "$sha  out/features/truck.parquet" >> $R/T1_truck_stdout.txt

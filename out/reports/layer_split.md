@@ -1,6 +1,8 @@
 # Overhead layer split and photo-consistency — truck
 Run: 2026-11-24 · config: `configs/layer_split.yaml` (layer from `configs/inspect_layer.yaml`) · commit: 677b576 (code that produced these numbers)
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** a fixed RANSAC line rule puts 2,103 of the 3,941 layer Gaussians (53.4 %) on one nearly horizontal line 2.82 m long, which is the part the researcher judged to be a real electric wire. Photo-consistency without an occlusion test does **not** separate anything: the truck-surface reference is itself colour-inconsistent across views.
 
 ## What I did

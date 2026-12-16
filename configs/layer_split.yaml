@@ -19,3 +19,11 @@ min_views: 3
 
 # Reference group: random in-scope L2-negative Gaussians (truck surface).
 reference_n: 5000
+
+# Added 2026-12-16. The wire is the set of 2,103 Gaussians the researcher judged
+# (2026-11-24), now stored as ids. After the image-size correction the layer gained
+# 6 Gaussians (3,941 -> 3,947) and re-running RANSAC returned another line of 2,139:
+# it lost 120 judged wire Gaussians and took in 129 judged floaters (clusters C5,
+# C10, C11). See src/diag_wire_set.py. Not a new threshold: paper_v1 and protocol_v2
+# already define wire_excluded as "drops the 2,103 Gaussians".
+wire_ids: configs/wire_ids_truck.txt

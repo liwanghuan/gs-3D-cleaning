@@ -1,6 +1,8 @@
 # Protocol v2 — cluster-level evidence, five scenes (frozen), plus the v2.1 development run on truck
 Run: 2026-12-02 · config: `configs/protocol_v2.yaml` (FROZEN 2026-12-02, researcher; professor review pending) and `configs/protocol_v2_1_dev.yaml` (truck, development) · commit: cc38ae1
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** grouping Gaussians by a single distance radius does not produce a "main surface" on any scene (the largest component holds 3–25 % of Gaussians at the primary radius), and the one cluster feature that beats both v1 baselines on all five scenes under L1, `union_view_frac`, is `view_frac` re-expressed on four of them (Spearman ρ 0.93–1.00), with gains of +0.004 to +0.029 AUC; playroom (+0.062, ρ 0.29) is the exception. The size-adaptive / feature-based grouping tried on truck (v2.1, option B) did not beat `isolation` against the laser label under any of the four variants.
 
 ## What I did

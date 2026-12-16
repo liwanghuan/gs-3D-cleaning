@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extract_features import load_colmap, load_gaussians, quats_to_R  # noqa: E402
 from align_reference import apply  # noqa: E402
 from confound import auc_mann_whitney  # noqa: E402
-from layer_split import ransac_line  # noqa: E402
+from layer_split import split_wire  # noqa: E402
 
 
 def in_frame(P, c, near):
@@ -62,8 +62,7 @@ def main():
 
     # same layer and wire split as layer_split.py (same rule, same seed)
     layer_idx = np.nonzero(pos & seen & (xyz_gt[:, 2] > icfg["layer_min_scan_z"]))[0]
-    wire, _, _ = ransac_line(xyz_gt[layer_idx], scfg["ransac_iterations"],
-                             scfg["ransac_inlier_m"], np.random.default_rng(scfg["seed"]))
+    wire = split_wire(layer_idx, xyz_gt[layer_idx], scfg, np.random.default_rng(scfg["seed"]))
     wire_idx, rest_idx = layer_idx[wire], layer_idx[~wire]
 
     cams, _ = load_colmap(fcfg["colmap"], proj["train_max_width"], fcfg["eval_holdout"])

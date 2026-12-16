@@ -1,6 +1,8 @@
 # Diagnostic: why contrib_ratio runs backwards — truck
 Run: 2026-11-10 · config: `configs/diag_contrib_ratio.yaml` (features from `configs/T1_truck.yaml`, 40 views) · commit: 21d2640 (code that produced these numbers)
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** the AUC of 0.22 is not evidence about floaters. Opacity cancels out of `contrib_ratio`, which leaves pure camera geometry. The ratio is capped by `view_count`, and its rank correlation with a distance-only proxy is 0.85. Compared only among Gaussians seen by the same number of views, its AUC against `unsupported` is 0.51, which is no signal in either direction.
 
 ## What I did

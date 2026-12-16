@@ -1,6 +1,8 @@
 # Milestone summary — T1 to T8 (protocol v1), and the move to protocol v2
 Written: 2026-12-01 · covers commits 82f8bfc → 1ec0f2c · every number below is quoted from a committed report (named in brackets)
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 ## Where we started
 3DGS optimises a photometric loss over the training images only, with no cross-view consistency test. So floaters, needles and dilated blobs are converged solutions that lower the loss, not failures. Each one is an indexable primitive. The question for T1–T8 was: **can simple per-Gaussian features, computed on CPU from a trained model plus its cameras, separate artefacts from real geometry, and how well can we even measure that?**
 

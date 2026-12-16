@@ -275,3 +275,14 @@ changes:
     old: 4-decimal constants copied into the scripts (the values quoted above)
     new: read from the same two T4 stdout files by src/l2_reference.py
     reason: The truck T4 values are recomputed at the corrected size; the files named by the rule stay the reference.
+  - date: 2026-12-16
+    field: L2 wire_excluded, implementation (configs/layer_split.yaml wire_ids)
+    old: the wire set was recomputed by a seeded RANSAC line fit at every run
+    new: the 2,103 Gaussians the researcher judged, stored as ids (configs/wire_ids_truck.txt)
+    reason: >
+      The corrected image size added 6 Gaussians to the overhead layer, and the RANSAC
+      re-run then returned a different line (2,139; 129 of them judged floaters, 120
+      judged wire Gaussians lost). The text of this protocol already says "the 2,103
+      Gaussians", so this restores the definition. Decided after seeing both numbers:
+      within-depth isolation 0.8345 with the judged set, 0.8477 with the new line
+      (out/reports/wire_set_diag_stdout.txt). The lower one is kept.

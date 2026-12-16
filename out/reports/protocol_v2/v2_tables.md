@@ -22,7 +22,7 @@
 
 | scene | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| truck | 0.605 | 0.694 | 0.706 | 0.689 | 0.620 | 0.690 | 0.620 |
+| truck | 0.605 | 0.695 | 0.706 | 0.689 | 0.620 | 0.690 | 0.620 |
 | bicycle | 0.633 | 0.710 | 0.659 | 0.622 | 0.705 | 0.703 | 0.587 |
 | garden | 0.722 | 0.849 | 0.821 | 0.775 | 0.847 | 0.845 | 0.639 |
 | room | 0.727 | 0.864 | 0.793 | 0.781 | 0.755 | 0.835 | 0.715 |
@@ -32,7 +32,7 @@
 
 | scene | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| truck | 0.715 | 0.831 | 0.859 | 0.854 | 0.835 | 0.829 | 0.726 |
+| truck | 0.715 | 0.831 | 0.859 | 0.854 | 0.835 | 0.830 | 0.726 |
 | bicycle | 0.752 | 0.823 | 0.795 | 0.787 | 0.755 | 0.818 | 0.699 |
 | garden | 0.839 | 0.918 | 0.915 | 0.909 | 0.915 | 0.915 | 0.765 |
 | room | 0.731 | 0.905 | 0.891 | 0.883 | 0.825 | 0.883 | 0.685 |
@@ -43,7 +43,7 @@
 | feature | min | max | scenes_above_0_5 | verdict | beats_both_baselines |
 |---|---|---|---|---|---|
 | n_members | 0.605 | 0.759 | 5/5 | stable, as hypothesised | 1/5 |
-| union_view_frac | 0.694 | 0.864 | 5/5 | stable, as hypothesised | 5/5 |
+| union_view_frac | 0.695 | 0.864 | 5/5 | stable, as hypothesised | 5/5 |
 | union_max_parallax_deg | 0.595 | 0.821 | 5/5 | stable, as hypothesised | 1/5 |
 | union_angular_spread | 0.501 | 0.781 | 5/5 | stable, as hypothesised | 0/5 |
 | detachment | 0.620 | 0.847 | 5/5 | stable, as hypothesised | 3/5 |
@@ -54,14 +54,14 @@
 
 | label | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| L2_raw | 0.865 | 0.832 | 0.701 | 0.788 | 0.677 | 0.710 | 0.780 |
-| L2_wire_excluded | 0.876 | 0.828 | 0.699 | 0.786 | 0.709 | 0.705 | 0.835 |
+| L2_raw | 0.865 | 0.832 | 0.701 | 0.788 | 0.677 | 0.711 | 0.780 |
+| L2_wire_excluded | 0.876 | 0.828 | 0.699 | 0.786 | 0.710 | 0.705 | 0.834 |
 
 ## L2 (truck), link 1 × spacing — pooled AUC
 
 | label | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| L2_raw | 0.795 | 0.893 | 0.873 | 0.884 | 0.697 | 0.861 | 0.572 |
+| L2_raw | 0.795 | 0.894 | 0.873 | 0.884 | 0.698 | 0.861 | 0.572 |
 | L2_wire_excluded | 0.858 | 0.816 | 0.781 | 0.799 | 0.711 | 0.760 | 0.778 |
 
 AUC > 0.98 flags at link 1: truck/L2_raw/union_view_frac, truck/L2_raw/union_max_parallax_deg, truck/L2_raw/union_angular_spread, truck/L2_raw/view_frac, truck/L2_wire_excluded/union_max_parallax_deg, truck/L2_wire_excluded/union_angular_spread, garden/L1/union_view_frac, garden/L1/union_max_parallax_deg, garden/L1/union_angular_spread, garden/L1/detachment, garden/L1/view_frac, playroom/L1/detachment
@@ -70,7 +70,7 @@ AUC > 0.98 flags at link 1: truck/L2_raw/union_view_frac, truck/L2_raw/union_max
 
 | scene | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| truck | 0.565 | 0.691 | 0.704 | 0.689 | 0.618 | 0.690 | 0.620 |
+| truck | 0.565 | 0.691 | 0.705 | 0.689 | 0.618 | 0.690 | 0.620 |
 | bicycle | 0.584 | 0.705 | 0.638 | 0.608 | 0.686 | 0.703 | 0.587 |
 | garden | 0.610 | 0.845 | 0.816 | 0.773 | 0.851 | 0.845 | 0.639 |
 | room | 0.634 | 0.838 | 0.775 | 0.763 | 0.724 | 0.835 | 0.715 |
@@ -80,7 +80,7 @@ AUC > 0.98 flags at link 1: truck/L2_raw/union_view_frac, truck/L2_raw/union_max
 
 | scene | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| truck | 0.635 | 0.830 | 0.860 | 0.855 | 0.836 | 0.829 | 0.726 |
+| truck | 0.635 | 0.830 | 0.860 | 0.855 | 0.836 | 0.830 | 0.726 |
 | bicycle | 0.721 | 0.819 | 0.797 | 0.790 | 0.746 | 0.818 | 0.699 |
 | garden | 0.716 | 0.916 | 0.914 | 0.910 | 0.914 | 0.915 | 0.765 |
 | room | 0.616 | 0.886 | 0.883 | 0.877 | 0.799 | 0.883 | 0.685 |
@@ -102,15 +102,15 @@ AUC > 0.98 flags at link 1: truck/L2_raw/union_view_frac, truck/L2_raw/union_max
 
 | label | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| L2_raw | 0.696 | 0.729 | 0.711 | 0.790 | 0.592 | 0.710 | 0.780 |
-| L2_wire_excluded | 0.731 | 0.724 | 0.709 | 0.788 | 0.634 | 0.705 | 0.835 |
+| L2_raw | 0.696 | 0.729 | 0.711 | 0.790 | 0.592 | 0.711 | 0.780 |
+| L2_wire_excluded | 0.731 | 0.724 | 0.709 | 0.788 | 0.634 | 0.705 | 0.834 |
 
 ## L2 (truck), link 0.5 × spacing — pooled AUC
 
 | label | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| L2_raw | 0.545 | 0.865 | 0.874 | 0.878 | 0.608 | 0.861 | 0.572 |
-| L2_wire_excluded | 0.691 | 0.767 | 0.782 | 0.790 | 0.677 | 0.760 | 0.778 |
+| L2_raw | 0.546 | 0.865 | 0.874 | 0.878 | 0.608 | 0.861 | 0.572 |
+| L2_wire_excluded | 0.691 | 0.767 | 0.783 | 0.790 | 0.678 | 0.760 | 0.778 |
 
 AUC > 0.98 flags at link 0.5: truck/L2_raw/union_view_frac, truck/L2_raw/union_max_parallax_deg, truck/L2_raw/union_angular_spread, truck/L2_raw/view_frac, truck/L2_wire_excluded/union_max_parallax_deg, truck/L2_wire_excluded/union_angular_spread, garden/L1/union_view_frac, garden/L1/union_max_parallax_deg, garden/L1/union_angular_spread, garden/L1/detachment, garden/L1/view_frac
 
@@ -118,7 +118,7 @@ AUC > 0.98 flags at link 0.5: truck/L2_raw/union_view_frac, truck/L2_raw/union_m
 
 | scene | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| truck | 0.649 | 0.703 | 0.707 | 0.692 | 0.639 | 0.690 | 0.620 |
+| truck | 0.649 | 0.703 | 0.708 | 0.692 | 0.639 | 0.690 | 0.620 |
 | bicycle | 0.713 | 0.732 | 0.678 | 0.650 | 0.699 | 0.703 | 0.587 |
 | garden | 0.799 | 0.842 | 0.830 | 0.803 | 0.833 | 0.845 | 0.639 |
 | room | 0.797 | 0.912 | 0.831 | 0.830 | 0.838 | 0.835 | 0.715 |
@@ -128,7 +128,7 @@ AUC > 0.98 flags at link 0.5: truck/L2_raw/union_view_frac, truck/L2_raw/union_m
 
 | scene | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| truck | 0.775 | 0.834 | 0.858 | 0.853 | 0.837 | 0.829 | 0.726 |
+| truck | 0.775 | 0.834 | 0.858 | 0.853 | 0.837 | 0.830 | 0.726 |
 | bicycle | 0.789 | 0.836 | 0.782 | 0.773 | 0.758 | 0.818 | 0.699 |
 | garden | 0.919 | 0.939 | 0.931 | 0.923 | 0.927 | 0.915 | 0.765 |
 | room | 0.814 | 0.941 | 0.898 | 0.886 | 0.853 | 0.883 | 0.685 |
@@ -150,15 +150,15 @@ AUC > 0.98 flags at link 0.5: truck/L2_raw/union_view_frac, truck/L2_raw/union_m
 
 | label | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
-| L2_raw | 0.958 | 0.904 | 0.669 | 0.703 | 0.939 | 0.710 | 0.780 |
-| L2_wire_excluded | 0.963 | 0.903 | 0.667 | 0.702 | 0.939 | 0.705 | 0.835 |
+| L2_raw | 0.958 | 0.904 | 0.669 | 0.703 | 0.939 | 0.711 | 0.780 |
+| L2_wire_excluded | 0.963 | 0.903 | 0.667 | 0.702 | 0.939 | 0.705 | 0.834 |
 
 ## L2 (truck), link 2 × spacing — pooled AUC
 
 | label | n_members | union_view_frac | union_max_parallax_deg | union_angular_spread | detachment | view_frac | isolation |
 |---|---|---|---|---|---|---|---|
 | L2_raw | 0.946 | 0.949 | 0.872 | 0.889 | 0.930 | 0.861 | 0.572 |
-| L2_wire_excluded | 0.960 | 0.911 | 0.778 | 0.807 | 0.938 | 0.760 | 0.778 |
+| L2_wire_excluded | 0.960 | 0.911 | 0.779 | 0.808 | 0.938 | 0.760 | 0.778 |
 
 AUC > 0.98 flags at link 2: truck/L2_raw/n_members, truck/L2_raw/union_view_frac, truck/L2_raw/union_max_parallax_deg, truck/L2_raw/union_angular_spread, truck/L2_raw/detachment, truck/L2_raw/view_frac, truck/L2_wire_excluded/n_members, truck/L2_wire_excluded/union_view_frac, truck/L2_wire_excluded/union_max_parallax_deg, truck/L2_wire_excluded/union_angular_spread, truck/L2_wire_excluded/detachment, bicycle/L1/union_view_frac, bicycle/L1/detachment, garden/L1/view_frac, room/L1/union_view_frac
 
@@ -166,15 +166,15 @@ AUC > 0.98 flags at link 2: truck/L2_raw/n_members, truck/L2_raw/union_view_frac
 
 | scene × link / label | N_scope | n_pos | cand_share_of_scope | share_of_pos_in_cand | pos_rate_in_cand | pos_rate_in_main |
 |---|---|---|---|---|---|---|
-| truck × 1 / L1 | 2,530,829 | 1,068,450 | 0.9660 | 1.0000 | 0.4370 | 0.0000 |
-| truck × 1 / L2_raw | 516,491 | 4,985 | 0.8334 | 1.0000 | 0.0116 | 0.0000 |
-| truck × 1 / L2_wire_excluded | 514,388 | 2,882 | 0.8327 | 1.0000 | 0.0067 | 0.0000 |
-| truck × 0.5 / L1 | 2,530,829 | 1,068,450 | 0.9985 | 1.0000 | 0.4228 | 0.0000 |
-| truck × 0.5 / L2_raw | 516,491 | 4,985 | 0.9927 | 1.0000 | 0.0097 | 0.0000 |
-| truck × 0.5 / L2_wire_excluded | 514,388 | 2,882 | 0.9926 | 1.0000 | 0.0056 | 0.0000 |
-| truck × 2 / L1 | 2,530,829 | 1,068,450 | 0.9169 | 1.0000 | 0.4604 | 0.0000 |
-| truck × 2 / L2_raw | 516,491 | 4,985 | 0.5929 | 1.0000 | 0.0163 | 0.0000 |
-| truck × 2 / L2_wire_excluded | 514,388 | 2,882 | 0.5912 | 1.0000 | 0.0095 | 0.0000 |
+| truck × 1 / L1 | 2,531,534 | 1,069,154 | 0.9660 | 1.0000 | 0.4372 | 0.0000 |
+| truck × 1 / L2_raw | 516,497 | 4,991 | 0.8334 | 1.0000 | 0.0116 | 0.0000 |
+| truck × 1 / L2_wire_excluded | 514,394 | 2,888 | 0.8327 | 1.0000 | 0.0067 | 0.0000 |
+| truck × 0.5 / L1 | 2,531,534 | 1,069,154 | 0.9985 | 1.0000 | 0.4230 | 0.0000 |
+| truck × 0.5 / L2_raw | 516,497 | 4,991 | 0.9927 | 1.0000 | 0.0097 | 0.0000 |
+| truck × 0.5 / L2_wire_excluded | 514,394 | 2,888 | 0.9926 | 1.0000 | 0.0057 | 0.0000 |
+| truck × 2 / L1 | 2,531,534 | 1,069,154 | 0.9169 | 1.0000 | 0.4606 | 0.0000 |
+| truck × 2 / L2_raw | 516,497 | 4,991 | 0.5929 | 1.0000 | 0.0163 | 0.0000 |
+| truck × 2 / L2_wire_excluded | 514,394 | 2,888 | 0.5912 | 1.0000 | 0.0095 | 0.0000 |
 | bicycle × 1 / L1 | 6,071,563 | 1,962,278 | 0.7509 | 1.0000 | 0.4304 | 0.0000 |
 | bicycle × 0.5 / L1 | 6,071,563 | 1,962,278 | 0.7851 | 1.0000 | 0.4117 | 0.0000 |
 | bicycle × 2 / L1 | 6,071,563 | 1,962,278 | 0.6939 | 0.9933 | 0.4626 | 0.0071 |

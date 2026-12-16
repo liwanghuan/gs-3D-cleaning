@@ -1,6 +1,8 @@
 # T7 Coverage — truck (with the four protocol-v1 scenes for comparison)
 Run: 2026-12-01 · config: `configs/protocol_v1.yaml` (`coverage_T7`) + `configs/T1_truck.yaml` · commit: e2fa1b3
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** on truck, 197,473 of 2,541,226 Gaussians (7.77 %) are seen by fewer than 3 of 40 sampled training views. The case raw view count misses — many views but nearly parallel rays — is rare: 1,642 of 1,317,986 Gaussians seen by ≥ 10 views (0.12 %) have a maximum parallax below 5°.
 
 ## What I did

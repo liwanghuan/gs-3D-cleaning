@@ -1,6 +1,8 @@
 # Matched photo-consistency — truck
 Run: 2026-11-24 · config: `configs/photo_consistency_matched.yaml` · commit: 677b576 (code that produced these numbers)
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 **In one sentence:** matching the view set and keeping only camera-facing truck surface lowered the reference's colour variation from 0.196 to 0.116, but not to the pre-set 0.098. So the positive control **fails**, and by the rule fixed before running, this method is not used to judge floaters.
 
 ## What I did

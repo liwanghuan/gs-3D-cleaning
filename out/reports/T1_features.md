@@ -1,6 +1,8 @@
 # T1 Feature extraction — truck
 Run: 2026-10-20 · config: `configs/T1_truck.yaml` · commit: 82f8bfc (code that produced these numbers)
 
+> **Note 2026-12-16.** The truck numbers in this report were computed at 1957 × 1091 px. The published photographs are 979 × 546 px. The numbers below are kept as first reported; the corrected ones are in `out/reports/truck_resolution_rerun.md` and in the regenerated files next to this report.
+
 ## What I did
 I ported `extract_features_cpu.py` to `src/extract_features.py` and ran it on the published Inria 3DGS truck model (iteration 30000) with its COLMAP `sparse/0`. It writes one parquet row per Gaussian, with 22 columns. Opacity goes through a sigmoid, scales through exp, and quaternions are normalised. Each Gaussian is projected with the EWA Jacobian, plus the 0.3 px² low-pass and the 1.3·tan(fov/2) Jacobian clamp from the reference rasteriser. Accumulation runs one view at a time into `[N]` buffers. The run used 40 views, taken at a fixed stride from the 219 **training** views.
 

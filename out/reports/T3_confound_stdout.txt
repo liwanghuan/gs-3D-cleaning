@@ -11,7 +11,7 @@ all        2541226        100      1078846            42.45 0.006537   0.04222  
 [2] AUC of features against `unsupported` (tie-aware rank AUC)
               artefact_if  auc_all  auc_far   delta  n_pos_all  n_neg_all  n_pos_far  n_neg_far
 feature                                                                                        
-contrib_ratio        high   0.2194   0.2617  0.0423    1078846    1462380    1078846    1201523
-view_frac             low   0.8311   0.7959 -0.0352    1078846    1462380    1078846    1201523
+contrib_ratio        high   0.2298   0.2715  0.0418    1078846    1462380    1078846    1201523
+view_frac             low   0.8312   0.7960 -0.0352    1078846    1462380    1078846    1201523
 isolation            high   0.7260   0.6900 -0.0360    1078846    1462380    1078846    1201523
 opacity               low   0.5314   0.5224 -0.0090    1078846    1462380    1078846    1201523

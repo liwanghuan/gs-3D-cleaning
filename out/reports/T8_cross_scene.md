@@ -1,6 +1,8 @@
 # T8 — Cross-scene, protocol v1 — truck, bicycle, garden, room, playroom
 Run: 2026-11-24 · config: `configs/protocol_v1.yaml` (+ generated `configs/T1_<scene>.yaml`) · commit: 52cab86
 
+> **Corrected 2026-12-16.** The truck rows were recomputed at 979 × 546 px, the size of the published photographs; they had been computed at 1957 × 1091 px. No feature ranking or stability conclusion changes. Old and new values: `out/reports/truck_resolution_rerun.md`. The other four scenes are unchanged.
+
 ## What I did
 Ran one frozen pipeline (`src/run_scene.sh`: T1 features → pre-registered extra signals → T3/T4 evaluation → T6/T7) unchanged on five scenes, and scored 8 signals against the COLMAP label L1 (`unsupported` = distance to nearest sparse point > 20 × median sparse spacing). The protocol was signed off by the researcher before any new scene was downloaded. AUC is the tie-aware Mann–Whitney statistic over Gaussians seen by ≥ 1 of 40 sampled training views, pooled and as an N-weighted mean within 10 equal-count strata of mean camera depth (a stratum counts only with ≥ 1,000 per class). The cross-scene verdict uses the pre-registered rule: a feature is *stable* only if its within-depth AUC is on the same side of 0.5 on all five scenes. T5 (needles) uses option B, chosen by the researcher before it ran: near ≤ 1 × median COLMAP spacing, far > 20 × (= L1 τ), ambiguous in between.
 
@@ -9,7 +11,7 @@ Ran one frozen pipeline (`src/run_scene.sh`: T1 features → pre-registered extr
 ### Scope and label per scene
 | scene | dataset | Gaussians N | unseen (excluded) | seen N | L1+ (seen) | L1+ % | strata used |
 |---|---|---|---|---|---|---|---|
-| truck | T&T | 2,541,226 | 10,397 | 2,530,829 | 1,068,450 | 42.22 | 9 / 10 |
+| truck | T&T | 2,541,226 | 9,692 | 2,531,534 | 1,069,154 | 42.23 | 9 / 10 |
 | bicycle | Mip-NeRF 360 | 6,131,954 | 60,391 | 6,071,563 | 1,962,278 | 32.32 | 8 / 10 |
 | garden | Mip-NeRF 360 | 5,834,784 | 132,875 | 5,701,909 | 529,539 | 9.29 | 8 / 10 |
 | room | Mip-NeRF 360 | 1,593,376 | 221,676 | 1,371,700 | 119,026 | 8.68 | 8 / 10 |
@@ -20,7 +22,7 @@ Training views: truck 219, bicycle 169, garden 161, room 272, playroom 196 (ever
 ### Within-depth AUC against L1 (the primary number)
 | scene | contrib_ratio | view_frac | isolation | opacity | max_parallax | sh_rest_ratio | contrib_F1 | contrib_F2 |
 |---|---|---|---|---|---|---|---|---|
-| truck | 0.397 | 0.690 | 0.620 | 0.518 | 0.704 | 0.474 | 0.698 | 0.381 |
+| truck | 0.414 | 0.690 | 0.620 | 0.518 | 0.705 | 0.474 | 0.708 | 0.369 |
 | bicycle | 0.395 | 0.703 | 0.587 | 0.489 | 0.640 | 0.456 | 0.705 | 0.355 |
 | garden | 0.271 | 0.845 | 0.639 | 0.505 | 0.815 | 0.437 | 0.845 | 0.248 |
 | room | 0.328 | 0.835 | 0.715 | 0.602 | 0.774 | 0.557 | 0.836 | 0.321 |
@@ -43,16 +45,16 @@ Pooled AUCs and the far-from-init (T3) AUCs are in `out/reports/protocol_v1/T8_t
 ### Redundancy (Spearman ρ with view_count, seen Gaussians, random 500,000 per scene, seed 0; `src/redundancy.py`)
 | signal | truck | bicycle | garden | room | playroom |
 |---|---|---|---|---|---|
-| contrib_F1 | −0.797 | −0.979 | −0.964 | −0.808 | −0.687 |
-| max_parallax_deg | +0.873 | +0.822 | +0.977 | +0.616 | +0.642 |
-| contrib_ratio | +0.794 | +0.737 | +0.732 | +0.525 | +0.563 |
-| contrib_F2 | +0.777 | +0.790 | +0.850 | +0.510 | +0.439 |
+| contrib_F1 | −0.849 | −0.979 | −0.964 | −0.808 | −0.687 |
+| max_parallax_deg | +0.874 | +0.822 | +0.977 | +0.616 | +0.642 |
+| contrib_ratio | +0.781 | +0.737 | +0.732 | +0.525 | +0.563 |
+| contrib_F2 | +0.776 | +0.790 | +0.850 | +0.510 | +0.439 |
 | isolation | −0.328 | −0.413 | −0.310 | −0.093 | −0.017 |
 
 ### T3 per scene (near-init = within 1 × median init spacing of an `input.ply` point)
 | scene | far-init share | L1+ near-init | view_frac AUC far-init | isolation AUC far-init |
 |---|---|---|---|---|
-| truck | 89.73 % | 0 | 0.794 | 0.691 |
+| truck | 89.73 % | 0 | 0.794 | 0.690 |
 | bicycle | 83.12 % | 0 | 0.760 | 0.637 |
 | garden | 82.46 % | 0 | 0.897 | 0.740 |
 | room | 85.49 % | 0 | 0.871 | 0.661 |
@@ -74,7 +76,7 @@ Median opacity in the subset is 0.02–0.14 on every scene and group (`<scene>_T
 ### T6 dilation: median shift, L1+ minus L1− (seen; decades of log10; planarity raw; 95 % bootstrap CI, 1,000 resamples, seed 0)
 | scene | volume | scale_max | anisotropy | planarity |
 |---|---|---|---|---|
-| truck | +0.728 [+0.721, +0.734] | +0.209 [+0.208, +0.210] | −0.010 [−0.014, −0.007] | −0.033 [−0.033, −0.032] |
+| truck | +0.728 [+0.722, +0.734] | +0.209 [+0.208, +0.210] | −0.011 [−0.014, −0.008] | −0.033 [−0.033, −0.032] |
 | bicycle | +1.280 [+1.276, +1.283] | +0.223 [+0.223, +0.224] | −0.368 [−0.370, −0.366] | +0.089 [+0.089, +0.090] |
 | garden | +1.774 [+1.769, +1.780] | +0.314 [+0.313, +0.316] | −0.564 [−0.567, −0.560] | +0.041 [+0.040, +0.042] |
 | room | +1.170 [+1.161, +1.179] | +0.220 [+0.218, +0.222] | −0.207 [−0.212, −0.203] | +0.108 [+0.105, +0.110] |
@@ -85,7 +87,7 @@ N per group: the L1+/L1− seen counts in the scope table.
 ### T7 coverage (all Gaussians; 40 sampled views)
 | scene | N | seen by < 3 views | median angular spread | max parallax p10 / p50 (deg, seen by ≥ 2) | ≥ 10 views but parallax < 5° |
 |---|---|---|---|---|---|
-| truck | 2,541,226 | 7.77 % | 0.005 | 5.7 / 19.8 | 1,642 of 1,317,986 |
+| truck | 2,541,226 | 7.68 % | 0.005 | 5.7 / 19.8 | 1,642 of 1,320,267 |
 | bicycle | 6,131,954 | 15.95 % | 0.005 | 5.4 / 16.9 | 0 of 1,850,721 |
 | garden | 5,834,784 | 19.96 % | 0.016 | 12.0 / 32.8 | 0 of 3,136,227 |
 | room | 1,593,376 | 23.19 % | 0.101 | 14.2 / 102.8 | 0 of 761,201 |
