@@ -1,0 +1,15 @@
+PASS 1 read: values and column lookup
+PASS 2 no edit: output file identical, byte for byte
+PASS 3 edit: frozen rows bitwise identical, free rows as edited | 532 frozen, 468 edited
+PASS 4 one frozen value moved by one float step is caught | 1 frozen Gaussians moved
+PASS 5 NaN in an edited row refused | edited rows contain NaN or infinity
+PASS 6 changed Gaussian count refused | new values must be float32 (1000, 62), got float32 (999, 62)
+PASS 7 overwriting the original refused | refusing to overwrite the original model
+PASS 8 truncated file refused | <tmp>/tmpgkww9c1d/t.ply: 247996 data bytes, expected 248000
+PASS 9 PSNR by hand: constant difference 0.1 is 20 dB | 20.0
+PASS 10 SSIM of an image with itself is 1
+PASS 11 SSIM equals a brute-force loop | diff 5.6e-17
+PASS 12 image outside [0, 1] refused | image values must be finite and in [0, 1]
+PASS 13 real model, no edit: file identical | N = 2541226
+PASS 14 real model, edited: frozen rows bitwise identical | 1269520 frozen, 1271706 edited
+14/14 pass

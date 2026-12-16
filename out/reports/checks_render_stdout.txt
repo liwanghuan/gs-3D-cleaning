@@ -1,0 +1,19 @@
+PASS 1 one Gaussian equals the image computed by hand | max diff 5.1e-08, centre pixel [0.72 0.4  0.16]
+PASS 2 two Gaussians: near one covers far one, background last | [0.6  0.28 0.12]
+PASS 3 file order does not matter
+PASS 4 a Gaussian behind the camera is invisible
+PASS 5 hold-out split as in 3DGS (every 8th by name)
+PASS 6 same image as OpenSplat's CPU renderer (degree-3 SH) | 2 views, 300 Gaussians; difference in grey levels of 255: max 1.00, mean 0.37
+PASS 7 true model scores at the 8-bit rounding limit | PSNR 60.27 dB, SSIM 0.99988
+PASS 8 damaged model scores lower | PSNR 25.75 dB, SSIM 0.90250
+PASS 9 photo of another size than its camera refused | 000.png: photo is (96, 64), camera is (48, 64)
+PASS 10 loss SSIM equals the reported SSIM
+PASS 11 P1 local: everything beyond the radius is bitwise identical | 267 frozen, 33 free
+PASS 12 P2: same number and order of Gaussians, same header
+PASS 13 held-out views are never used
+PASS 14 refit recovers the damage (synthetic, held-out views) | PSNR 25.75 -> 28.03 dB after 40 steps
+PASS 15 P4: one single step already updates every parameter group | {'xyz': 1.0, 'f_dc': 1.0, 'f_rest': 1.0, 'opacity': 1.0, 'scale': 1.0, 'rot': 1.0}
+PASS 16 same seed gives the same file on this CPU
+PASS 17 a freeze that leaks is caught and nothing is written | 3 frozen Gaussians moved
+PASS 18 no file left behind by the refused run
+18/18 pass

@@ -1,6 +1,8 @@
 # GPU backlog — work that waits for a GPU
 
-Created 2026-12-14. Collects every task that needs rendering, training or CUDA and so cannot run under AGENTS.md §1.5 (CPU and numpy only). Each item states why it needs a GPU, what it produces, what it depends on, and what it serves: the paper, the cleaning agent, or both.
+Created 2026-12-14. Updated 2026-12-16: patched OpenSplat replaced by our own program on gsplat (researcher's decision; reasons in `docs/agent_design.md` §2c).
+
+Collects every task that needs rendering, training or CUDA and so cannot run under AGENTS.md §1.5 (CPU and numpy only). Each item states why it needs a GPU, what it produces, what it depends on, and what it serves: the paper, the cleaning agent, or both.
 
 Sources:
 - `docs/agent_design.md` §2c, §6;
@@ -14,8 +16,8 @@ Sources:
 | # | Precondition | Owner | Status (2026-12-14) |
 |---|---|---|---|
 | C1 | Google Cloud research credits active | Google | Applied 2026-12-07. A decision is expected 4–6 weeks after applying. Project start 2027-01-01; the credits must be activated within 60 days. |
-| C2 | Professor approves GPU training and rendering. This changes AGENTS.md §1.5; the change is logged with old rule, new rule and reason. | professor | Open (agent_design §6, decisions 7 and 9) |
-| C3 | Professor approves the OpenSplat dependency and its AGPL-3.0 licence. Our patches stay in a separate repository. | professor | Open (decision 8) |
+| C2 | GPU training and rendering allowed. This changes AGENTS.md §1.5; the change is logged with old rule, new rule and reason. | researcher | Lifted by the researcher 2026-12-14: the rule existed only because there was no GPU. Still to be logged in AGENTS.md when GPU work starts |
+| C3 | Dependencies PyTorch and gsplat (Apache-2.0). Replaces the OpenSplat / AGPL-3.0 question. | researcher | **Approved 2026-12-16** |
 | C4 | Researcher OK for each data download, after the sizes are listed | researcher | Per download |
 | C5 | Cost guard on the GCP project: budget alert, VM stopped when idle | researcher + agent | Not set up |
 
@@ -49,28 +51,25 @@ Budget in the credits application: one NVIDIA L4 (g2-standard-4) for about 100 h
      - L2 label with τ_scan = L1 τ × alignment scale;
      - `paper_baselines.py`, `paper_evaluate.py`, `paper_sensitivity.py`.
 - **Serves:** paper. This is its largest weakness: today every laser-label number comes from truck alone.
-- **Depends on:** C1, C2, C4, C5. The trainer is the Inria reference implementation, not OpenSplat, so the models match the published ones.
-- **Open:** whether the Inria trainer (CUDA) or OpenSplat is used here. The config says Inria. If that changes, log it.
+- **Depends on:** C1, C2, C4, C5. The trainer is the Inria reference implementation, not gsplat, so the models match the published ones.
+- **Open:** whether the Inria trainer or gsplat is used here. The config says Inria. If that changes, log it.
 
 ---
 
 ## Priority 2 — needed for the cleaning agent (repair and verification)
 
-### G0 · Cloud setup and OpenSplat build (prerequisite for G1, G3–G5)
+### G0 · Cloud setup and gsplat install (prerequisite for G1, G3–G5)
 - Create a GCP VM: g2-standard-4 with an L4 and a 100 GB balanced disk. Add a budget alert and an auto-stop (C5).
-- Build OpenSplat for CUDA at a pinned commit.
-- Write patches P1–P4 (agent_design §2c):
-  - P1: freeze mask;
-  - P2: no densification, pruning or opacity reset;
-  - P3: evaluation mode that renders a camera list and writes per-image PSNR and SSIM;
-  - P4: constant optimiser cadence.
-- Run the synthetic tests for P1–P4 before any real scene.
+- Install PyTorch and gsplat at pinned versions.
+- Our evaluation (P3) and refit (P1, P2, P4) programs are written and tested on the Mac beforehand, on small scenes (agent_design §2c).
+- Re-run those tests on the GPU, and compare gsplat with our reference renderer on the same small scene, before any real scene.
+- Measure the GPU memory for truck and bicycle.
 - Record the GPU hours for one truck training run, so G2–G5 can be costed.
 
 ### G3 · B0 calibration run
-- Train OpenSplat from scratch on truck with the unmodified recipe and the same training split. Score it on the held-out views (every 8th image).
+- Train gsplat from scratch on truck with its unmodified default recipe and the same training split. Score it on the held-out views (every 8th image).
 - Repeat over several fixed seeds. This gives the seed-to-seed noise floor.
-- **Purpose:** establish whether OpenSplat-trained and Inria-trained models are comparable, and how big a "real" improvement must be.
+- **Purpose:** establish whether gsplat-trained and Inria-trained models are comparable, and how big a "real" improvement must be.
 
 ### G4 · Verification renders, P3 (pipeline step [8])
 - Render the held-out and training views before and after each repair, on the same build and backend. Report per-image PSNR and SSIM.
@@ -104,7 +103,7 @@ Budget in the credits application: one NVIDIA L4 (g2-standard-4) for about 100 h
   - R3b moves all Gaussians, with no densification (P2).
 - Settings fixed before the first run (decision 11): refit radius in spacing units, step count, seeds.
 - Reported over several seeds as mean and range. GPU training is not bitwise deterministic.
-- Memory: truck needs about 5 GB, garden and bicycle about 12 GB (from the OpenSplat README figure). All fit on a 24 GB L4.
+- Memory: to be measured with gsplat in G0. The earlier figures (truck about 5 GB, garden and bicycle about 12 GB) came from the OpenSplat README and no longer apply.
 
 ---
 
@@ -125,10 +124,10 @@ Budget in the credits application: one NVIDIA L4 (g2-standard-4) for about 100 h
 
 ---
 
-## Before any render: one inconsistency to check
-- The local truck images are 979×546. `cameras.json` says the model was trained at 1957×1091.
-- The `protocol_v1` changes log says truck is unaffected (COLMAP size = image size), and `T1_truck` uses `train_max_width: 0`.
-- Before G3–G5, check which resolution the published model used and render at that size. Otherwise PSNR comparisons are wrong.
+## Before any render: truck image size (resolved 2026-12-16)
+- The photographs are 979×546 (all 251). The COLMAP camera is 1957×1091, and `cameras.json` repeats the COLMAP size, so it is no evidence of the training size. With `resolution=1`, 3DGS trains at the photograph's size. **Render truck at 979×546**, with the intrinsics scaled.
+- `src/views.py` refuses a photo whose size differs from its camera. The scaling rule still has to be added there, as an explicit config setting.
+- The `protocol_v1` changes log wrongly says truck is unaffected, and truck's stored features were computed at 1957×1091. Measured effect (`src/diag_truck_resolution.py`, N = 2,541,226): within-depth AUC changes by at most 0.0002 for `view_frac`, `max_parallax_deg` and `refine_view_weight`, and by +0.018 (L1) to +0.046 (L2) for `contrib_ratio`, which stays below 0.5. Whether to recompute truck is the researcher's decision.
 
 ---
 

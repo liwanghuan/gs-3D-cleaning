@@ -1,6 +1,6 @@
-# Cleaning agent — design draft v0.3
+# Cleaning agent — design draft v0.4
 
-Status: DRAFT v0.3 2026-12-07 (v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate; v0.3 fixes the toolchain to C2 OpenSplat, splits R3 into local and full refit, adds the compute plan in §2c and the open-source plan in §7). For discussion with the researcher, then the professor. Nothing here is built yet.
+Status: DRAFT v0.4 2026-12-16 (v0.4 replaces patched OpenSplat by our own program on gsplat, §2c; v0.1 2026-12-02; v0.2 adds repair and the rendering feasibility estimate; v0.3 fixes the toolchain to C2 OpenSplat, splits R3 into local and full refit, adds the compute plan in §2c and the open-source plan in §7). For discussion with the researcher, then the professor. Built so far (2026-12-16): the render, evaluation and refit programs of §2c, tested on synthetic scenes on the CPU only. Nothing else is built.
 
 ## 1. What the agent is for
 The agent takes a trained 3DGS scene and returns **per-Gaussian labels with evidence**: artefact class, how sure, and why. It never deletes or edits anything on its own. Repair (removal or soft edits, §2 [7]) runs only on reviewed units and needs confirmation.
@@ -35,7 +35,7 @@ The design follows directly from protocol v1 and v2 (`out/reports/milestone_T1_T
         │
  [6] Label & log          per-Gaussian labels, reviewer, evidence pointer    (NEW)
         │
- [7] Repair (on request)  R1/R2 edits on CPU; R3 refit with OpenSplat      (NEW, §2c)
+ [7] Repair (on request)  R1/R2 edits on CPU; R3 refit with gsplat         (NEW, §2c)
         │
  [8] Verify repair        held-out views before / after                     (NEW, gated: rendering)
         │
@@ -103,7 +103,7 @@ Labels say **where** to act; repair says **how**. Repair runs only on reviewed u
 |---|---|---|---|---|
 | **R1 Remove** | drop the unit's Gaussians from a copy of the .ply | `floater`; `needle` confirmed as artefact | CPU | a floater that fakes a highlight leaves the highlight missing in the training views it served |
 | **R2 Soft edit** | change attributes, keep the Gaussian: scale opacity by a fixed factor; cap a needle's long axis at a fixed multiple of its middle axis; shrink an oversized blob's scales | `floater` (opacity); `needle` (axis cap); `dilation` (scale) | CPU | holes or seams where the edited Gaussian used to cover; nothing refills them without optimisation |
-| **R3a Local refit** | after R1/R2, optimise only the Gaussians within a fixed radius of the edited units for a fixed number of steps on the training views; all others frozen; no densification | all classes | patched OpenSplat on a CUDA GPU (§2c) and approval to train | the refit can recreate the same artefact; must be checked on held-out views |
+| **R3a Local refit** | after R1/R2, optimise only the Gaussians within a fixed radius of the edited units for a fixed number of steps on the training views; all others frozen; no densification | all classes | our refit program on a CUDA GPU (§2c) and approval to train | the refit can recreate the same artefact; must be checked on held-out views |
 | **R3b Full refit** | after R1/R2, resume from the repaired .ply and optimise **all** Gaussians for the same fixed number of steps; no densification | all classes | as R3a | can move real geometry far from the edits; it is the comparison that shows whether freezing matters |
 
 R3a and R3b are always run on the same repaired .ply with the same steps, seeds and backend, so the only difference is what is allowed to move.
@@ -119,8 +119,8 @@ The dataset already contains the right test: every 8th image is held out of trai
 
 - Render the held-out views before and after repair and compare with the photographs (PSNR, SSIM; LPIPS only if it can run on CPU).
 - Also render the training views. A floater fitted to its training views should, once removed, make **training** views slightly worse and **held-out** views better. Measuring both directly tests the project's premise (§0 of AGENTS.md).
-- **Renderer:** patched OpenSplat in evaluation mode (§2c, P3). Before / after comparisons always use the same build and backend.
-- **Renderer correctness check before any repair is scored:** render the unmodified model on the held-out views and compare with the published held-out PSNR, within a tolerance fixed in the config. Caveat found 2026-12-07: the photos we have are 979 × 546 px, while the published model was trained and scored at 1957 × 1091 (`cameras.json`). The published value is therefore only an approximate reference; the tolerance must be set with this in mind before the run. If the check fails, stop.
+- **Renderer:** our evaluation program on gsplat (§2c, P3). Before / after comparisons always use the same gsplat version and backend.
+- **Renderer correctness check before any repair is scored:** render the unmodified model on the held-out views and compare with the published held-out PSNR, within a tolerance fixed in the config. **Resolution (corrected 2026-12-16):** truck is rendered at 979 × 546 px, the size of the published photographs. `cameras.json` says 1957 × 1091 only because 3DGS writes the COLMAP camera size there; with `resolution=1` (cfg_args) it trains at the size of the photographs. That the authors trained on the same files as the published ones is inferred, not confirmed; this PSNR check will test it. If the check fails, stop.
 - Report per scene, per repair level, with N views. Regions are not cherry-picked: full images, all held-out views.
 
 Until rendering is approved, a repair can only be reported as "what was changed" (counts per class and level), never as "the scene got better".
@@ -155,13 +155,69 @@ What the product leaves out: tile binning, per-tile depth sort, per-pair gathers
 | **C2 OpenSplat on Apple Metal** | existing C++ 3DGS implementation with Metal (MPS) and CPU backends | yes (C++ build, Xcode Metal toolchain; AGPL-3.0) | yes (it is a trainer) | the CPU backend is reported as ~100 × slower than GPU |
 | C3 other Apple-silicon ports | e.g. gsplat-mps, msplat | yes | possibly | not checked beyond their READMEs |
 
-**Decision 2026-12-07 (researcher): C2.** See §2c.
+**Decision 2026-12-07 (researcher): C2.** Superseded 2026-12-16 by our own program on gsplat, see §2c.
 
 "No GPU" in AGENTS.md means no CUDA. This Mac's Metal GPU is not used yet, and C2 would use it. Both C1 and C2 need the professor's decision on rendering; C2 also needs a decision on the dependency and, for R3, on training.
 
 Sources: [OpenSplat README](https://github.com/pierotofy/OpenSplat/blob/main/README.md) (CPU and Metal backends, CPU ~100 × slower); [OpenSplat adds Mac GPU acceleration](https://radiancefields.com/opensplat-adds-mac-gpu-acceleration); [gsplat-mps](https://github.com/iffyloop/gsplat-mps); [msplat](https://github.com/rayanht/msplat); [gsplat paper](https://arxiv.org/html/2409.06765v1) (pure-PyTorch reference implementation).
 
-## 2c. C2 plan: OpenSplat for verification and refit (v0.3, 2026-12-07)
+## 2c. Toolchain: our own program on the gsplat library (v0.4, 2026-12-16)
+**Decision (researcher, 2026-12-16):** repair and verification are a small Python program of our own that calls **gsplat** for rasterisation and gradients. New dependencies approved by the researcher: **PyTorch** and **gsplat**. This replaces the OpenSplat plan of 2026-12-07, which is kept below as §2c-old.
+
+**Why the change**
+
+| | OpenSplat (old) | own program + gsplat (new) |
+|---|---|---|
+| Why it was attractive | runs on this Mac, and is renderer and trainer in one | refit was always going to run on a CUDA GPU in the cloud, where gsplat runs |
+| What we have to do | switch off parts of somebody else's C++ training loop (patches P1–P4) | write only the loop we need, in Python, next to our other code |
+| Recipe | densification differs from Inria's (multi-view scores, edge weighting, 5 M cap), so it needs its own calibration | its README states that its script reproduces the official results; we still check this ourselves (G3) |
+| Licence | AGPL-3.0; patches must live in a separate fork | Apache-2.0 |
+
+Two problems found while writing P1 also counted: OpenSplat's load/save round trip shifts positions and scales at float32 rounding level (B2 report), and a resumed run with a low step number silently drops to low SH degrees.
+
+**What becomes of P1–P4.** The functions stay, but as ordinary code in our program instead of patches:
+
+| function | how |
+|---|---|
+| **P1 Freeze** | only the free rows are given to the optimiser; frozen rows are constants in the render. On save, frozen rows are copied from the original file bytes, after a check that they did not move. "Frozen" = **bitwise identical in the saved .ply** (researcher, 2026-12-16). |
+| **P2 No densification** | our loop has no clone, split, prune or opacity reset. The number and order of Gaussians cannot change. |
+| **P3 Evaluation** | render a fixed list of cameras, write the images and per-image PSNR and SSIM. |
+| **P4 Update every step** | our loop steps the optimiser every iteration, at full SH degree, with learning rates fixed in the config. |
+
+**Status 2026-12-16: written, tested on the CPU with synthetic scenes; not yet run on a GPU or on a real scene.**
+
+| file | content |
+|---|---|
+| `src/splat_io.py` | read and write .ply, freeze check (P1) |
+| `src/render.py` | backends `gsplat` (GPU; never run so far) and `reference` (tests only, at most 50,000 Gaussians) |
+| `src/views.py` | COLMAP cameras, photographs, hold-out split |
+| `src/evaluate_views.py`, `src/image_metrics.py` | P3 |
+| `src/refit.py` | P1, P2, P4; every setting must be given in the config, there are no defaults |
+| `src/checks_repair.py`, `src/checks_render.py` | 14 and 18 checks, all pass (`out/reports/checks_*_stdout.txt`). The reference renderer agrees with OpenSplat's CPU image to within one grey level of 255 on 300 Gaussians, 2 views |
+
+Environment: `.venv-torch` (Python 3.12, PyTorch 2.7.1, `requirements-torch.txt`), separate from the numpy environment.
+
+**Metric definitions:** PSNR over all pixels and channels of one image, values in [0, 1]; SSIM with an 11 × 11 Gaussian window, σ = 1.5, zero padding, C1 = 0.01², C2 = 0.03², averaged over pixels and channels. These are the Inria definitions. The mean over images is reported with N and the per-image values.
+
+**Where it runs**
+- **Real scenes: NVIDIA GPU only.** gsplat needs CUDA. Its "PyTorch" reference function (`_rasterization`) also calls the CUDA backend, so it does not run on this Mac either (checked in its source, 2026-12-16).
+- **This Mac: synthetic and very small scenes only**, through a slow reference renderer of our own in plain PyTorch, with the same conventions (EWA projection, 0.3 px² low-pass). It exists to test our code without a GPU and later to cross-check gsplat on the same small scenes. It is not used for any reported result.
+
+**Checks before any repair is scored**
+1. Synthetic tests: a one-Gaussian image computed by hand; frozen rows bitwise identical; the Gaussian count unchanged; a deliberately broken freeze is caught.
+2. On the GPU: gsplat against our reference renderer on the same small scene.
+3. On the GPU: the unmodified published model on the held-out views, against its published PSNR ([8]).
+
+**Not settled yet**
+- gsplat version to pin. The last release is v1.5.3 (2025-07-04); the main branch is newer and needs PyTorch ≥ 2.7. Decided at G0.
+- Memory. The table in §2c-old uses OpenSplat's figure and does not carry over; gsplat is measured at G0.
+- Refit learning rates, radius, steps and seeds (decision 11), fixed before the first R3 run.
+
+**Reproducibility:** GPU training is not bitwise deterministic. Every R3 result is reported over several fixed seeds as mean and range, never as a single run. The gsplat and PyTorch versions and all configs are committed.
+
+## 2c-old. SUPERSEDED 2026-12-16 — C2 plan: OpenSplat for verification and refit (v0.3, 2026-12-07)
+> Replaced by §2c above and kept for the record. P1 was written and tested as an OpenSplat patch (12 / 12 tests, CPU only) in `~/Documents/opensplat/patches/`, outside this repository. It is kept as a fallback and is not used. P2–P4 were never written as patches.
+
 The researcher chose C2 for the whole repair stage (R3a, R3b) and for verification ([8]). R1 and R2 stay numpy edits of the .ply on CPU.
 
 **What OpenSplat already has** (read from its source, main branch, 2026-12-07):
@@ -236,14 +292,14 @@ There is no fully automatic mode. Under the current evidence, automatic deletion
 | 5 | z-buffer for occlusion-aware visibility (better "seen", unlocks colour evidence) | professor | gated |
 | 6 | First scene for an end-to-end run | researcher | truck (has L2 and existing human judgements) |
 | 7 | Rendering allowed **for verification only** (held-out and training views, before / after repair) | professor | gated; without it repairs are reported as changes, not improvements |
-| 8 | Renderer and trainer | researcher (2026-12-07) | **decided: C2 OpenSplat**, patched (§2c); professor to confirm the new dependency and its AGPL license |
+| 8 | Renderer and trainer | researcher (2026-12-16) | **decided: our own program on gsplat** (Apache-2.0) and PyTorch (§2c). Replaces the 2026-12-07 decision for patched OpenSplat; the AGPL question no longer arises |
 | 9 | R3a / R3b refit and B0 retraining on a cloud GPU (changes AGENTS.md §1.5, to be logged) | professor | gated; needs the research credits |
 | 10 | Repair parameters: opacity factor, needle axis cap, dilation shrink | researcher | fixed before the first verified repair |
 | 11 | R3 settings: refit radius (spacing units), step count, seeds | researcher | fixed before the first R3 run |
 
 ## 7. Open-source release plan (v0.3, 2026-12-07)
 
-**License:** MIT for this repository (researcher's decision, 2026-12-07; `LICENSE`). The OpenSplat patches (§2c) are AGPL-3.0 because OpenSplat is, and live in a separate fork that this tool only calls as an external program. Check NTU's software / IP rules with the professor before the first tagged release.
+**License:** MIT for this repository (researcher's decision, 2026-12-07; `LICENSE`). gsplat (Apache-2.0) is used as a library and is credited. No AGPL code is used since 2026-12-16 (§2c). Check NTU's software / IP rules with the professor before the first tagged release.
 
 ### 7.1 What the tool is, and is not
 A tool to **audit and repair a trained 3DGS scene**: per-Gaussian evidence → triage → review units → labels → graded, reversible repair → verification on held-out views. It is not a one-click cleaner. The measured signals can rank candidates, not decide them, and the tool says so in its output.
@@ -260,20 +316,20 @@ Claims below are "to our knowledge". A systematic related-work search (3DGS prun
 | N5 | **Label first, then graded and reversible repair.** R1 remove, R2 soft edit, R3a local refit (rest frozen), R3b full refit; every edit logged and exactly undoable; real structure and unreviewed units never edited. | Most cleaning is a one-way deletion. Graded repair lets the effect of each level be measured separately; R3a vs R3b isolates whether freezing matters. | design only (§2 [7], §2c); not built. |
 | N6 | **Verification that tests the premise.** Removing a floater should make **training** views slightly worse and **held-out** views better, because the floater was fitted to the training views. Measuring both directly tests why floaters exist. | Cleaning results are usually reported on one split, or visually. | design only (§2 [8]); needs rendering (gated) and the cloud GPU. |
 
-What is **not** ours and must be credited: 3DGS itself, the reference rasteriser conventions we follow (EWA projection, 0.3 low-pass), OpenSplat, COLMAP, the ArtifactWorld taxonomy, and the public datasets.
+What is **not** ours and must be credited: 3DGS itself, the reference rasteriser conventions we follow (EWA projection, 0.3 low-pass), gsplat, COLMAP, the ArtifactWorld taxonomy, and the public datasets.
 
 ### 7.3 Package layout
 - `gscleaning/` (MIT, numpy, CPU only): a CLI with `extract`, `triage`, `package`, `review` (local web page), `repair` (R1 / R2), `verify` (calls the renderer), `export`. Input: a 3DGS `.ply` plus a COLMAP `sparse/0`.
 - `experiments/`: the current research scripts (T1–T8, protocol v2), kept as the reproducible record behind every number in the reports.
 - `tests/`: the synthetic checks from `checks.py` and `checks_v2.py` turned into unit tests.
-- Separate repository: OpenSplat fork with patches P1–P4 (AGPL-3.0).
+- No separate fork: the render and refit code is part of this repository (changed 2026-12-16; was an OpenSplat fork).
 - Outputs stay in common formats: labels as extra `.ply` properties, plus a removal mask other 3DGS editors can load.
 
 ### 7.4 Release milestones
 | version | content | depends on |
 |---|---|---|
 | v0.1 | extract → triage → package → review → label on truck, mode A; R1 / R2 with repair log; no verification claims | decisions 1–3, 6, 10 |
-| v0.2 | `verify` with patched OpenSplat (P3); B0 calibration; R1 / R2 verified on held-out views | decisions 7–9; research credits |
+| v0.2 | `verify` with our gsplat program (P3); B0 calibration; R1 / R2 verified on held-out views | decisions 7–9; research credits |
 | v0.3 | R3a / R3b; results over 5 scenes and several seeds | v0.2 |
 | paper | measurement + tool paper (for example a software journal or a workshop) | related-work search (§7.2) |
 

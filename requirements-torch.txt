@@ -1,0 +1,9 @@
+# Separate environment for rendering and refit (docs/agent_design.md §2c):
+#   /opt/homebrew/bin/python3.12 -m venv .venv-torch
+#   .venv-torch/bin/python -m pip install -r requirements-torch.txt
+# torch 2.7.1 is the version with a wheel for macOS 13. gsplat is added on the GPU machine only (G0).
+torch==2.7.1
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+pyyaml==6.0.5

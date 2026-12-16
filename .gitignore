@@ -4,3 +4,4 @@ out/features/
 __pycache__/
 *.pyc
 out/inspection/
+.venv-torch/
