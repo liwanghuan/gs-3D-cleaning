@@ -120,8 +120,8 @@ def main():
     wire = np.zeros(N, bool); wire[wire_idx] = True
     t4 = yaml.safe_load(open("configs/T4_floaters.yaml"))
     v1 = pd.read_csv("out/reports/protocol_v1/truck_auc.csv").set_index("feature")
-    expect_l2 = {"L2_raw": {"view_frac": (0.8610, 0.7104), "isolation": (0.5718, 0.7801)},
-                 "L2_wire_excluded": {"view_frac": (0.7596, 0.7050), "isolation": (0.7782, 0.8345)}}
+    from l2_reference import l2_reference
+    expect_l2 = l2_reference()
     dirs = dict(D["features"], view_frac="low", isolation="high")
     sus = E1["suspicious_auc"]
 

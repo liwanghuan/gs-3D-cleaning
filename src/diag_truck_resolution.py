@@ -40,13 +40,14 @@ assert len(sizes) == 1, sizes
 g = load_gaussians(cfg["ply"])
 cov3d = covariance_3d(g)
 runs = {}
-for name, (w, h) in {"stored": (proj["train_max_width"], proj.get("train_height")), "photo": (W, H)}.items():
+for name, (w, h) in {"stored": (0, None), "photo": (W, H)}.items():
     cams = select_views(load_colmap(cfg["colmap"], w, cfg["eval_holdout"], h)[0], cfg["max_views"])
     print(f"{name}: {cams[0]['width']} x {cams[0]['height']}, fx {cams[0]['fx']:.2f}, {len(cams)} views", flush=True)
     runs[name] = signals_for(g, cov3d, cams, proj, proj["near_plane"])
 
-t1 = pd.read_parquet(cfg["out"])
-ex = pd.read_parquet(cfg["out"].replace(".parquet", "_extra.parquet"))
+OLD = "out/features/truck_1957x1091/truck"          # features as stored before the correction
+t1 = pd.read_parquet(OLD + ".parquet")
+ex = pd.read_parquet(OLD + "_extra.parquet")
 for f in ("view_frac", "contrib_ratio"):
     if not np.array_equal(runs["stored"][f].to_numpy(), t1[f].to_numpy()):
         sys.exit(f"STOP: stored {f} does not reproduce")

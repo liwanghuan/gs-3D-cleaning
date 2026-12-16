@@ -104,9 +104,8 @@ def main():
         t4 = yaml.safe_load(open("configs/T4_floaters.yaml"))
         l2 = dict(y=lab.unsupported_scan, in_crop=lab.in_crop.to_numpy(), wire=wire,
                   n=t4["n_strata"], min_pc=t4["min_per_class"])
-        expect_l2 = {"L2_raw": {"view_frac": (0.8610, 0.7104), "isolation": (0.5718, 0.7801)},
-                     "L2_wire_excluded": {"view_frac": (0.7596, 0.7050),
-                                          "isolation": (0.7782, 0.8345)}}
+        from l2_reference import l2_reference
+        expect_l2 = l2_reference()
 
     K = P["clustering"]
     for mult in [K["link_spacing_mult"]] + list(K["sensitivity_link_mults"]):

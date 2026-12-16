@@ -230,3 +230,18 @@ changes:
       The config did not say whether scope and strata follow the views. Fixing them is
       the only choice that isolates the signal; letting them move would change the
       population being scored as well. Decided before any all-view number existed.
+  - date: 2026-12-16
+    field: inputs.train_resolution, truck (configs/T1_truck.yaml projection.train_max_width / train_height)
+    old: 1957 x 1091 (COLMAP camera size)
+    new: 979 x 546 (size of the published photographs)
+    reason: >
+      Factual error. The entry of 2026-11-24 said "Truck is unaffected (COLMAP size
+      == image size)"; all 251 photographs are 979 x 546. With cfg_args resolution=1,
+      3DGS trains at the photographs' size. (That the authors used the same files is
+      inferred; the PSNR check on the GPU will test it.) This applies the existing
+      rule "size of the training images" to truck; the rule itself is unchanged.
+      Found while testing src/views.py. NOT blind: src/diag_truck_resolution.py had
+      already measured the effect on view_frac, contrib_ratio, max_parallax_deg and
+      refine_view_weight before the decision. Approved by the researcher 2026-12-16;
+      every truck result is recomputed whatever the numbers. Old outputs: git d3a08bd;
+      old vs new: out/reports/truck_resolution_rerun.md.

@@ -7,3 +7,4 @@ bicycle:  {images: images_4, width: 1237, height: 822,  source: 360_v2.zip}
 garden:   {images: images_4, width: 1297, height: 840,  source: 360_v2.zip}
 room:     {images: images_2, width: 1557, height: 1038, source: 360_v2.zip}
 playroom: {images: images,   width: 1264, height: 832,  source: tandt_db.zip (db/)}
+truck:    {images: images,   width: 979,  height: 546,  source: 'tandt_db.zip (tandt/), all 251 local images'}  # added 2026-12-16

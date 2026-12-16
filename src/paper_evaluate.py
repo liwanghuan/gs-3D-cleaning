@@ -230,8 +230,8 @@ def main():
         assert np.array_equal(lab.gaussian_id.to_numpy(), df.gaussian_id.to_numpy())
         wire_idx, _ = layer_wire_rest("configs/layer_split.yaml")
         wire = np.zeros(len(df), bool); wire[wire_idx] = True
-        expect = {"L2_raw": {"view_frac": (0.8610, 0.7104), "isolation": (0.5718, 0.7801)},
-                  "L2_wire_excluded": {"view_frac": (0.7596, 0.7050), "isolation": (0.7782, 0.8345)}}
+        from l2_reference import l2_reference
+        expect = l2_reference()
         for name, excl in (("L2_raw", False), ("L2_wire_excluded", True)):
             scope = lab.in_crop.to_numpy() & seen & (~wire if excl else True)
             y2 = lab.unsupported_scan[scope].astype(int).to_numpy()
