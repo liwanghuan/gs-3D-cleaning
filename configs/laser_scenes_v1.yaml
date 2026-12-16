@@ -96,4 +96,9 @@ hypothesis_C:
     - C is the only hypothesis with a p-value in the paper. A and B are descriptive.
   code: src/near_far_test.py
 
-changes: []
+changes:
+  - date: 2026-12-16
+    field: training.to_fix_before_first_training
+    old: image size, COLMAP source, software versions and seed open
+    new: fixed in configs/training_v1.yaml; adds a Truck control (2 runs), never counted as a new scene
+    reason: confirmed by the researcher before any training run

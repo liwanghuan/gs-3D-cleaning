@@ -1,0 +1,82 @@
+# Training settings for the laser-referenced scenes (configs/laser_scenes_v1.yaml,
+# training.to_fix_before_first_training). Read by cloud/*.
+#
+# The scripts train only while status is FIXED. Every change is logged under
+# `changes` (AGENTS.md §1.2).
+version: training_v1
+status: FIXED
+fixed: "2026-12-16"               # confirmed by the researcher, before any training run
+
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # order of laser_scenes_v1
+control:
+  scene: Truck
+  runs: 2
+  purpose: >
+    Trained with the same recipe and compared with the published truck model, to show
+    whether our models are comparable with the published ones, and how much two runs
+    with the same seed differ (GPU training is not bitwise deterministic). Never
+    counted as a new scene. Run 1 goes first, before any new scene.
+
+data:
+  source: https://huggingface.co/datasets/ZehaoYu/gaussian-opacity-fields
+  revision: 0c977df91a2cf3a456ee4e84036893a9fd9979aa
+  file: TNT_GOF.zip
+  bytes: 8004621817
+  sha256: 772c034d40c1a1332757a7d2b10b91d56ede3e82930c74537278ca09940928ba
+  inside: TNT_GOF/TrainingSet
+  keep: [images, sparse/0]         # + <scene>_COLMAP_SfM.log; the databases are not extracted
+  n_images: {Barn: 410, Caterpillar: 383, Courthouse: 1106, Ignatius: 263, Meetingroom: 371, Truck: 251}
+  camera_size: {Barn: [1954, 1090], Caterpillar: [1957, 1090], Courthouse: [1957, 1090], Ignatius: [1953, 1090], Meetingroom: [1955, 1091], Truck: [1957, 1091]}
+  why: >
+    COLMAP reconstructions and undistorted photographs prepared by the authors of
+    Gaussian Opacity Fields; the 2DGS repository points to the same files for its
+    Tanks and Temples evaluation. Using them avoids choices of our own in COLMAP. The
+    truck camera size (1957 x 1091) equals that of the published Inria truck.
+  caveat: the dataset page states no licence; the photographs are Tanks and Temples data
+
+code:
+  repository: https://github.com/graphdeco-inria/gaussian-splatting
+  commit: 472689c0dc70417448fb451bf529ae532d32c095      # 2024-04-05
+  submodules:
+    submodules/diff-gaussian-rasterization: 59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d
+    submodules/simple-knn: 44f764299fa305faf6ec5ebd99939e0508331503
+  why: >
+    Last commit before the release of 2024-08-21, which lowered the default opacity_lr
+    from 0.05 to 0.025. The published models date from 2023 and opacity_lr was 0.05 then.
+  known_difference: >
+    The first public code had scaling_lr 0.001 multiplied by the scene extent; since
+    2023-07-16 it is 0.005 without that factor ("Scaling LR fixed"). Which version made
+    the published models is not documented. The Truck control measures the overall effect.
+
+environment:
+  python: "3.10"
+  torch: 2.0.1+cu118
+  torchvision: 0.15.2+cu118
+  numpy: "1.26.4"
+  plyfile: "1.0.3"
+  tqdm: "4.66.4"
+  cuda_toolkit: "11.8"
+  why: >
+    The repository's own environment (PyTorch 1.12.1, CUDA 11.6) is older than the L4
+    GPU, and its README reports problems with 11.6 and success with 11.8. The complete
+    package list is saved at set-up and stored with every run.
+
+training:
+  args: [--eval, -r, "2", --data_device, cpu, --iterations, "30000"]
+  image_size: half of the camera size, about 977 x 545     # truck: 978 or 979 x 546; published model 979 x 546
+  holdout: every 8th image by name (--eval)
+  seed: 0                          # hard-coded in safe_state() of the official code
+  runs_per_scene: 1
+  everything_else: defaults of the pinned commit
+  data_device_why: >
+    Keeps the photographs in main memory. For Courthouse (1,106 images) they would take
+    about 7 GB of the 24 GB on the GPU. It changes speed, not the recipe.
+  metrics: official render.py and metrics.py on the held-out images
+
+machine:
+  type: g2-standard-8              # one NVIDIA L4 (24 GB), 32 GB main memory
+  why_not_standard_4: 16 GB main memory; the Courthouse photographs alone need about 14 GB (arithmetic, not measured)
+  disk_gb: 100
+  max_run_hours: 12                # the VM stops itself after this time
+
+changes: []

@@ -52,7 +52,7 @@ Budget in the credits application: one NVIDIA L4 (g2-standard-4) for about 100 h
      - `paper_baselines.py`, `paper_evaluate.py`, `paper_sensitivity.py`.
 - **Serves:** paper. This is its largest weakness: today every laser-label number comes from truck alone.
 - **Depends on:** C1, C2, C4, C5. The trainer is the Inria reference implementation, not gsplat, so the models match the published ones.
-- **Fixed 2026-12-16, before any model exists:** scene order, allowed exclusions, cutoff date, alignment check and hypothesis C are in `configs/laser_scenes_v1.yaml`; the test is `src/near_far_test.py`. Five scenes agreed by the researcher and the professor. The laser scans are already local (downloaded 2026-12-14, not analysed). Image size, COLMAP source, versions and seed must be logged there before the first training run.
+- **Fixed 2026-12-16, before any model exists:** scene order, allowed exclusions, cutoff date, alignment check and hypothesis C are in `configs/laser_scenes_v1.yaml`; the test is `src/near_far_test.py`. Five scenes agreed by the researcher and the professor. The laser scans are already local (downloaded 2026-12-14, not analysed). Image size, COLMAP source, versions and seed are fixed in `configs/training_v1.yaml` (2026-12-16, confirmed by the researcher); scripts in `cloud/`.
 - **Open:** whether the Inria trainer or gsplat is used here. The config says Inria. If that changes, log it.
 
 ---
