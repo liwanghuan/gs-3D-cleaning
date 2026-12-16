@@ -19,6 +19,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from confound import auc_mann_whitney  # noqa: E402
+from l2_scopes import l2_scopes  # noqa: E402
 from paper_evaluate import WeightedAUC, scene_spacing, strata  # noqa: E402
 
 L = yaml.safe_load(open("configs/laser_scenes_v1.yaml"))
@@ -97,16 +98,11 @@ def run(cfg_path):
     scene = cfg["scene"]
     df = pd.read_parquet(cfg["out"], columns=["gaussian_id", "x", "y", "z", "view_count", "view_frac", "isolation"])
     ex = pd.read_parquet(cfg["out"].replace(".parquet", "_extra.parquet"), columns=["gaussian_id", "mean_depth"])
-    lab = pd.read_parquet(cfg["out"].replace(".parquet", "_L2_label.parquet"))
-    for o in (ex, lab):
-        assert np.array_equal(o.gaussian_id.to_numpy(), df.gaussian_id.to_numpy())
+    assert np.array_equal(ex.gaussian_id.to_numpy(), df.gaussian_id.to_numpy())
     df["mean_depth"] = ex.mean_depth
-    scopes = {"L2_raw": lab.in_crop.to_numpy() & (df.view_count.to_numpy() > 0)}
+    lab, tau, scopes = l2_scopes(scene, df.gaussian_id.to_numpy(), df.view_count.to_numpy() > 0)
     if scene == L["scenes"]["generating_scene"]:
-        wire = np.loadtxt("configs/wire_ids_truck.txt", dtype=int)
-        scopes["L2_wire_excluded"] = scopes["L2_raw"] & ~df.gaussian_id.isin(wire).to_numpy()
         print("truck generated hypothesis C: this run checks the code and is not a test")
-    tau = yaml.safe_load(open("configs/L2_scan_label.yaml"))["tau_scan_m"] if scene == "truck" else cfg["tau_scan_m"]
     side = P["uncertainty"]["block_side_spacing_mult"] * scene_spacing(cfg)
     S, out, srows = HC["strata"], [], []
     for name, m in scopes.items():

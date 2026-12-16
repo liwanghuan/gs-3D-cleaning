@@ -32,11 +32,18 @@ Each run ends in `~/gs_work/runs/<scene>_run<k>/` with logs, held-out metrics an
 
 ## Fetch, then stop the VM
 
-    gcloud compute scp --recurse gs-train:~/gs_work/runs data/models_laser --zone=<zone>
+    mkdir -p data/models_laser
+    gcloud compute scp --recurse 'gs-train:~/gs_work/runs/*' data/models_laser/ --zone=<zone>
     gcloud compute instances stop gs-train --zone=<zone>
 
 Compare each model with `ply_sha256` in its manifest before deleting anything on the VM.
 
-## Still to write (CPU, on the Mac)
-The analysis after training supports the laser label for truck only. `scan_label.py`,
-`paper_evaluate.py`, `paper_sensitivity.py` and the scene configs need a version for the new scenes.
+## Analyse (CPU, on the Mac)
+
+    source .venv/bin/activate
+    bash src/run_laser_scene.sh Barn          # or Truck_run1, Truck_run2
+    python src/near_far_test.py --summary     # hypothesis C, after the planned scenes
+
+The alignment check runs before any AUC is computed and stops the scene if it fails.
+`src/test_laser_pipeline.py` sends the published truck model through the same steps and
+requires the existing truck results exactly.

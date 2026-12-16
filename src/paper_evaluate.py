@@ -36,6 +36,7 @@ from scipy.stats import rankdata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from confound import auc_mann_whitney  # noqa: E402
 from extract_features import load_colmap  # noqa: E402
+from l2_scopes import l2_scopes  # noqa: E402
 
 PAPER = "configs/paper_v1.yaml"
 P1 = "configs/protocol_v1.yaml"
@@ -223,25 +224,24 @@ def main():
     print("  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS")
     rows += r; srows += s; drows += dl
 
-    # ---- L2 (truck)
-    if scene == "truck":
-        from layer_split import layer_wire_rest
-        lab = pd.read_parquet(yaml.safe_load(open("configs/L2_scan_label.yaml"))["out"])
-        assert np.array_equal(lab.gaussian_id.to_numpy(), df.gaussian_id.to_numpy())
-        wire_idx, _ = layer_wire_rest("configs/layer_split.yaml")
-        wire = np.zeros(len(df), bool); wire[wire_idx] = True
-        from l2_reference import l2_reference
-        expect = l2_reference()
-        for name, excl in (("L2_raw", False), ("L2_wire_excluded", True)):
-            scope = lab.in_crop.to_numpy() & seen & (~wire if excl else True)
+    # ---- L2 (truck and the laser scenes)
+    l2 = l2_scopes(scene, df.gaussian_id.to_numpy(), seen)
+    if l2 is not None:
+        lab, _, scopes = l2
+        expect = {}
+        if scene == "truck":
+            from l2_reference import l2_reference
+            expect = l2_reference()
+        for name, scope in scopes.items():
             y2 = lab.unsupported_scan[scope].astype(int).to_numpy()
             r, s, dl = run(name, scope, y2, E["strata_L2"]["n"], E["strata_L2"]["min_per_class"])
-            for f, (ep, ew) in expect[name].items():
+            for f, (ep, ew) in expect.get(name, {}).items():
                 got = next(x for x in r if x["signal"] == f)
                 if round(got["auc_pooled"], 4) != ep or round(got["auc_within_depth"], 4) != ew:
                     sys.exit(f"STOP: reproduction failed, {name} {f}: "
                              f"{got['auc_pooled']:.4f}/{got['auc_within_depth']:.4f} vs {ep}/{ew}")
-            print(f"  reproduction check {name} (view_frac, isolation): PASS")
+            print(f"  reproduction check {name} (view_frac, isolation): PASS" if name in expect
+                  else f"  {name}: first result of this scene, no earlier value to reproduce")
             rows += r; srows += s; drows += dl
 
     # ---- redundancy (seen Gaussians)

@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from confound import auc_mann_whitney  # noqa: E402
 from paper_evaluate import signal_table, strata, scene_spacing  # noqa: E402
 from colmap_io import read_sparse  # noqa: E402
+from l2_scopes import l2_scopes  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
 
 PAPER = "configs/paper_v1.yaml"
@@ -134,20 +135,16 @@ def main():
             "k16": ("knn_mean_k16", "high", "k")}
     out += rows_from("L1_knn_k", "4/8/16", aucs(d, y, ksig, n1, m1, False), y)
 
-    # ---------------- L2 (truck)
-    if scene == "truck":
-        from layer_split import layer_wire_rest
-        L2c = yaml.safe_load(open("configs/L2_scan_label.yaml"))
-        lab = pd.read_parquet(L2c["out"])
-        wire_idx, _ = layer_wire_rest("configs/layer_split.yaml")
-        wire = np.zeros(len(df), bool); wire[wire_idx] = True
+    # ---------------- L2 (truck and the laser scenes)
+    l2 = l2_scopes(scene, df.gaussian_id.to_numpy(), seen)
+    if l2 is not None:
+        lab, tau_scan, scopes = l2
         n2, m2 = E["strata_L2"]["n"], E["strata_L2"]["min_per_class"]
-        for name, excl in (("L2_raw", False), ("L2_wire_excluded", True)):
-            scope = lab.in_crop.to_numpy() & seen & (~wire if excl else True)
+        for name, scope in scopes.items():
             d2 = df[scope].reset_index(drop=True)
             dsc = lab.dist_to_scan_m.to_numpy()[scope]
             for fac in S["L2_threshold"]["tau_scan_factor"]["values"]:
-                y2 = (dsc > fac * L2c["tau_scan_m"]).astype(int)
+                y2 = (dsc > fac * tau_scan).astype(int)
                 res = aucs(d2, y2, sig, n2, m2, True)
                 if fac == S["L2_threshold"]["tau_scan_factor"]["frozen"]:
                     assert np.array_equal(y2, lab.unsupported_scan[scope].astype(int).to_numpy())

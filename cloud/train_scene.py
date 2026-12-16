@@ -15,6 +15,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -112,6 +113,7 @@ def main():
             json.dump({**man, "failed_step": n, "exit_code": rc, "peak_gpu_mib": max(mem, default=None)}, open(f"{tmp}/failure.json", "w"), indent=1)
             sys.exit(f"STOP: {n} failed with code {rc}; see {tmp}/{n}_log.txt")
     stop.set()
+    shutil.copytree(f"{WORK}/data/{a.scene}/sparse/0", f"{tmp}/sparse/0")     # the analysis needs the cameras and points
     ply = f"{tmp}/point_cloud/iteration_30000/point_cloud.ply"
     with open(ply, "rb") as f:
         head = f.read(4096).split(b"end_header")[0].decode()

@@ -199,6 +199,10 @@ def main():
                       "From src/align_reference.py; ICP not applied.")
     print(f"\nwrote {cfg['out_matrix']}")
     print(np.array2string(T, precision=6, suppress_small=True))
+    if cfg.get("out_json"):
+        json.dump(dict(scale=float(s_total), rms_m=float(np.sqrt(np.mean(cam_err ** 2))), max_m=float(cam_err.max()),
+                       n_cameras=len(cam_err), max_orientation_deg=float(ang.max()), icp_shift_m=float(icp_shift)),
+                  open(cfg["out_json"], "w"), indent=1)
 
 
 if __name__ == "__main__":

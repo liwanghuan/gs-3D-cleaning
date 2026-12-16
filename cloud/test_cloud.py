@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory() as d:
     ok("not planned" in run(t, "Barn", "--run", "2").stderr, "refuses an unplanned second run")
     r = run(t, "Barn", FAIL="1"); ok(r.returncode and os.path.exists(f"{work}/runs/Barn_run1_partial/failure.json"), "a failure is recorded")
     r = run(t, "Barn"); m = f"{work}/runs/Barn_run1/manifest.json"
-    ok(r.returncode == 0 and json.load(open(m))["n_gaussians"] == 42, "a run completes with a manifest " + r.stderr)
+    ok(r.returncode == 0 and json.load(open(m))["n_gaussians"] == 42 and os.path.exists(f"{work}/runs/Barn_run1/sparse/0/cameras.bin"), "a run completes with a manifest " + r.stderr)
     ok(any("_failed_" in x for x in os.listdir(f"{work}/runs")), "the failed attempt is kept")
     before = open(m).read(); r = run(t, "Barn"); ok("nothing to do" in r.stdout and open(m).read() == before, "a finished run is not overwritten")
     open(f"{gs}/train.py", "a").write("#\n"); ok("was modified" in run(t, "Ignatius").stderr, "refuses modified official code"); git(gs, "checkout", "-q", ".")
