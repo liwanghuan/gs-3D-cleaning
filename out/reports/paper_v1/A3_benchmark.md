@@ -85,7 +85,7 @@ A "consistently beats" B means that on all 5 scenes the ΔAUC CI excludes 0 in A
   | garden | 73.9 % (86,204 / 116,696) | 40.0–93.2 % |
   | bicycle | 56.7 % (69,497 / 122,640) | 21.2–85.8 % |
 
-  - The far bound dominates. On truck, far = 10 × gives ~12 % and far = 40 × gives ~72 %, whatever the near bound.
+  - Which bound matters more differs by scene (corrected 2026-12-16; this line first said that the far bound dominates everywhere). In the top 2 % subset the far bound moves the mean share more on truck and playroom, the near bound on bicycle, garden and room. On truck, far = 10 × gives ~12 % and far = 40 × gives ~72 %, whatever the near bound.
   - The fraction is therefore a function of the band the config fixed, not a scene constant.
 
 ### Sensitivity: 40 vs all 219 training views (truck; scope and strata from the 40-view run)

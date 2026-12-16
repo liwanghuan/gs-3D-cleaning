@@ -1,0 +1,99 @@
+# Laser-referenced scenes v1: which scenes are added, in what order, and the
+# hypothesis they test. Extends configs/paper_v1.yaml; everything not stated here
+# (signals, directions, AUC, strata, bootstrap, sensitivity grid) is unchanged.
+#
+# Status: FIXED 2026-12-16, before any model of these scenes existed. Scope (main
+# line A, finding B, hypothesis C, five scenes) agreed by the researcher after
+# discussion with the professor (reported by the researcher, 2026-12-16). The
+# detailed rules below were written by the AI agent from paper_v1 and have not yet
+# been reviewed line by line. Any change is logged under `changes` with old value,
+# new value and reason (AGENTS.md §1.2).
+#
+# What was already known when this was written:
+#   - truck: every result, including the near/far pattern that suggested C.
+#   - the five new scenes: the laser scans, crops and T&T poses were downloaded on
+#     2026-12-14 and not analysed. No images, no model, no features, no label.
+
+version: laser_scenes_v1
+inherits: configs/paper_v1.yaml
+
+paper_structure:
+  main_line_A: do common per-Gaussian signals identify geometric error?
+  first_finding_B: how good is the COLMAP-distance label against the laser?
+  hypothesis_C: below; reported whatever the outcome
+
+# ================================================================ scenes
+scenes:
+  order: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # alphabetical, so it carries no expectation
+  generating_scene: truck          # suggested C; reported beside the test, never counted in it
+  not_included: >
+    Church, the remaining T&T training scene with a public scan, was not in the plan
+    of paper_v1 and is not added. The number was set to five for the GPU budget and
+    because five is the smallest number for which a unanimous direction has a
+    one-sided chance probability below 0.05 (1/32). Decided before any result.
+  first_scene: also used to measure GPU hours and memory
+  cutoff: "2027-03-15"             # no training run starts after this date
+  if_fewer_than_five: report every completed scene; never swap, reorder or drop one because of its results
+  allowed_exclusions:              # decided from these checks only, before any AUC of the scene is computed
+    - training fails or runs out of memory with the unmodified recipe
+    - the alignment check below fails
+    - "fewer than 100 laser positives in total"
+  exclusions_are: listed in the paper with the reason
+
+# ================================================================ model and label
+training:
+  recipe: unmodified Inria 3DGS, 30,000 iterations, every 8th image held out
+  to_fix_before_first_training:    # log each choice here before the first run
+    - image size (the published truck model used 979 x 546 photographs)
+    - source of the COLMAP reconstruction
+    - software versions and seed
+label_L2:
+  tau_scan: L1 tau x alignment scale            # same rule as truck
+  scope: official T&T crop of the scene
+  variant: raw                                  # no object is removed by hand on the new scenes
+alignment_check:
+  method: src/align_reference.py (camera centres, similarity transform)
+  accept_if: RMS centre residual <= 0.1 x tau_scan     # new number, 2026-12-16; truck: 0.00369 m against 0.0289 m
+  if_not: stop for that scene and report; no guessed transform (AGENTS.md T2)
+
+# ================================================================ finding B
+finding_B:
+  report: precision and recall of L1 against L2 inside the crop, with counts, per scene
+  decision: none; descriptive
+
+# ================================================================ main line A
+main_line_A:
+  report: every signal of paper_v1 against L2, per scene
+  decision: stability_rule of paper_v1 (same side of 0.5 on every laser scene); no p-value
+
+# ================================================================ hypothesis C
+hypothesis_C:
+  origin: >
+    Post hoc on truck (L2 wire-excluded, tau 0.289 m): isolation 0.980 and view_frac
+    0.462 in the nearest depth stratum, 0.712 and 0.963 in the farthest.
+  statement: >
+    Against the laser label, the advantage of isolation over view_frac is larger near
+    the cameras than far from them.
+  signals: {near: isolation, far: view_frac}    # isolation k = 8; directions as in paper_v1
+  statistic: >
+    D_k = AUC(isolation) - AUC(view_frac) in depth stratum k. Contrast
+    C = D_near - D_far, where near and far are the lowest and highest strata that
+    satisfy min_per_class.
+  strata: {n: 5, min_per_class: 100}            # = paper_v1 strata_L2
+  scene_supports_C_if: C > 0 (point estimate)
+  scene_not_testable_if: fewer than 2 usable strata
+  uncertainty: 95 % spatial block bootstrap CI of C per scene (paper_v1 settings); reported, not used in the decision
+  decision:
+    supported: five testable new scenes and C > 0 on all five        # one-sided sign test 1/32
+    contradicted: C > 0 on at most half of the testable new scenes
+    inconclusive: anything else
+  secondary:                                    # reported, does not change the decision
+    - "crossover: D_near > 0 and D_far < 0"
+    - "C at tau_scan x {0.5, 2} and with {3, 10} strata"
+  caveats:
+    - The sign test treats the scenes as independent; all come from one dataset and one laser protocol.
+    - Surfaces the scanner missed count as positive, so C may partly describe scan gaps.
+    - C is the only hypothesis with a p-value in the paper. A and B are descriptive.
+  code: src/near_far_test.py
+
+changes: []

@@ -256,3 +256,12 @@ changes:
       Gaussians", so this restores the definition. Decided after seeing both numbers:
       within-depth isolation 0.8345 with the judged set, 0.8477 with the new line
       (out/reports/wire_set_diag_stdout.txt). The lower one is kept.
+  - date: 2026-12-16
+    field: scenes.gated_gpu (extension; no model, feature or label of these scenes exists yet)
+    old: five scenes named; order, exclusions, stopping rule and hypotheses not specified
+    new: configs/laser_scenes_v1.yaml fixes them, and adds hypothesis C (near / far) with its decision rule
+    reason: >
+      The researcher and the professor agreed on the paper structure and on five new
+      laser scenes (reported by the researcher, 2026-12-16). Hypothesis C was found
+      post hoc on truck, so its test is fixed before the new scenes are trained and
+      truck is not counted in it.
