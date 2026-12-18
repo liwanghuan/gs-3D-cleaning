@@ -265,3 +265,11 @@ changes:
       laser scenes (reported by the researcher, 2026-12-16). Hypothesis C was found
       post hoc on truck, so its test is fixed before the new scenes are trained and
       truck is not counted in it.
+  - date: 2026-12-16
+    field: signals.not_included (alpha-blending contribution); evaluation
+    old: rendering-based signals not included; no analysis of deletion
+    new: PRIMU maximum coverage and a deletion-cost analysis, defined in configs/paper_v1_addendum.yaml
+    reason: >
+      Requested by the researcher, with the professor's agreement on the PRIMU signal.
+      Fixed before either was computed and before any new laser scene exists, but after
+      every truck result of this protocol was known. Reported beside the frozen table.

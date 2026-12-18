@@ -1,0 +1,3 @@
+scene,label,signal,role,artefact_if,auc_pooled,pooled_ci_lo,pooled_ci_hi,auc_within_depth,within_ci_lo,within_ci_hi,strata_used,strata_below_0_5,n_pos,n_neg,suspicious
+garden,L1,primu_coverage_max,addendum,low,0.6912585981240882,0.684764145665226,0.6964718794063733,0.5175726198391803,0.4940313258301495,0.5292293768022276,8,3,529539,5172370,False
+garden,L1,primu_coverage_max_opacity,addendum,low,0.5986687119781856,0.5929870444971335,0.603370789431817,0.5362696561294876,0.5271082679441836,0.5448279696914726,8,2,529539,5172370,False

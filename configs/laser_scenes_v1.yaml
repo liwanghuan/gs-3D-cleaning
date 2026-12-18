@@ -102,3 +102,19 @@ changes:
     old: image size, COLMAP source, software versions and seed open
     new: fixed in configs/training_v1.yaml; adds a Truck control (2 runs), never counted as a new scene
     reason: confirmed by the researcher before any training run
+  - date: 2026-12-16
+    field: inherits (signals and analyses)
+    old: configs/paper_v1.yaml
+    new: configs/paper_v1.yaml and configs/paper_v1_addendum.yaml (PRIMU maximum coverage; deletion cost)
+    reason: requested by the researcher, professor agreed; no model of these scenes exists. Hypothesis C is unchanged.
+  - date: 2026-12-16
+    field: hypothesis_C (note only; statement, statistic and decision rule unchanged)
+    old: origin described as a near / far pattern on truck
+    new: >
+      Known since today: on truck the pattern depends on one region. Without everything
+      above scan z = -6.0 m (3,947 Gaussians, all far from the scan) view_frac is below 0.5
+      in four of five strata and D_k no longer falls with depth
+      (out/reports/paper_v1_addendum/truck_region.csv). C may therefore fail on the new scenes.
+    reason: >
+      Found by a post hoc check of the deletion results. Recorded before any new scene
+      exists. The test is not adapted to it.

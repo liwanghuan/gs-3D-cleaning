@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-16 · Paper v1 addendum: PRIMU maximum coverage + deletion cost (5 scenes; deletion on truck) · `configs/paper_v1_addendum.yaml`
+- Occlusion-aware coverage is stable but weak on L1 (within-depth AUC 0.514–0.581; with opacity 0.528–0.627); on the truck laser label without the wire 0.411 and 0.592 (N = 514,394). view_frac and isolation beat it on 5/5 scenes. Report: `out/reports/paper_v1_addendum/README.md`.
+- Deleting the top 1 % by isolation on truck: 18.9 % precision, 33.6 % recall (wire excluded, 2,888 positives). view_frac reaches 71.0 % at 0.5 %, but post hoc this is one region above the truck: without it view_frac falls to 0.383 and isolation rises to 0.949 (N = 512,550; 1,044 positives), and the near / far pattern behind hypothesis C disappears. The test of C is unchanged.
+- L2 counts scanner-missed surfaces as positive: 1,058 of the first 2,582 Gaussians deleted by view_frac (raw label) are the real wire. L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop).
+
 ## 2026-12-16 · Truck recomputed at 979 × 546 px (was 1957 × 1091) · `configs/T1_truck.yaml` · protocol change 956a45e
 - At the fixed thresholds no conclusion changes: 0 of 330 paired verdicts differ; view_frac and isolation move ≤ 0.0004 within depth; contrib_ratio 0.397 → 0.414 (L1, N = 2,531,534) and 0.295 → 0.341 (L2 wire-excluded, N = 514,394), still inverted. Report: `out/reports/truck_resolution_rerun.md`.
 - 4 of 219 sensitivity cells change side of 0.5. Against the laser at 0.5 × τ contrib_ratio is now uninformative (0.496 raw, 0.518 wire-excluded), not inverted.

@@ -1,0 +1,5 @@
+[truck] 2,541,226 Gaussians, 219 views 979x546, 308 s; never visible 431,794 (16.99 %); T = 1 exactly 1.96 %
+                       0.00   0.05   0.25   0.50   0.75   0.95   1.00
+coverage_max         0.0000 0.0000 0.3158 0.7175 0.9028 0.9866 1.0000
+coverage_max_opacity 0.0000 0.0000 0.0028 0.0205 0.1425 0.5023 0.9990
+wrote out/features/truck_primu_allviews.parquet

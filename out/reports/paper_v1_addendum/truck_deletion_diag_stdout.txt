@@ -1,0 +1,40 @@
+1. Laser positives of the crop by place
+   wire (judged real object)   2,103   views of 40, median [5 %, 95 %]: 7 [5, 8]
+   rest of overhead layer      1,844   views of 40, median [5 %, 95 %]: 3 [1, 8]
+   everywhere else             1,044   views of 40, median [5 %, 95 %]: 37 [30, 40]
+2. What the view fraction deletes first (L2_raw; ties at the cut in table order)
+   0.1 %: n = 516; wire 0, rest of overhead layer 516, other laser positives 0, close to the scan 0; view count up to 1
+   0.5 %: n = 2,582; wire 1,058, rest of overhead layer 1,524, other laser positives 0, close to the scan 0; view count up to 7
+   1.0 %: n = 5,165; wire 2,103, rest of overhead layer 1,824, other laser positives 5, close to the scan 1,233; view count up to 22
+3. Deletion without the whole overhead layer
+   N = 512,550, positives 1,044 (base rate 0.20 %)   precision % (recall %) at shares 0.1, 0.5, 1, 2, 5
+   view_frac                     0.4 ( 0.2)    0.2 ( 0.5)    0.1 ( 0.7)    0.1 ( 0.9)    0.1 ( 1.8)   pooled AUC 0.343
+   isolation                    66.5 (32.7)   22.3 (54.7)   12.7 (62.3)    7.1 (70.1)    3.1 (76.4)   pooled AUC 0.911
+   knn_mean_k16                 69.8 (34.3)   23.1 (56.8)   13.0 (64.0)    7.4 (73.1)    3.2 (79.3)   pooled AUC 0.926
+   max_parallax_deg              5.3 ( 2.6)    2.0 ( 4.8)    2.0 (10.1)    2.0 (19.6)    0.9 (23.2)   pooled AUC 0.403
+   scale_max                    36.6 (18.0)   13.6 (33.4)    7.8 (38.5)    4.3 (42.5)    2.1 (51.9)   pooled AUC 0.856
+   primu_coverage_max            0.2 ( 0.1)    0.2 ( 0.6)    0.2 ( 1.2)    0.2 ( 2.4)    0.2 ( 6.0)   pooled AUC 0.360
+   primu_coverage_max_opacity    0.2 ( 0.1)    0.2 ( 0.6)    0.2 ( 1.2)    0.2 ( 2.4)    0.2 ( 6.0)   pooled AUC 0.505
+   positives per depth stratum: [188, 489, 149, 167, 51]
+4. PRIMU coverage on the visible Gaussians only (PRIMU never renders the others)
+   L2_raw: never visible 44,081 of 516,497; laser-positive rate 1.70 % (visible: 0.90 %)
+      primu_coverage_max           within-depth AUC 0.329 (5 strata)
+      primu_coverage_max_opacity   within-depth AUC 0.564 (5 strata)
+   L2_wire_excluded: never visible 43,942 of 514,394; laser-positive rate 1.39 % (visible: 0.48 %)
+      primu_coverage_max           within-depth AUC 0.314 (5 strata)
+      primu_coverage_max_opacity   within-depth AUC 0.558 (5 strata)
+5. Is removing the layer fair, and what happens to the near / far pattern?
+   Gaussians of the crop above z = -6.0 m: 3,947, of which close to the scan 0
+   L2_wire_excluded: N = 514,394, positives per stratum [218, 528, 305, 872, 965]; in the overhead layer [29, 39, 157, 704, 915]
+      view_frac          per stratum 0.462 0.572 0.668 0.861 0.963   within-depth 0.705
+      isolation          per stratum 0.980 0.839 0.941 0.700 0.712   within-depth 0.834
+      knn_mean_k16       per stratum 0.993 0.863 0.964 0.715 0.725   within-depth 0.852
+      max_parallax_deg   per stratum 0.333 0.406 0.860 0.945 0.985   within-depth 0.706
+      scale_max          per stratum 0.877 0.771 0.834 0.701 0.629   within-depth 0.762
+   without everything above the cut: N = 512,550, positives per stratum [188, 489, 149, 167, 51]; in the overhead layer [0, 0, 0, 0, 0]
+      view_frac          per stratum 0.394 0.537 0.319 0.282 0.275*   within-depth 0.383
+      isolation          per stratum 0.978 0.830 0.989 0.999 1.000*   within-depth 0.949
+      knn_mean_k16       per stratum 0.993 0.854 0.992 1.000 1.000*   within-depth 0.960
+      max_parallax_deg   per stratum 0.231 0.358 0.715 0.725 0.757*   within-depth 0.507
+      scale_max          per stratum 0.878 0.777 0.934 0.942 0.959*   within-depth 0.883
+   * fewer than 100 positives, not used in the within-depth mean

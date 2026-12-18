@@ -100,14 +100,15 @@ def main(d):
     ok(rc == 0, f"the whole pipeline runs (log: {d}/pipeline.log)")
     ok(yaml.safe_load(open(f"{d}/configs/L2_Truck_run1.yaml"))["tau_scan_m"] == 0.289, "tau_scan = 0.289 m")
     ok(np.allclose(np.loadtxt(f"{d}/out/alignment/Truck_run1_to_gt.txt"), np.loadtxt(f"{ROOT}/out/alignment/truck_inria_to_gt.txt"), rtol=0, atol=1e-9), "alignment matrix equal")
-    for s in ("", "_extra", "_L2_label", "_paper_baselines"):
+    for s in ("", "_extra", "_L2_label", "_paper_baselines", "_primu"):
         x, y = (pd.read_parquet(f"{q}/out/features/{n}{s}.parquet") for q, n in ((d, "Truck_run1"), (ROOT, "truck")))
         ok(x.equals(y), f"features{s} identical, {len(x):,} rows")
     R = f"{ROOT}/out/reports"
     raw = lambda t, c: t[~t[c].astype(str).str.startswith("L2_wire")]
     for f, c in (("protocol_v1/{}_auc", None), ("protocol_v1/{}_strata", None), ("protocol_v1/{}_T5", None), ("protocol_v1/{}_T6", None), ("protocol_v1/{}_T7", None),
                  ("paper_v1/{}_auc", "label"), ("paper_v1/{}_strata", "label"), ("paper_v1/{}_delta", "label"), ("paper_v1/{}_redundancy", None),
-                 ("paper_v1/{}_sens_needle_band", None), ("paper_v1/{}_sens_auc", "axis"), ("laser_v1/{}_near_far", "label"), ("laser_v1/{}_near_far_strata", "label")):
+                 ("paper_v1/{}_sens_needle_band", None), ("paper_v1/{}_sens_auc", "axis"), ("laser_v1/{}_near_far", "label"), ("laser_v1/{}_near_far_strata", "label"),
+                 *((f"paper_v1_addendum/{{}}_{k}", "label") for k in ("auc", "strata", "delta", "deletion")), ("paper_v1_addendum/{}_redundancy", None)):
         x, y = pd.read_csv(f"{d}/out/reports/{f.format('Truck_run1')}.csv"), pd.read_csv(f"{R}/{f.format('truck')}.csv")
         same(x, raw(y, c) if c else y, f)
 

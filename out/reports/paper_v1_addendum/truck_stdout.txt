@@ -1,0 +1,92 @@
+[truck] seen N = 2,531,534; of these never visible (coverage 0): 447,755
+  [L1] N = 2,531,534, pos = 1,069,154; strata used 9/10; 214,041 blocks of side 0.2259
+    view_frac                pooled 0.8297 [0.8218, 0.8374]   within 0.6904 [0.6786, 0.7004]
+    isolation                pooled 0.7264 [0.7194, 0.7336]   within 0.6201 [0.6060, 0.6362]
+    contrib_ratio            pooled 0.2319 [0.2225, 0.2403]   within 0.4142 [0.4008, 0.4302]
+    anisotropy               pooled 0.5019 [0.4946, 0.5082]   within 0.4871 [0.4781, 0.4955]
+    max_parallax_deg         pooled 0.8599 [0.8532, 0.8662]   within 0.7045 [0.6953, 0.7130]
+    opacity                  pooled 0.5314 [0.5267, 0.5361]   within 0.5178 [0.5121, 0.5233]
+    volume                   pooled 0.5873 [0.5805, 0.5944]   within 0.5594 [0.5517, 0.5707]
+    scale_max                pooled 0.6633 [0.6559, 0.6708]   within 0.5809 [0.5716, 0.5941]
+    splataudit_confidence    pooled 0.5428 [0.5388, 0.5471]   within 0.5149 [0.5047, 0.5269]
+    refine_view_weight       pooled 0.6577 [0.6512, 0.6648]   within 0.5350 [0.5277, 0.5422]
+    tidi_isolation_k16       pooled 0.7584 [0.7509, 0.7657]   within 0.6370 [0.6226, 0.6536]
+    mean_depth               pooled 0.8327 [0.8246, 0.8398]   within nan [nan, nan]
+    primu_coverage_max       pooled 0.6151 [0.6084, 0.6222]   within 0.5139 [0.4995, 0.5247]
+    primu_coverage_max_opacity pooled 0.5570 [0.5518, 0.5627]   within 0.5284 [0.5213, 0.5346]
+  L1: frozen signals reproduced (AUC and CI, 1e-9)
+  [L2_raw] N = 516,497, pos = 4,991; strata used 5/5; 1,907 blocks of side 0.2259
+    view_frac                pooled 0.8612 [0.7655, 0.9065]   within 0.7106 [0.6441, 0.7610]   !! >0.98
+    isolation                pooled 0.5719 [0.4801, 0.7269]   within 0.7799 [0.7480, 0.8448]
+    contrib_ratio            pooled 0.1672 [0.1238, 0.2356]   within 0.3351 [0.2864, 0.3901]
+    anisotropy               pooled 0.4454 [0.3889, 0.4990]   within 0.4478 [0.4090, 0.4888]
+    max_parallax_deg         pooled 0.8736 [0.7893, 0.9226]   within 0.7081 [0.6520, 0.7561]   !! >0.98
+    opacity                  pooled 0.6526 [0.6353, 0.6700]   within 0.6150 [0.5880, 0.6379]
+    volume                   pooled 0.5871 [0.5067, 0.6835]   within 0.7195 [0.6810, 0.7755]
+    scale_max                pooled 0.5654 [0.4894, 0.6783]   within 0.7326 [0.7065, 0.7740]
+    splataudit_confidence    pooled 0.4527 [0.4036, 0.5146]   within 0.4850 [0.4518, 0.5300]
+    refine_view_weight       pooled 0.6586 [0.6272, 0.6920]   within 0.6561 [0.6291, 0.6825]
+    tidi_isolation_k16       pooled 0.5894 [0.4935, 0.7500]   within 0.7989 [0.7642, 0.8627]   !! >0.98
+    mean_depth               pooled 0.7993 [0.6916, 0.8677]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8939 [0.8417, 0.9536]   within 0.9463 [0.9271, 0.9697]   !! >0.98
+    primu_coverage_max       pooled 0.4743 [0.4277, 0.5136]   within 0.4141 [0.3609, 0.4458]
+    primu_coverage_max_opacity pooled 0.6390 [0.6125, 0.6643]   within 0.5920 [0.5607, 0.6212]
+  L2_raw: frozen signals reproduced (AUC and CI, 1e-9)
+  [L2_wire_excluded] N = 514,394, pos = 2,888; strata used 5/5; 1,905 blocks of side 0.2259
+    view_frac                pooled 0.7602 [0.6881, 0.8269]   within 0.7052 [0.6377, 0.7583]
+    isolation                pooled 0.7779 [0.6921, 0.8601]   within 0.8345 [0.7898, 0.8992]
+    contrib_ratio            pooled 0.2591 [0.1966, 0.3264]   within 0.3408 [0.3014, 0.4073]
+    anisotropy               pooled 0.3941 [0.3485, 0.4448]   within 0.4345 [0.4063, 0.4680]
+    max_parallax_deg         pooled 0.7815 [0.6962, 0.8515]   within 0.7058 [0.6501, 0.7629]   !! >0.98
+    opacity                  pooled 0.6418 [0.6068, 0.6668]   within 0.6182 [0.5896, 0.6438]
+    volume                   pooled 0.7551 [0.7071, 0.8014]   within 0.7604 [0.7307, 0.8071]
+    scale_max                pooled 0.7130 [0.6521, 0.7703]   within 0.7624 [0.7292, 0.8022]
+    splataudit_confidence    pooled 0.4619 [0.4052, 0.5253]   within 0.4922 [0.4605, 0.5327]
+    refine_view_weight       pooled 0.6761 [0.6358, 0.7054]   within 0.6611 [0.6316, 0.6874]
+    tidi_isolation_k16       pooled 0.7939 [0.7052, 0.8782]   within 0.8518 [0.8059, 0.9147]   !! >0.98
+    mean_depth               pooled 0.6551 [0.5842, 0.7188]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9679 [0.9457, 0.9812]   within 0.9655 [0.9515, 0.9801]   !! >0.98
+    primu_coverage_max       pooled 0.4617 [0.3974, 0.5154]   within 0.4111 [0.3653, 0.4464]
+    primu_coverage_max_opacity pooled 0.6275 [0.5771, 0.6656]   within 0.5925 [0.5621, 0.6280]
+  L2_wire_excluded: frozen signals reproduced (AUC and CI, 1e-9)
+
+  L2_raw: precision in % (recall in %) by share deleted; base rate 0.97 %, N = 516,497
+share_pct                            0.1           0.5          1.0          2.0          5.0
+signal                                                                                       
+view_frac                   100.0 (10.3)  100.0 (51.7)  76.1 (78.8)  38.1 (78.9)  15.3 (79.1)
+isolation                     75.3 (7.8)   30.4 (15.7)  18.8 (19.5)  11.8 (24.5)   6.0 (31.2)
+contrib_ratio                  0.2 (0.0)     0.3 (0.1)    0.7 (0.7)    0.8 (1.6)    0.6 (3.2)
+anisotropy                     4.6 (0.5)     3.5 (1.8)    3.0 (3.1)    2.5 (5.1)    1.7 (8.7)
+max_parallax_deg            100.0 (10.3)  100.0 (51.7)  75.5 (78.2)  39.1 (80.8)  16.1 (83.1)
+opacity                        0.4 (0.0)     2.1 (1.1)    2.5 (2.6)    2.1 (4.4)    1.4 (7.5)
+volume                        36.2 (3.7)    12.9 (6.7)   9.6 (10.0)   6.9 (14.2)   4.2 (21.5)
+scale_max                     38.9 (4.0)    15.3 (7.9)    9.1 (9.5)   5.4 (11.1)   3.0 (15.7)
+splataudit_confidence          0.9 (0.1)     0.9 (0.4)    0.9 (0.9)    0.9 (1.8)    0.9 (4.5)
+refine_view_weight             1.7 (0.2)     1.7 (0.9)    1.7 (1.8)    2.4 (5.0)   2.2 (11.2)
+tidi_isolation_k16            79.9 (8.3)   32.0 (16.6)  20.2 (20.9)  13.3 (27.4)   6.5 (33.7)
+mean_depth                    40.6 (4.2)   50.8 (26.3)  51.5 (53.3)  26.5 (54.9)  11.0 (56.9)
+dist_to_reference           100.0 (10.3)   77.9 (40.3)  45.6 (47.2)  26.9 (55.7)  12.6 (65.4)
+primu_coverage_max             1.7 (0.2)     1.7 (0.9)    1.7 (1.8)    1.7 (3.5)    1.7 (8.8)
+primu_coverage_max_opacity     1.7 (0.2)     1.7 (0.9)    1.7 (1.8)    1.7 (3.5)    1.7 (8.8)
+  best possible: 100.0, 100.0, 96.6, 48.3, 19.3
+
+  L2_wire_excluded: precision in % (recall in %) by share deleted; base rate 0.56 %, N = 514,394
+share_pct                            0.1          0.5          1.0          2.0         5.0
+signal                                                                                     
+view_frac                   100.0 (17.8)  71.0 (63.2)  35.6 (63.5)  17.9 (63.6)  7.2 (64.0)
+isolation                    75.6 (13.5)  30.5 (27.2)  18.9 (33.6)  11.8 (42.2)  6.0 (53.2)
+contrib_ratio                  0.2 (0.0)    0.3 (0.2)    0.7 (1.2)    0.8 (2.7)   0.6 (5.6)
+anisotropy                     4.1 (0.7)    2.7 (2.4)    2.1 (3.7)    1.5 (5.4)   0.9 (7.6)
+max_parallax_deg            100.0 (17.8)  68.9 (61.4)  35.5 (63.3)  19.2 (68.5)  8.0 (70.9)
+opacity                        0.4 (0.1)    1.8 (1.6)    2.0 (3.6)    1.6 (5.8)   1.1 (9.5)
+volume                        36.0 (6.4)  12.9 (11.5)   9.7 (17.2)   6.9 (24.5)  4.2 (37.0)
+scale_max                     39.1 (7.0)  15.4 (13.7)   9.1 (16.2)   5.3 (18.9)  2.9 (25.6)
+splataudit_confidence          0.5 (0.1)    0.5 (0.5)    0.5 (0.9)    0.5 (1.9)   0.5 (4.7)
+refine_view_weight             1.7 (0.3)    1.7 (1.5)    1.7 (3.1)    2.4 (8.6)  1.8 (16.2)
+tidi_isolation_k16           79.8 (14.2)  32.1 (28.6)  20.2 (35.9)  13.3 (47.4)  6.5 (57.7)
+mean_depth                     3.6 (0.6)  18.3 (16.3)  12.2 (21.8)   6.5 (23.1)  2.9 (25.9)
+dist_to_reference           100.0 (17.8)  73.1 (65.1)  40.0 (71.2)  22.3 (79.5)  9.5 (84.9)
+primu_coverage_max             1.4 (0.2)    1.4 (1.2)    1.4 (2.5)    1.4 (5.0)  1.4 (12.4)
+primu_coverage_max_opacity     1.4 (0.2)    1.4 (1.2)    1.4 (2.5)    1.4 (5.0)  1.4 (12.4)
+  best possible: 100.0, 100.0, 56.1, 28.1, 11.2
+wrote out/reports/paper_v1_addendum/truck_*.csv

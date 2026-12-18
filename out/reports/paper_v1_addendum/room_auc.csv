@@ -1,0 +1,3 @@
+scene,label,signal,role,artefact_if,auc_pooled,pooled_ci_lo,pooled_ci_hi,auc_within_depth,within_ci_lo,within_ci_hi,strata_used,strata_below_0_5,n_pos,n_neg,suspicious
+room,L1,primu_coverage_max,addendum,low,0.64039685929823,0.6276459029833455,0.6544197323691486,0.5588412020634858,0.5434688073598585,0.574503777448535,8,1,119026,1252674,False
+room,L1,primu_coverage_max_opacity,addendum,low,0.6756619910758553,0.6614354094874368,0.6886872360915701,0.6272256564990538,0.6125855171175357,0.6390372824602373,8,1,119026,1252674,False

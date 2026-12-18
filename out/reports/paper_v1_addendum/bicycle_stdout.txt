@@ -1,0 +1,18 @@
+[bicycle] seen N = 6,071,563; of these never visible (coverage 0): 835,843
+  [L1] N = 6,071,563, pos = 1,962,278; strata used 8/10; 48,677 blocks of side 0.6751
+    view_frac                pooled 0.8178 [0.7919, 0.8351]   within 0.7028 [0.6897, 0.7150]
+    isolation                pooled 0.6990 [0.6749, 0.7221]   within 0.5867 [0.5791, 0.5941]
+    contrib_ratio            pooled 0.2625 [0.2428, 0.2892]   within 0.3947 [0.3848, 0.4065]
+    anisotropy               pooled 0.3757 [0.3571, 0.3982]   within 0.4721 [0.4660, 0.4779]
+    max_parallax_deg         pooled 0.8001 [0.7734, 0.8207]   within 0.6403 [0.6254, 0.6530]
+    opacity                  pooled 0.4766 [0.4716, 0.4835]   within 0.4892 [0.4845, 0.4951]
+    volume                   pooled 0.7049 [0.6777, 0.7271]   within 0.5773 [0.5707, 0.5854]
+    scale_max                pooled 0.6696 [0.6486, 0.6896]   within 0.5734 [0.5681, 0.5799]
+    splataudit_confidence    pooled 0.4775 [0.4679, 0.4883]   within 0.5134 [0.5086, 0.5181]
+    refine_view_weight       pooled 0.5140 [0.5052, 0.5248]   within 0.4864 [0.4796, 0.4942]
+    tidi_isolation_k16       pooled 0.7214 [0.6956, 0.7457]   within 0.6038 [0.5958, 0.6117]
+    mean_depth               pooled 0.7246 [0.6904, 0.7528]   within nan [nan, nan]
+    primu_coverage_max       pooled 0.6163 [0.6031, 0.6267]   within 0.5411 [0.5331, 0.5480]
+    primu_coverage_max_opacity pooled 0.5477 [0.5395, 0.5581]   within 0.5303 [0.5258, 0.5352]
+  L1: frozen signals reproduced (AUC and CI, 1e-9)
+wrote out/reports/paper_v1_addendum/bicycle_*.csv

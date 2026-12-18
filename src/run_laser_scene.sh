@@ -20,5 +20,8 @@ python src/t5_needles.py       --config "$cfg" 2>&1 | strip | tee "$p1/${s}_T5_s
 python src/paper_baselines.py  --config "configs/T1_$s.yaml" 2>&1 | strip | tee "out/reports/paper_v1/baselines_${s}_stdout.txt"
 python src/paper_evaluate.py   --config "configs/T1_$s.yaml" | tee "out/reports/paper_v1/${s}_stdout.txt"
 python src/paper_sensitivity.py --config "configs/T1_$s.yaml" | tee "out/reports/paper_v1/${s}_sens_stdout.txt"
+add=out/reports/paper_v1_addendum; mkdir -p "$add"                             # configs/paper_v1_addendum.yaml
+python src/primu_coverage.py   --config "configs/T1_$s.yaml" | tee "$add/${s}_primu_stdout.txt"
+python src/paper_addendum.py   --config "configs/T1_$s.yaml" | tee "$add/${s}_stdout.txt"
 python src/near_far_test.py    --config "configs/T1_$s.yaml" | tee "$log/${s}_near_far_stdout.txt"
 echo "LASER_SCENE_DONE $s"

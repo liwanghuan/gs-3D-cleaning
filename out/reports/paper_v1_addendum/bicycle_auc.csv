@@ -1,0 +1,3 @@
+scene,label,signal,role,artefact_if,auc_pooled,pooled_ci_lo,pooled_ci_hi,auc_within_depth,within_ci_lo,within_ci_hi,strata_used,strata_below_0_5,n_pos,n_neg,suspicious
+bicycle,L1,primu_coverage_max,addendum,low,0.6163184933507347,0.6031052036298772,0.6267483284495959,0.5411298721335478,0.5330646557521898,0.5480131087850434,8,1,1962278,4109285,False
+bicycle,L1,primu_coverage_max_opacity,addendum,low,0.5476938742696253,0.5394706845209785,0.5580645816708008,0.5302531594880775,0.5258247474723179,0.5352374554653707,8,2,1962278,4109285,False

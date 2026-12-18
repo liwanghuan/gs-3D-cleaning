@@ -1,0 +1,5 @@
+[bicycle] 6,131,954 Gaussians, 40 views 1237x822, 139 s; never visible 896,221 (14.62 %); T = 1 exactly 4.84 %
+                       0.00   0.05   0.25   0.50   0.75   0.95   1.00
+coverage_max         0.0000 0.0000 0.4394 0.8078 0.9430 0.9959 1.0000
+coverage_max_opacity 0.0000 0.0000 0.0058 0.0447 0.2005 0.5452 0.9990
+wrote out/features/bicycle_primu.parquet

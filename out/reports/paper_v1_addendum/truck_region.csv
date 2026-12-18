@@ -1,0 +1,61 @@
+scope,signal,stratum,n_pos,auc,used
+L2_wire_excluded,view_frac,1,218,0.46244346204382125,True
+L2_wire_excluded,view_frac,2,528,0.5715789312209352,True
+L2_wire_excluded,view_frac,3,305,0.668089979259873,True
+L2_wire_excluded,view_frac,4,872,0.8610084986522332,True
+L2_wire_excluded,view_frac,5,965,0.96266983104011,True
+L2_wire_excluded,view_frac,0,2888,0.7051582125052015,True
+L2_wire_excluded,isolation,1,218,0.9797413755739586,True
+L2_wire_excluded,isolation,2,528,0.8391154451274773,True
+L2_wire_excluded,isolation,3,305,0.9413958519426309,True
+L2_wire_excluded,isolation,4,872,0.6999803507818271,True
+L2_wire_excluded,isolation,5,965,0.7120231616599223,True
+L2_wire_excluded,isolation,0,2888,0.8344510291130762,True
+L2_wire_excluded,knn_mean_k16,1,218,0.992972997705372,True
+L2_wire_excluded,knn_mean_k16,2,528,0.8629398041439692,True
+L2_wire_excluded,knn_mean_k16,3,305,0.9635237790662644,True
+L2_wire_excluded,knn_mean_k16,4,872,0.7149985681860473,True
+L2_wire_excluded,knn_mean_k16,5,965,0.7246342822216965,True
+L2_wire_excluded,knn_mean_k16,0,2888,0.8518136690967154,True
+L2_wire_excluded,max_parallax_deg,1,218,0.3331112312376827,True
+L2_wire_excluded,max_parallax_deg,2,528,0.40573403377503975,True
+L2_wire_excluded,max_parallax_deg,3,305,0.8596678766805504,True
+L2_wire_excluded,max_parallax_deg,4,872,0.9454670339677175,True
+L2_wire_excluded,max_parallax_deg,5,965,0.9849833004582448,True
+L2_wire_excluded,max_parallax_deg,0,2888,0.7057923960850907,True
+L2_wire_excluded,scale_max,1,218,0.8772136073756246,True
+L2_wire_excluded,scale_max,2,528,0.7706843270024748,True
+L2_wire_excluded,scale_max,3,305,0.8341570729394963,True
+L2_wire_excluded,scale_max,4,872,0.7007589558298887,True
+L2_wire_excluded,scale_max,5,965,0.6291929515701595,True
+L2_wire_excluded,scale_max,0,2888,0.7624012434479477,True
+without everything above the cut,view_frac,1,188,0.3938912390463647,True
+without everything above the cut,view_frac,2,489,0.5367906330845033,True
+without everything above the cut,view_frac,3,149,0.3193978752263095,True
+without everything above the cut,view_frac,4,167,0.2823062823670151,True
+without everything above the cut,view_frac,5,51,0.27473332709458725,False
+without everything above the cut,view_frac,0,1044,0.38309650743104817,True
+without everything above the cut,isolation,1,188,0.9781475729310101,True
+without everything above the cut,isolation,2,489,0.8297955176596726,True
+without everything above the cut,isolation,3,149,0.9885723569871049,True
+without everything above the cut,isolation,4,167,0.9992809199029611,True
+without everything above the cut,isolation,5,51,0.9999351246955023,False
+without everything above the cut,isolation,0,1044,0.9489490918701872,True
+without everything above the cut,knn_mean_k16,1,188,0.9929628182537646,True
+without everything above the cut,knn_mean_k16,2,489,0.8541010512912364,True
+without everything above the cut,knn_mean_k16,3,149,0.9918761661336909,True
+without everything above the cut,knn_mean_k16,4,167,0.9995611797617744,True
+without everything above the cut,knn_mean_k16,5,51,0.9999523482276699,False
+without everything above the cut,knn_mean_k16,0,1044,0.9596253038601165,True
+without everything above the cut,max_parallax_deg,1,188,0.23138919086055826,True
+without everything above the cut,max_parallax_deg,2,489,0.35810910777441485,True
+without everything above the cut,max_parallax_deg,3,149,0.7151978367914741,True
+without everything above the cut,max_parallax_deg,4,167,0.7249826388086417,True
+without everything above the cut,max_parallax_deg,5,51,0.7565604912457571,False
+without everything above the cut,max_parallax_deg,0,1044,0.5074196935587723,True
+without everything above the cut,scale_max,1,188,0.8781585728324476,True
+without everything above the cut,scale_max,2,489,0.7771654995686461,True
+without everything above the cut,scale_max,3,149,0.9335213724763698,True
+without everything above the cut,scale_max,4,167,0.9424603106110069,True
+without everything above the cut,scale_max,5,51,0.9585280310115438,False
+without everything above the cut,scale_max,0,1044,0.8828264388721175,True

@@ -1,0 +1,39 @@
+PASS 1 front Gaussian: T = 1, alpha T = its opacity | 1.0000 0.5000
+PASS 2 hand scene equals brute force | T [1.    1.    0.995]
+PASS 3 hidden behind three opaque sheets: never visible, both 0
+PASS 4 random scenes: both signals equal brute force | 6 x 40 Gaussians, 200 visible, max diff 2.2e-16
+PASS 5 image equals the reference renderer | max diff 5.8e-06 (early stop at T < 1e-4)
+  000001.jpg: PSNR 26.56 dB, 3.1 s
+  000009.jpg: PSNR 26.03 dB, 2.9 s
+  000017.jpg: PSNR 25.35 dB, 2.9 s
+  000025.jpg: PSNR 25.16 dB, 2.4 s
+  000033.jpg: PSNR 25.82 dB, 2.5 s
+  000041.jpg: PSNR 25.66 dB, 2.6 s
+  000049.jpg: PSNR 25.24 dB, 2.0 s
+  000057.jpg: PSNR 23.53 dB, 2.0 s
+  000065.jpg: PSNR 23.48 dB, 2.1 s
+  000073.jpg: PSNR 26.38 dB, 2.1 s
+  000081.jpg: PSNR 25.51 dB, 2.5 s
+  000089.jpg: PSNR 24.70 dB, 2.7 s
+  000097.jpg: PSNR 25.07 dB, 2.4 s
+  000105.jpg: PSNR 25.06 dB, 2.8 s
+  000113.jpg: PSNR 24.23 dB, 3.2 s
+  000121.jpg: PSNR 22.88 dB, 3.3 s
+  000129.jpg: PSNR 24.99 dB, 3.7 s
+  000137.jpg: PSNR 24.67 dB, 3.9 s
+  000145.jpg: PSNR 25.18 dB, 3.0 s
+  000153.jpg: PSNR 22.75 dB, 2.7 s
+  000161.jpg: PSNR 25.98 dB, 2.5 s
+  000169.jpg: PSNR 25.02 dB, 2.4 s
+  000177.jpg: PSNR 26.18 dB, 2.3 s
+  000185.jpg: PSNR 26.73 dB, 2.4 s
+  000193.jpg: PSNR 26.93 dB, 2.5 s
+  000201.jpg: PSNR 26.27 dB, 2.2 s
+  000209.jpg: PSNR 25.08 dB, 2.8 s
+  000217.jpg: PSNR 22.18 dB, 2.5 s
+  000225.jpg: PSNR 23.75 dB, 2.6 s
+  000233.jpg: PSNR 23.49 dB, 2.4 s
+  000241.jpg: PSNR 24.89 dB, 2.4 s
+  000249.jpg: PSNR 25.12 dB, 2.6 s
+  mean PSNR 24.99 dB on 32 of 32 held-out photographs (979x546)
+5/5 pass

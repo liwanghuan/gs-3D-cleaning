@@ -1,0 +1,79 @@
+# Addendum to configs/paper_v1.yaml: two additions to the benchmark.
+#   1. PRIMU's maximum coverage, an occlusion-aware signal
+#   2. the cost of deleting by score
+#
+# Status: FIXED 2026-12-16, before either was computed on any scene. Requested by the
+# researcher; the professor agreed to adding the PRIMU signal (reported by the
+# researcher, 2026-12-16). Detailed rules written by the AI agent. Any change is logged
+# under `changes` with old value, new value and reason (AGENTS.md §1.2).
+#
+# What was already known when this was written:
+#   - truck and the four L1 scenes: every AUC of paper_v1, pooled and per depth stratum.
+#     So the choice to add these two analyses is NOT blind on truck. Their own values
+#     (coverage, precision after deletion) had never been computed.
+#   - Barn, Caterpillar, Courthouse, Ignatius, Meetingroom: no model exists.
+# The main table of paper_v1 stays as frozen. The new signal is reported beside it and
+# marked as a later addition.
+
+version: paper_v1_addendum
+inherits: configs/paper_v1.yaml
+
+signals:
+  primu_coverage_max:                 # primary
+    source: "PRIMU, CVPR 2026, arXiv 2508.02443v2, Eq. 4 with agg = max, opacity term omitted"
+    definition: >
+      V_k = max over views and over the pixels where Gaussian k is visible of T_k(x),
+      T_k = product of (1 - alpha_j) over the Gaussians j in front of k. Visible:
+      alpha_k(x) >= 1/255 and T_k(x) >= 1e-3 (their thresholds). Never visible: V_k = 0.
+    why_this_one: >
+      With the field-of-view count (close to our view_frac) it ranked highest in their
+      ablation for depth error.
+    direction: low                    # their reading: low coverage = high uncertainty
+  primu_coverage_max_opacity:         # secondary, same source with the opacity term
+    definition: V_k = max over the same views and pixels of alpha_k(x) T_k(x)
+    direction: low
+  not_added: their direction-dependent, sum and mean maps, the error maps and the regressor
+  expected_weakness: >
+    Written before computing: a floater in front of everything is never occluded, so its
+    T is 1 and the primary signal rates it as well covered. It may do no better than chance.
+
+rasterisation:
+  views: the 40 evidence views of paper_v1     # PRIMU uses all training views; see sensitivity
+  rules: >
+    Reference 3DGS rasteriser as in src/render.py: pixel centres at +0.5, EWA projection
+    with clamped Jacobian, 0.3 px^2 low-pass, z > 0.2, sorting by centre depth,
+    alpha < 1/255 ignored, alpha <= 0.999.
+  visible_alpha_min: 0.00392156862745098       # 1 / 255
+  visible_transmittance_min: 0.001
+  backend: CPU, C code compiled with the system compiler, called from Python
+  checks_before_use:
+    - equals a brute-force numpy implementation on synthetic scenes
+    - renders held-out truck photographs; PSNR reported
+
+evaluation:
+  auc: as paper_v1 (same scope, strata, block bootstrap, paired differences, redundancy)
+  labels: [L1 on all scenes, L2 where a laser label exists]
+  sensitivity: all training views instead of 40, truck only, scope and strata held fixed
+
+deletion_cost:
+  question: if the most suspicious share of Gaussians is deleted by one score, how many were wrong?
+  label: L2 only                      # laser; truck raw and wire_excluded, new scenes raw
+  population: every Gaussian of the L2 scope, ranked once over the whole scope (not per stratum)
+  shares_pct: [0.1, 0.5, 1.0, 2.0, 5.0]
+  signals: every signal of paper_v1 and the two above; none is left out
+  report:
+    - deleted n
+    - precision = share of the deleted that the laser label calls unsupported
+    - false deletions = deleted Gaussians within tau of the scan
+    - recall = share of all laser positives that are deleted
+    - best possible precision at that share (limited by the number of positives)
+    - random deletion = the base rate
+  ties: expected value under random order inside the tied group at the cut
+  uncertainty: 95 % spatial block bootstrap of paper_v1
+  decision: none; descriptive. No share is recommended.
+  caveat: >
+    A positive is a Gaussian far from the scan. Surfaces the scanner missed are positive
+    too, so precision against the label is not the share of true artefacts. Distance to
+    the scan says nothing about the effect of a deletion on rendered images.
+
+changes: []
