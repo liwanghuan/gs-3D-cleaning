@@ -9,8 +9,11 @@ store everything needed to reproduce and audit the run.
 
 Output: $WORK/runs/<scene>_run<k>/ with the model, logs, results.json and manifest.json.
 A finished run is never overwritten. A failed one is kept as <name>_failed_<time>.
+The training config is $TRAINING_CONFIG, default configs/training_v1.yaml. All runs in
+$WORK/runs must come from one config; a second one is refused.
 """
 import argparse
+import glob
 import datetime as dt
 import hashlib
 import json
@@ -24,7 +27,9 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.environ.get("WORK", os.path.expanduser("~/gs_work"))
-T = yaml.safe_load(open(f"{ROOT}/configs/training_v1.yaml"))
+CFG = os.environ.get("TRAINING_CONFIG", "configs/training_v1.yaml")
+T = yaml.safe_load(open(f"{ROOT}/{CFG}"))
+GPU = os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")[0]   # the card the run uses, for nvidia-smi
 L = yaml.safe_load(open(f"{ROOT}/configs/laser_scenes_v1.yaml"))
 now = lambda: dt.datetime.now(dt.timezone.utc)
 out = lambda *c: subprocess.check_output(c, text=True).strip()
@@ -43,15 +48,20 @@ def preflight(scene, run):
     e = []
     is_control = scene == T["control"]["scene"]
     if T["status"] != "FIXED":
-        e.append("configs/training_v1.yaml is not FIXED: the settings have not been confirmed")
+        e.append(f"{CFG} is not FIXED: the settings have not been confirmed")
     if T["scenes"] != L["scenes"]["order"]:
-        e.append("scene lists of training_v1 and laser_scenes_v1 differ")
+        e.append(f"scene lists of {CFG} and laser_scenes_v1 differ")
     if not is_control and scene not in T["scenes"]:
         e.append(f"{scene} is not in the fixed list")
     if not 1 <= run <= (T["control"]["runs"] if is_control else T["training"]["runs_per_scene"]):
         e.append(f"run {run} is not planned for {scene}")
     if not is_control and now().date().isoformat() > str(L["scenes"]["cutoff"]):
         e.append(f"the cutoff date {L['scenes']['cutoff']} has passed")
+    for m in sorted(glob.glob(f"{WORK}/runs/*/manifest.json")):
+        other = json.load(open(m)).get("training_config", "configs/training_v1.yaml")
+        if other != CFG:
+            e.append(f"{m} was trained with {other}; all runs must use one config, here {CFG}")
+            break
     return e
 
 
@@ -71,7 +81,7 @@ def preflight_machine(scene, gs):
 def sample_gpu(stop, rec):
     while not stop.wait(10):
         try:
-            rec.append(int(out("nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits").splitlines()[0]))
+            rec.append(int(out("nvidia-smi", "-i", GPU, "--query-gpu=memory.used", "--format=csv,noheader,nounits").splitlines()[0]))
         except Exception:
             pass
 
@@ -99,7 +109,8 @@ def main():
         os.rename(tmp, f"{final}_failed_{now():%Y%m%dT%H%M%S}")
     os.makedirs(tmp)
     man = dict(scene=a.scene, run=a.run, started=now().isoformat(), repo_commit=out("git", "-C", ROOT, "rev-parse", "HEAD"),
-               code_commit=T["code"]["commit"], seed=T["training"]["seed"], gpu=out("nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"),
+               code_commit=T["code"]["commit"], seed=T["training"]["seed"], gpu=out("nvidia-smi", "-i", GPU, "--query-gpu=name,driver_version", "--format=csv,noheader"),
+               training_config=CFG, training_version=T["version"],
                commands={n: c for n, c in cmds}, seconds={})
     mem, stop = [], threading.Event()
     threading.Thread(target=sample_gpu, args=(stop, mem), daemon=True).start()

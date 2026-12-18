@@ -3,6 +3,7 @@
 # Finished runs are skipped, so it can be restarted. Stops at the first failure.
 # Usage: nohup bash cloud/run_all.sh > ~/gs_work/run_all.log 2>&1 &
 #        ONLY=pilot bash cloud/run_all.sh      # control run 1 and the first scene only
+#        export TRAINING_CONFIG=configs/training_v1_5090.yaml first on the lab RTX 5090
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WORK=${WORK:-$HOME/gs_work}; export WORK MAMBA_ROOT_PREFIX=$WORK/mamba

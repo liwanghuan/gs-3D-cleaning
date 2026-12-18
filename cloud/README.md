@@ -30,6 +30,27 @@ Choose an Ubuntu 22.04 image with an NVIDIA driver (`gcloud compute images list 
 Each run ends in `~/gs_work/runs/<scene>_run<k>/` with logs, held-out metrics and `manifest.json`
 (commits, command lines, versions, time, peak memory, checksum of the model).
 
+## Lab RTX 5090 instead of the cloud (branch `gpu-5090`)
+
+The RTX 5090 (Blackwell) cannot run the CUDA 11.8 environment of `training_v1.yaml`.
+`configs/training_v1_5090.yaml` changes only the environment (torch 2.7.1+cu128, CUDA 12.8)
+and the machine; data, code commit, arguments, seed and scene order are the same
+(`cloud/test_cloud.py` checks this). All runs must use one config: whichever is FIXED
+first is used for every run, the Truck control included.
+
+1. Confirm the machine (GPU memory, main memory >= 32 GB, ~100 GB disk, Linux) and fill
+   in `machine` in the config.
+2. Install and check, in a work directory of its own (several GPUs: pick one with `CUDA_VISIBLE_DEVICES`):
+
+       export TRAINING_CONFIG=configs/training_v1_5090.yaml WORK=$HOME/gs_work_5090
+       bash cloud/setup.sh                 # must end with SETUP_DONE
+
+   If the two CUDA extensions do not compile, stop and report the log: the official code
+   must not be edited, so any fix is a decision to record first.
+3. Researcher: set `status: FIXED` and the date in the config, and commit, before any training.
+4. With the same two variables exported: `bash cloud/get_data.sh`, then `ONLY=pilot bash cloud/run_all.sh`,
+   then the rest as above. Copy `$WORK/runs/*` to `data/models_laser/` on the Mac.
+
 ## Fetch, then stop the VM
 
     mkdir -p data/models_laser

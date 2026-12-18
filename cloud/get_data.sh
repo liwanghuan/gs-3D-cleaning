@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # On the cloud VM: download the pinned data archive (8.0 GB), check it, extract what is needed.
-# Usage: bash cloud/get_data.sh
+# Usage: bash cloud/get_data.sh   (the data entries are the same in every training config)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WORK=${WORK:-$HOME/gs_work}; export MAMBA_ROOT_PREFIX=$WORK/mamba

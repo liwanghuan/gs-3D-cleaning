@@ -35,12 +35,18 @@ with tempfile.TemporaryDirectory() as d:
     open(f"{bin_}/nvidia-smi", "w").write("#!/bin/sh\necho 'fake gpu, 0'\n"); os.chmod(f"{bin_}/nvidia-smi", 0o755)
     open(f"{work}/pip_freeze.txt", "w").write("fake==1\n")
     C = yaml.safe_load(open(f"{ROOT}/configs/training_v1.yaml"))
+    C5 = yaml.safe_load(open(f"{ROOT}/configs/training_v1_5090.yaml"))
+    ok({k for k in set(C) | set(C5) if C.get(k) != C5.get(k)} <= {"version", "derived_from", "status", "fixed", "environment", "machine", "changes"},
+       "the 5090 config differs from training_v1 only in environment and machine")
+    ok(C5["status"] != "FIXED" or C5["changes"], "the 5090 config logs its change")
     ok(C["scenes"] == yaml.safe_load(open(f"{ROOT}/configs/laser_scenes_v1.yaml"))["scenes"]["order"], "scene order equals laser_scenes_v1")
     C["code"]["commit"] = git(gs, "rev-parse", "HEAD"); C["data"]["n_images"] = {s: 2 for s in C["data"]["n_images"]}
 
     def write(status):
         C["status"] = status; yaml.safe_dump(C, open(f"{repo}/configs/training_v1.yaml", "w"))
-    write("PROPOSED"); git(repo, "init", "-q"); git(repo, "add", "."); git(repo, "commit", "-qm", "x")
+    write("PROPOSED")
+    shutil.copy(f"{ROOT}/configs/training_v1_5090.yaml", f"{repo}/configs")
+    git(repo, "init", "-q"); git(repo, "add", "."); git(repo, "commit", "-qm", "x")
     z = f"{d}/a.zip"
 
     def archive(bad=None):
@@ -63,9 +69,14 @@ with tempfile.TemporaryDirectory() as d:
     ok("not planned" in run(t, "Barn", "--run", "2").stderr, "refuses an unplanned second run")
     r = run(t, "Barn", FAIL="1"); ok(r.returncode and os.path.exists(f"{work}/runs/Barn_run1_partial/failure.json"), "a failure is recorded")
     r = run(t, "Barn"); m = f"{work}/runs/Barn_run1/manifest.json"
+    ok(r.returncode == 0 and json.load(open(m))["training_config"] == "configs/training_v1.yaml", "the manifest records the training config")
     ok(r.returncode == 0 and json.load(open(m))["n_gaussians"] == 42 and os.path.exists(f"{work}/runs/Barn_run1/sparse/0/cameras.bin"), "a run completes with a manifest " + r.stderr)
     ok(any("_failed_" in x for x in os.listdir(f"{work}/runs")), "the failed attempt is kept")
     before = open(m).read(); r = run(t, "Barn"); ok("nothing to do" in r.stdout and open(m).read() == before, "a finished run is not overwritten")
+    v5 = dict(C, version="training_v1_5090", status="FIXED"); yaml.safe_dump(v5, open(f"{repo}/configs/training_v1_5090.yaml", "w")); git(repo, "commit", "-qam", "5090")
+    ok(run("cloud/cfg.py", "environment.cuda_arch", TRAINING_CONFIG="configs/training_v1_5090.yaml").stdout.strip() == "" and
+       run("cloud/cfg.py", "version", TRAINING_CONFIG="configs/training_v1_5090.yaml").stdout.strip() == "training_v1_5090", "cfg.py reads TRAINING_CONFIG; an absent key is empty")
+    ok("all runs must use one config" in run(t, "Ignatius", TRAINING_CONFIG="configs/training_v1_5090.yaml").stderr, "refuses to mix training configs in one work directory")
     open(f"{gs}/train.py", "a").write("#\n"); ok("was modified" in run(t, "Ignatius").stderr, "refuses modified official code"); git(gs, "checkout", "-q", ".")
     L = yaml.safe_load(open(f"{repo}/configs/laser_scenes_v1.yaml")); L["scenes"]["cutoff"] = "2000-01-01"; yaml.safe_dump(L, open(f"{repo}/configs/laser_scenes_v1.yaml", "w")); git(repo, "commit", "-qam", "c")
     ok("cutoff" in run(t, "Ignatius").stderr, "refuses new scenes after the cutoff")
