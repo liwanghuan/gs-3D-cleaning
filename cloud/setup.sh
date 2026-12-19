@@ -50,8 +50,10 @@ mm run -n gs python -m pip freeze > "$WORK/pip_freeze.txt"
 mm run -n gs python - <<'P'
 import importlib, os, site, sys
 assert not site.ENABLE_USER_SITE, "user site-packages (~/.local) is visible; PYTHONNOUSERSITE=1 is missing"
-for m in ["numpy", "torch", "torchvision", "plyfile", "tqdm", "diff_gaussian_rasterization", "simple_knn"]:
-    f = importlib.import_module(m).__file__
+for m in ["numpy", "torch", "torchvision", "plyfile", "tqdm", "diff_gaussian_rasterization", "simple_knn._C"]:
+    mod = importlib.import_module(m)    # simple_knn is a namespace package without __file__: check its compiled _C
+    f = getattr(mod, "__file__", None) or next(iter(getattr(mod, "__path__", [])), None)
+    assert f, f"cannot tell where {m} is loaded from"
     assert os.path.realpath(f).startswith(os.path.realpath(sys.prefix)), f"{m} is loaded from outside the environment: {f}"
 import torch
 from diff_gaussian_rasterization import GaussianRasterizer  # noqa: F401
