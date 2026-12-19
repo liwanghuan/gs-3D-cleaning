@@ -38,9 +38,14 @@ for m in submodules/diff-gaussian-rasterization submodules/simple-knn; do
   git -C "$GS" submodule update -q --init --recursive "$m"
   want=$(get "code.submodules.$m"); have=$(git -C "$GS/$m" rev-parse HEAD)
   [ "$want" = "$have" ] || { echo "STOP: $m is $have, expected $want"; exit 1; }
-  mm run -n gs bash -c "export CUDA_HOME=\$CONDA_PREFIX ${arch:+TORCH_CUDA_ARCH_LIST=$arch}; python -m pip install -q --no-build-isolation '$GS/$m'"
+  nvf=$(get "environment.nvcc_append_flags.$m")    # build flag only, empty for training_v1; the source is not edited
+  [ -z "$nvf" ] || echo "building $m with NVCC_APPEND_FLAGS=$nvf"
+  mm run -n gs bash -c "export CUDA_HOME=\$CONDA_PREFIX ${arch:+TORCH_CUDA_ARCH_LIST=$arch} ${nvf:+NVCC_APPEND_FLAGS='$nvf'}; python -m pip install -q --no-build-isolation '$GS/$m'"
 done
-[ -z "$(git -C "$GS" status --porcelain --untracked-files=no --ignore-submodules=dirty)" ] || { echo "STOP: the official code was modified"; exit 1; }
+# tracked files of the official code and of each submodule must be untouched (build outputs are untracked)
+for d in "$GS" "$GS/submodules/diff-gaussian-rasterization" "$GS/submodules/simple-knn"; do
+  [ -z "$(git -C "$d" status --porcelain --untracked-files=no --ignore-submodules=all)" ] || { echo "STOP: the official code was modified in $d"; git -C "$d" status --short --untracked-files=no; exit 1; }
+done
 mm run -n gs python -m pip freeze > "$WORK/pip_freeze.txt"
 mm run -n gs python - <<'P'
 import torch

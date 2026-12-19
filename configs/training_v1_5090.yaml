@@ -60,6 +60,8 @@ environment:
   tqdm: "4.66.4"
   cuda_toolkit: "12.8"
   cuda_arch: "12.0"                # TORCH_CUDA_ARCH_LIST for the two CUDA extensions (sm_120)
+  nvcc_append_flags:               # build flag per extension; the official source is not edited
+    submodules/simple-knn: "-include cfloat"
   why: >
     The RTX 5090 (compute capability 12.0) needs CUDA 12.8 or later; PyTorch wheels for
     it exist from 2.7.0 (cu128). torch 2.0.1+cu118 of training_v1 cannot run on it.
@@ -96,3 +98,15 @@ changes:
       Blackwell cannot run the CUDA 11.8 environment. Written before any training run on
       any machine. All runs of the study, the Truck control included, must use one
       environment: whichever config is FIXED first is used for every run.
+  - date: 2026-12-19
+    field: environment.nvcc_append_flags (new)
+    old: none (simple-knn 44f7642 built with no extra flag)
+    new: "NVCC_APPEND_FLAGS=-include cfloat, for the submodules/simple-knn build only"
+    reason: >
+      On the lab machine (CUDA 12.8 toolkit, gcc 11 from conda-forge) simple_knn.cu failed to compile,
+      lines 90 and 154, identifier "FLT_MAX" is undefined, because the file uses FLT_MAX without
+      including <cfloat>. diff-gaussian-rasterization built. The flag makes the compiler include
+      <cfloat> before the file; it defines a constant only and changes no computation. Chosen over
+      editing the official file (option B) and over a newer simple-knn commit (option C). setup.sh
+      now also refuses modified tracked files inside the submodules (before, the check ignored them).
+      No training run existed when this was changed.
