@@ -7,8 +7,8 @@
 # the researcher has confirmed the machine and cloud/setup.sh has passed on it.
 version: training_v1_5090
 derived_from: configs/training_v1.yaml
-status: PROPOSED
-fixed: null
+status: FIXED
+fixed: "2026-12-19"               # confirmed by the researcher after cloud/setup.sh passed on the lab machine, before any training run
 
 scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # order of laser_scenes_v1
 control:
@@ -118,3 +118,13 @@ changes:
       On the lab machine pip reported pandas 2.3.3 (required by seaborn) in
       /home/<account>/.local/lib/python3.10, outside the environment. Such packages can shadow
       the pinned versions. Found after the first SETUP_DONE and before any training run.
+  - date: 2026-12-19
+    field: status, fixed
+    old: PROPOSED, null
+    new: FIXED, 2026-12-19
+    reason: >
+      cloud/setup.sh ended with SETUP_DONE on the lab RTX 5090 (both official extensions built
+      and ran on the GPU; all pinned packages load from the environment). This is the first
+      training config to be FIXED and used, so every run of the study, the Truck control
+      included, uses it. configs/training_v1.yaml (L4, CUDA 11.8) is superseded and is not
+      used for any run. No training run existed when this was set.

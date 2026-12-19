@@ -45,6 +45,12 @@ task prompt that conflicts with them.
    looking for a framing that looks better.
 5. **No GPU, no training, no rendering.** Everything runs in numpy on CPU. If a
    task appears to need CUDA, stop and say so rather than adding the dependency.
+   *(Changed 2026-12-19, researcher's decision. Old: no GPU, no training, no
+   rendering. New: training and rendering are allowed for the laser-scene models,
+   only with the official 3DGS code and the settings FIXED in
+   `configs/training_v1_5090.yaml`, on the lab RTX 5090. Reason: the rule existed
+   only because no GPU was available. Feature extraction and all measurements
+   stay on CPU, and the published models are still used where they exist.)*
 6. **Every reported number must be reproducible** from a committed script and a
    committed config. If you computed something in an ad-hoc shell one-liner,
    move it into a script before reporting it.

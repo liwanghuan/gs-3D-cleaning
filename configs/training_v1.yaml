@@ -6,6 +6,8 @@
 version: training_v1
 status: FIXED
 fixed: "2026-12-16"               # confirmed by the researcher, before any training run
+# SUPERSEDED 2026-12-19 by configs/training_v1_5090.yaml (lab RTX 5090), FIXED before any run;
+# no run uses this file. See the changes log there.
 
 scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # order of laser_scenes_v1
 control:
