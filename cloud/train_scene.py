@@ -30,6 +30,7 @@ WORK = os.environ.get("WORK", os.path.expanduser("~/gs_work"))
 CFG = os.environ.get("TRAINING_CONFIG", "configs/training_v1.yaml")
 T = yaml.safe_load(open(f"{ROOT}/{CFG}"))
 GPU = os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")[0]   # the card the run uses, for nvidia-smi
+os.environ["PYTHONNOUSERSITE"] = "1"   # the official scripts see only the pinned environment, never ~/.local
 L = yaml.safe_load(open(f"{ROOT}/configs/laser_scenes_v1.yaml"))
 now = lambda: dt.datetime.now(dt.timezone.utc)
 out = lambda *c: subprocess.check_output(c, text=True).strip()

@@ -6,7 +6,7 @@
 #        export TRAINING_CONFIG=configs/training_v1_5090.yaml first on the lab RTX 5090
 set -euo pipefail
 cd "$(dirname "$0")/.."
-WORK=${WORK:-$HOME/gs_work}; export WORK MAMBA_ROOT_PREFIX=$WORK/mamba
+WORK=${WORK:-$HOME/gs_work}; export WORK MAMBA_ROOT_PREFIX=$WORK/mamba PYTHONNOUSERSITE=1  # ignore ~/.local packages: only the pinned environment counts
 run() { "$WORK/bin/micromamba" run -n gs python "$@"; }
 control=$(run cloud/cfg.py control.scene); scenes=$(run cloud/cfg.py scenes)
 [ "${ONLY:-}" = pilot ] && scenes=$(echo "$scenes" | head -1)

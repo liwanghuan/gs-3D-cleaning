@@ -11,7 +11,7 @@ free -g 2>/dev/null | head -2 || true; df -h "$WORK" | tail -1
 if [ ! -x "$WORK/bin/micromamba" ]; then
   curl -fLs https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C "$WORK" bin/micromamba
 fi
-export MAMBA_ROOT_PREFIX=$WORK/mamba
+export MAMBA_ROOT_PREFIX=$WORK/mamba PYTHONNOUSERSITE=1  # ignore ~/.local packages: only the pinned environment counts
 mm() { "$WORK/bin/micromamba" "$@"; }
 # the config is read with a small bootstrap environment, so no version is repeated here
 [ -d "$WORK/mamba/envs/boot" ] || mm create -y -q -n boot -c conda-forge python=3.10 pyyaml
@@ -48,6 +48,11 @@ for d in "$GS" "$GS/submodules/diff-gaussian-rasterization" "$GS/submodules/simp
 done
 mm run -n gs python -m pip freeze > "$WORK/pip_freeze.txt"
 mm run -n gs python - <<'P'
+import importlib, os, site, sys
+assert not site.ENABLE_USER_SITE, "user site-packages (~/.local) is visible; PYTHONNOUSERSITE=1 is missing"
+for m in ["numpy", "torch", "torchvision", "plyfile", "tqdm", "diff_gaussian_rasterization", "simple_knn"]:
+    f = importlib.import_module(m).__file__
+    assert os.path.realpath(f).startswith(os.path.realpath(sys.prefix)), f"{m} is loaded from outside the environment: {f}"
 import torch
 from diff_gaussian_rasterization import GaussianRasterizer  # noqa: F401
 from simple_knn._C import distCUDA2

@@ -3,7 +3,7 @@
 # Usage: bash cloud/get_data.sh   (the data entries are the same in every training config)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-WORK=${WORK:-$HOME/gs_work}; export MAMBA_ROOT_PREFIX=$WORK/mamba
+WORK=${WORK:-$HOME/gs_work}; export MAMBA_ROOT_PREFIX=$WORK/mamba PYTHONNOUSERSITE=1  # ignore ~/.local packages: only the pinned environment counts
 run() { "$WORK/bin/micromamba" run -n gs "$@"; }
 get() { run python cloud/cfg.py "$1"; }
 D=$WORK/download; mkdir -p "$D"; Z=$D/$(get data.file)
