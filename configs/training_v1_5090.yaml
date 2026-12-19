@@ -80,7 +80,8 @@ training:
   metrics: official render.py and metrics.py on the held-out images
 
 machine:
-  type: lab workstation, one NVIDIA RTX 5090 (32 GB)    # TO CONFIRM: GPU memory, main memory, disk, OS
+  type: lab workstation, one NVIDIA GeForce RTX 5090 (32607 MiB), driver 610.88 (CUDA 13.3 driver API), 48 CPU threads, 62 GB main memory, 1007 GB disk (763 GB free), Ubuntu 22.04.5 LTS under Windows Subsystem for Linux 2 (kernel 6.6.87.2-microsoft-standard-WSL2)    # reported by the researcher from nvidia-smi, free, df, os-release on 2026-12-19
+  shared_use: about 2.2 GB of GPU memory was already in use by a desktop session (Xwayland, python3.12) when checked; the run records nvidia-smi at start. Under WSL2 the Windows driver serves the GPU: install no Linux NVIDIA driver; a Windows restart or sleep ends a run
   needs: main memory >= 32 GB (the Courthouse photographs alone need about 14 GB, arithmetic, not measured); about 100 GB free disk; Linux with an NVIDIA driver for CUDA 12.8
   gpu_select: CUDA_VISIBLE_DEVICES picks the card on a multi-GPU machine; the run records which one
   max_run_hours: none (not a cloud VM)
