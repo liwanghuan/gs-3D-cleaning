@@ -54,6 +54,7 @@ label_L2:
 alignment_check:
   method: src/align_reference.py (camera centres, similarity transform)
   accept_if: RMS centre residual <= 0.1 x tau_scan     # new number, 2026-12-16; truck: 0.00369 m against 0.0289 m
+  exclude_orientation_deg: 90        # added 2026-12-20 AFTER Courthouse failed; see changes. Both versions are reported.
   if_not: stop for that scene and report; no guessed transform (AGENTS.md T2)
 
 # ================================================================ finding B
@@ -118,3 +119,22 @@ changes:
     reason: >
       Found by a post hoc check of the deletion results. Recorded before any new scene
       exists. The test is not adapted to it.
+  - date: 2026-12-20
+    field: alignment_check (new key exclude_orientation_deg)
+    old: one similarity fit on every camera; accept if RMS centre residual <= 0.1 x tau_scan
+    new: >
+      Fit on every camera; cameras whose orientation error under that fit exceeds 90 deg
+      are excluded; one refit on the rest; accept if its RMS centre residual <= 0.1 x
+      tau_scan (threshold unchanged). Applied to every scene. The v1 result (all cameras)
+      is printed and reported beside it.
+    reason: >
+      POST HOC: decided by the researcher on 2026-12-20 after Courthouse failed the v1
+      check (RMS 7.071 m against 0.101 m). A read-only diagnosis found 8 of 1,106 cameras
+      (000292-294, 000402, 000795-796, 000880-881) 74-91 m off and turned ~180 deg, the
+      other 1,098 agreeing to 0.054 m RMS; the held-out view 000881 rendered from the GOF
+      pose matches its photograph (background included), so the bad poses are most likely
+      in the T&T COLMAP log, not in the training input. A 180 deg flip is a registration
+      error, not an accuracy limit. Max orientation error on the scenes checked before the
+      change: truck 0.34, Barn 0.25, Caterpillar 0.14, Ignatius 0.14 deg, so the rule
+      removes no camera there. No AUC or C value of Courthouse existed when this was
+      decided. Must be stated in the paper as a post hoc rule.

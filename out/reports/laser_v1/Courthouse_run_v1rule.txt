@@ -1,0 +1,32 @@
+wrote configs/T1_Courthouse.yaml
+wrote configs/align_Courthouse.yaml
+Inria images: 1106   T&T log poses: 1106
+first/last Inria names: 000001.jpg / 001106.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 1106; scale Inria->scan = 9.265128
+  centre error: RMS 7.07142  median 0.84984  max 89.16178  (trajectory diagonal 135.412)
+  orientation error (deg): median 0.0985  max 179.8679
+
+loading laser scan data/tnt/courthouse/Courthouse.ply ...
+  scan points: 59,142,190 total, 59,140,796 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 310,770 of 495,357)
+  NN distance (m): p50 0.2325  p90 0.9891  p99 3.6185
+  within  1 x tau (0.025 m):   5.72%
+  within  2 x tau (0.050 m):  11.45%
+  within  5 x tau (0.125 m):  28.38%
+  within 10 x tau (0.250 m):  52.84%
+
+[2b] diagnostic rigid ICP (max corr 0.250 m, 50 iters) — NOT applied
+  rotation 0.2010 deg, shift at crop centre 0.3485 m
+  RMS over correspondences: 0.1380 -> 0.1154 m
+  NN distance after ICP (m): p50 0.1478  p90 0.9103  p99 3.6660
+
+wrote out/alignment/Courthouse_to_gt.txt
+[[ -7.747444  -1.419355  -4.879052  32.695984]
+ [  5.080897  -2.277342  -7.405457 -21.008408]
+ [ -0.064791  -8.868018   2.682659 -24.334802]
+ [  0.         0.         0.         1.      ]]
+STOP: the alignment check of laser_scenes_v1 failed; this scene gets no laser label
+L1 tau 0.10921 x scale 9.265128 -> tau_scan 1.012 m; camera-centre RMS 7.07142 m, limit 0.10120 m

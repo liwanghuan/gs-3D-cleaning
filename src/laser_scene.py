@@ -82,7 +82,8 @@ def write_align(name, scene, colmap):
     write(f"configs/align_{name}.yaml", dict(
         scene=name, colmap=colmap, tnt_log=f"{s}_COLMAP_SfM.log", tnt_trans=f"{s}_trans.txt", tnt_crop=f"{s}.json", tnt_gt=f"{s}.ply",
         out_matrix=f"out/alignment/{name}_to_gt.txt", out_json=f"out/alignment/{name}_to_gt.json", correspondence="name_order",
-        eval_tau=EVAL_TAU[scene], icp=dict(max_corr_tau_mult=10, max_iter=50)),
+        eval_tau=EVAL_TAU[scene], icp=dict(max_corr_tau_mult=10, max_iter=50),
+        exclude_orientation_deg=yaml.safe_load(open("configs/laser_scenes_v1.yaml"))["alignment_check"]["exclude_orientation_deg"]),
         "Same procedure as configs/align_truck.yaml.")
 
 
@@ -95,6 +96,14 @@ def label(name):
     tau1 = t1["unsupported_spacing_mult"] * scene_spacing(t1)
     tau = round(tau1 * a["scale"], 3)                     # to the millimetre, as for truck (0.28935 -> 0.289)
     print(f"L1 tau {tau1:.5f} x scale {a['scale']:.6f} -> tau_scan {tau} m; camera-centre RMS {a['rms_m']:.5f} m, limit {factor * tau:.5f} m")
+    al = a.get("all_cameras")
+    if al is not None:                                    # both rule versions are reported (change of 2026-12-20)
+        tau_old = round(tau1 * al["scale"], 3)
+        ok_old = np.isfinite(al["rms_m"]) and al["rms_m"] <= factor * tau_old
+        print(f"  v1 rule, all {al['n']} cameras: RMS {al['rms_m']:.5f} m, limit {factor * tau_old:.5f} m -> {'PASS' if ok_old else 'FAIL'}")
+        print(f"  rule of 2026-12-20, {len(a['excluded_cameras'])} camera(s) with orientation error > "
+              f"{a['exclude_orientation_deg']} deg excluded: RMS {a['rms_m']:.5f} m -> "
+              f"{'PASS' if a['rms_m'] <= factor * tau else 'FAIL'}; excluded {a['excluded_cameras']}")
     if not (tau > 0 and np.isfinite(a["rms_m"]) and a["rms_m"] <= factor * tau):
         sys.exit("STOP: the alignment check of laser_scenes_v1 failed; this scene gets no laser label")
     write(f"configs/L2_{name}.yaml", dict(

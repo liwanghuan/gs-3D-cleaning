@@ -141,24 +141,44 @@ def main():
     R_c2w_tnt = log[:, :3, :3]
 
     # ---- step 1: camera-centre similarity
-    s, R, t = umeyama(C_inria, C_tnt)
-    T_inria_to_tntcolmap = to_h(s, R, t)
     T_tntcolmap_to_gt = np.loadtxt(cfg["tnt_trans"])
-    T = T_tntcolmap_to_gt @ T_inria_to_tntcolmap               # Inria -> scan
-
-    C_gt_pred = apply(T, C_inria)
     C_gt_ref = apply(T_tntcolmap_to_gt, C_tnt)
-    cam_err = np.linalg.norm(C_gt_pred - C_gt_ref, axis=1)
     cam_span = np.linalg.norm(C_gt_ref.max(0) - C_gt_ref.min(0))
-    ang = rot_angle_deg(R @ R_c2w_inria, R_c2w_tnt)
-    s_total = np.cbrt(np.linalg.det(T[:3, :3]))
 
-    print("\n[1] camera-centre similarity (errors in laser-scan metres)")
-    print(f"  N cameras = {len(cam_err)}; scale Inria->scan = {s_total:.6f}")
-    print(f"  centre error: RMS {np.sqrt(np.mean(cam_err**2)):.5f}  "
-          f"median {np.median(cam_err):.5f}  max {cam_err.max():.5f}  "
-          f"(trajectory diagonal {cam_span:.3f})")
-    print(f"  orientation error (deg): median {np.median(ang):.4f}  max {ang.max():.4f}")
+    def fit(mask):
+        s, R, t = umeyama(C_inria[mask], C_tnt[mask])
+        T = T_tntcolmap_to_gt @ to_h(s, R, t)                  # Inria -> scan
+        err = np.linalg.norm(apply(T, C_inria) - C_gt_ref, axis=1)
+        return T, err, rot_angle_deg(R @ R_c2w_inria, R_c2w_tnt)
+
+    def show(label, T, err, ang):
+        print(f"\n[1{label}] camera-centre similarity (errors in laser-scan metres)")
+        print(f"  N cameras = {len(err)}; scale Inria->scan = {np.cbrt(np.linalg.det(T[:3, :3])):.6f}")
+        print(f"  centre error: RMS {np.sqrt(np.mean(err**2)):.5f}  "
+              f"median {np.median(err):.5f}  max {err.max():.5f}  "
+              f"(trajectory diagonal {cam_span:.3f})")
+        print(f"  orientation error (deg): median {np.median(ang):.4f}  max {ang.max():.4f}")
+
+    # v1 rule: one fit on every camera
+    T_all, err_all, ang_all = fit(np.ones(len(C_inria), bool))
+    show("", T_all, err_all, ang_all)
+    # rule change 2026-12-20 (configs/laser_scenes_v1.yaml changes): cameras whose
+    # orientation disagrees by more than exclude_orientation_deg under the all-camera
+    # fit are registration errors in one of the two reconstructions; one refit without them
+    thr = cfg.get("exclude_orientation_deg")
+    keep = np.ones(len(C_inria), bool) if thr is None else ang_all <= thr
+    excluded = [imgs[i]["name"] for i in np.where(~keep)[0]]
+    if thr is not None:
+        print(f"\n  cameras with orientation error > {thr} deg: {len(excluded)}"
+              + (f"  {excluded}" if excluded else ""))
+    if excluded:
+        T, err, ang = fit(keep)
+        err, ang = err[keep], ang[keep]
+        show(" after exclusion", T, err, ang)
+    else:
+        T, err, ang = T_all, err_all, ang_all
+    cam_err = err
+    s_total = np.cbrt(np.linalg.det(T[:3, :3]))
 
     # ---- step 2: independent check against the laser scan
     print(f"\nloading laser scan {cfg['tnt_gt']} ...")
@@ -201,7 +221,11 @@ def main():
     print(np.array2string(T, precision=6, suppress_small=True))
     if cfg.get("out_json"):
         json.dump(dict(scale=float(s_total), rms_m=float(np.sqrt(np.mean(cam_err ** 2))), max_m=float(cam_err.max()),
-                       n_cameras=len(cam_err), max_orientation_deg=float(ang.max()), icp_shift_m=float(icp_shift)),
+                       n_cameras=len(cam_err), max_orientation_deg=float(ang.max()), icp_shift_m=float(icp_shift),
+                       exclude_orientation_deg=thr, excluded_cameras=excluded,
+                       all_cameras=dict(n=len(err_all), scale=float(np.cbrt(np.linalg.det(T_all[:3, :3]))),
+                                        rms_m=float(np.sqrt(np.mean(err_all ** 2))), max_m=float(err_all.max()),
+                                        max_orientation_deg=float(ang_all.max()))),
                   open(cfg["out_json"], "w"), indent=1)
 
 
