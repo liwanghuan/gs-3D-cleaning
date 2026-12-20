@@ -1,0 +1,14 @@
+[Ignatius] 2,946,525 Gaussians, 40 evidence views
+  splataudit pass 1: 24,183,483 edges, 79 s
+  splataudit pass 2: 66 s
+splataudit_confidence: 147 s; zero-confidence (d < 4) = 44.97%
+wrote out/features/Ignatius_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 2.947e+06   0.145  0.2452  ...        0     0.2 0.9837
+splataudit_n_cover    2.947e+06   8.207   13.21  ...        4       9    350
+splataudit_n_mutual   2.947e+06   3.262   9.247  ...        0       2    324
+refine_view_weight    2.947e+06 0.05495  0.1097  ... 0.006263 0.05266  1.353
+knn_mean_k4           2.947e+06 0.04663 0.09278  ...  0.01568  0.0423  37.74
+knn_mean_k16          2.947e+06 0.08645  0.1524  ...  0.03251 0.09022  40.67
+
+[6 rows x 8 columns]

@@ -1,0 +1,6 @@
+[Ignatius] N3 ambiguous %: frozen 53.71; grid min 23.74, max 78.36 (27 cells, reproduces T5)
+  L1 x10: pos 35.70%
+  L1 x20: pos 21.12%
+  L1 x40: pos 9.62%
+  L2 grids done (frozen cells reproduce the main table)
+wrote out/reports/paper_v1/Ignatius_sens_*.csv (156 AUC rows)

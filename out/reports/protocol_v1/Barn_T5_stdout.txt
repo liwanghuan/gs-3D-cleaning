@@ -1,0 +1,9 @@
+[Barn] N = 955,968; top 2.0% by anisotropy: n = 19,120 (anisotropy >= 2402); median COLMAP spacing = 0.0076381
+  near  (<= 1.0 x spacing = 0.007638): 1,996 (10.44%)
+  ambiguous                              : 12,496 (65.36%)
+  far   (>  20.0 x spacing = 0.1528, == L1+): 4,628 (24.21%)
+  unseen by all 40 views within the subset: 2
+  near      median: view_count 31, isolation 0.371, opacity 0.109, anisotropy 3638.0
+  ambiguous median: view_count 16, isolation 1.583, opacity 0.130, anisotropy 5862.9
+  far       median: view_count 13, isolation 12.106, opacity 0.416, anisotropy 14025.6
+  sample: 20 ambiguous Gaussians -> out/reports/protocol_v1/Barn_T5_sample.csv (not classified)

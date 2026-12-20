@@ -2,10 +2,25 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-20 · Finding B: L1 (COLMAP distance) vs L2 (laser) inside the crop, truck + 5 laser scenes · `configs/laser_scenes_v1.yaml`
+- Precision of L1 vs L2: Barn 49.72 %, Caterpillar 99.94 %, Courthouse 90.90 %, Ignatius 100.00 %, Meetingroom 48.03 % (truck 97.57 %); recall 57.16 %, 9.46 %, 21.74 %, 98.51 %, 15.64 % (truck 35.23 %). Report: `out/reports/laser_v1/B_finding.md`.
+- "L1 is high-precision / low-recall" holds on truck, Caterpillar and Courthouse only; on Barn and Meetingroom about half of L1's positives lie within tau_scan of the scan (textureless surfaces, untested reading). Ignatius: near-identical labels on a 6.8 % crop.
+- Neither label is ground truth: L2 counts scanner-missed surfaces as positive, and tau_scan is L1 tau × scale, so the two labels share one threshold choice. Counts in `out/reports/laser_v1/finding_B.csv`, N in crop 198,776–1,186,895.
+
+## 2026-12-20 · Main line A on 5 laser scenes: every paper_v1 signal vs L2 and L1 · `configs/laser_scenes_v1.yaml`, `configs/paper_v1.yaml`
+- Against L2 (within depth), stable above 0.5: isolation 0.757–0.999, tidi k16 0.789–1.000, volume 0.565–0.946; isolation beats SplatAudit and REFINE on 5/5 (+0.125 to +0.512). Report: `out/reports/laser_v1/A_main_line.md`.
+- view_frac, stable on L1 (0.543–0.724), is inverted against L2 on 4 of 5 scenes (0.234–0.458; Ignatius 0.982): the two labels disagree. Post hoc reading (untested): many L2 positives are well-observed content the scanner missed.
+- Several AUC > 0.98 (isolation, view_frac, max_parallax); no shared data input, but only isolation has a coupling check (separates at the threshold on 2 of 5). L2 counts scanner-missed surfaces as positive; L1's agreement with the laser varies by scene: precision 48.03–100.00 % and recall 9.46–98.51 % on the five laser scenes (truck: 97.57 % / 35.23 %; `B_finding.md`).
+
+## 2026-12-20 · Hypothesis C on 5 laser scenes (RTX 5090 training) + AUC > 0.98 coupling check · `configs/laser_scenes_v1.yaml`, `configs/coupling_check_v1.yaml`
+- Decision: **inconclusive** under both alignment rules. C > 0 on Barn +0.792, Caterpillar +0.620, Ignatius +0.298, Meetingroom +0.291; Courthouse −0.229 [−0.289, −0.176] (N = 441,821; 8,182 positives), negative under all 4 variants. Report: `out/reports/laser_v1/C_hypothesis.md`.
+- Courthouse failed the v1 alignment check (RMS 7.071 m vs 0.101 m; 8 of 1,106 T&T poses ~180° off); POST HOC rule of 2026-12-20 (exclude cameras > 90°) gives 0.0537 m, PASS. It removes no camera elsewhere. The admitted scene is the one with C < 0.
+- Isolation AUC > 0.98 (Barn 0.999, N = 581,429) has no shared data input, but near the threshold isolation does not separate on 3 of 5 scenes (0.496, 0.141, 0.579). L2 counts scanner-missed surfaces as positive; L1's agreement with the laser varies by scene: precision 48.03–100.00 % and recall 9.46–98.51 % on the five laser scenes (truck: 97.57 % / 35.23 %; `B_finding.md`).
+
 ## 2026-12-16 · Paper v1 addendum: PRIMU maximum coverage + deletion cost (5 scenes; deletion on truck) · `configs/paper_v1_addendum.yaml`
 - Occlusion-aware coverage is stable but weak on L1 (within-depth AUC 0.514–0.581; with opacity 0.528–0.627); on the truck laser label without the wire 0.411 and 0.592 (N = 514,394). view_frac and isolation beat it on 5/5 scenes. Report: `out/reports/paper_v1_addendum/README.md`.
 - Deleting the top 1 % by isolation on truck: 18.9 % precision, 33.6 % recall (wire excluded, 2,888 positives). view_frac reaches 71.0 % at 0.5 %, but post hoc this is one region above the truck: without it view_frac falls to 0.383 and isolation rises to 0.949 (N = 512,550; 1,044 positives), and the near / far pattern behind hypothesis C disappears. The test of C is unchanged.
-- L2 counts scanner-missed surfaces as positive: 1,058 of the first 2,582 Gaussians deleted by view_frac (raw label) are the real wire. L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop).
+- L2 counts scanner-missed surfaces as positive: 1,058 of the first 2,582 Gaussians deleted by view_frac (raw label) are the real wire. L1's agreement with the laser varies by scene: precision 48.03–100.00 % and recall 9.46–98.51 % on the five laser scenes (truck: 97.57 % / 35.23 %; `B_finding.md`).
 
 ## 2026-12-16 · Truck recomputed at 979 × 546 px (was 1957 × 1091) · `configs/T1_truck.yaml` · protocol change 956a45e
 - At the fixed thresholds no conclusion changes: 0 of 330 paired verdicts differ; view_frac and isolation move ≤ 0.0004 within depth; contrib_ratio 0.397 → 0.414 (L1, N = 2,531,534) and 0.295 → 0.341 (L2 wire-excluded, N = 514,394), still inverted. Report: `out/reports/truck_resolution_rerun.md`.
@@ -30,7 +45,7 @@ Running log, newest first. Each entry: three lines. Every number from a committe
 ## 2026-12-01 · T6 dilation + T7 coverage checkpoints · truck (+4 scenes) · `configs/protocol_v1.yaml` · commit e2fa1b3
 - T6 (seen, L1+ 1,068,450 vs L1− 1,462,379): median shift volume +0.728 dec [+0.721, +0.734], scale_max +0.209, anisotropy −0.010, planarity −0.033. Truck fits the dilation pattern; anisotropy moves on the other 4 scenes (leakage). Correlational; depth not controlled. Report `out/reports/T6_dilation.md`, figure `out/figures/3_dilation.png`.
 - T7: 197,473 of 2,541,226 (7.77 %) seen by < 3 of 40 views (other scenes 10.98–23.19 %); ≥ 10 views but parallax < 5°: 1,642 of 1,317,986 (0.12 %), 0 elsewhere. Report `out/reports/T7_coverage.md`, figure `out/figures/4_coverage.png`.
-- Truck re-run with `--canonical` reproduced the 52cab86 stdout and CSVs byte for byte. L1 remains high-precision / low-recall (97.57 % / 35.23 % vs laser, truck crop).
+- Truck re-run with `--canonical` reproduced the 52cab86 stdout and CSVs byte for byte. L1's agreement with the laser varies by scene: precision 48.03–100.00 % and recall 9.46–98.51 % on the five laser scenes (truck: 97.57 % / 35.23 %; `B_finding.md`).
 
 ## 2026-12-01 · T5 needles checkpoint · truck (+4 scenes) · `configs/protocol_v1.yaml` `needles_T5` · commit 2879582
 - Option B (near ≤ 1 × spacing, far > 20 × = L1+). Truck: top 2 % by anisotropy n = 50,825 (≥ 4.77e4); near 312 (0.61 %), **ambiguous 18,470 (36.34 %)**, far 32,043 (63.05 %). Other scenes ambiguous 56.67–78.78 %. Report: `out/reports/T5_needles.md`, figure `out/figures/2_needle_split.png`.

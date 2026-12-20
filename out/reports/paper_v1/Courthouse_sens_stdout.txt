@@ -1,0 +1,6 @@
+[Courthouse] N3 ambiguous %: frozen 73.92; grid min 32.60, max 93.62 (27 cells, reproduces T5)
+  L1 x10: pos 5.60%
+  L1 x20: pos 1.90%
+  L1 x40: pos 0.74%
+  L2 grids done (frozen cells reproduce the main table)
+wrote out/reports/paper_v1/Courthouse_sens_*.csv (156 AUC rows)

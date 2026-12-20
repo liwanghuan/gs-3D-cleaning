@@ -1,0 +1,10 @@
+[Barn] T6 scope: seen 955,826 of 955,968; unsupported 65,938, supported 889,888
+  volume      shift +1.539 dec  95% CI [+1.524, +1.553]
+  scale_max   shift +0.392 dec  95% CI [+0.389, +0.396]
+  anisotropy  shift -0.030 dec  95% CI [-0.039, -0.022]
+  planarity   shift +0.093 raw  95% CI [+0.090, +0.096]
+
+[Barn] T7: N = 955,968; seen by < 3 of 40 views: 735 (0.08%); unseen 142
+  angular_spread (seen, N=955,826) p[10, 25, 50, 75, 90]: 0.0107, 0.0581, 0.6069, 0.6894, 0.7421
+  max_parallax_deg (seen by >= 2, N=955,755) p[10, 25, 50, 75, 90]: 27.40, 63.51, 168.41, 174.70, 177.99
+  seen by >= 10 views but max parallax < 5.0 deg: 0 (0.00% of N=885,848)

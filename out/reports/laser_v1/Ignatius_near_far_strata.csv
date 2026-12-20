@@ -1,0 +1,6 @@
+scene,label,stratum,N,n_pos,usable,auc_isolation,auc_view_frac,D
+Ignatius,L2_raw,1,38667,276,True,0.9010540476160815,0.9765319487243953,-0.07547790110831376
+Ignatius,L2_raw,2,38667,22,False,,,
+Ignatius,L2_raw,3,38666,55,False,,,
+Ignatius,L2_raw,4,38667,97,False,,,
+Ignatius,L2_raw,5,38667,1777,True,0.6136110137775952,0.9867002966888282,-0.373089282911233

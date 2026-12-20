@@ -1,0 +1,6 @@
+[Barn] N3 ambiguous %: frozen 65.36; grid min 31.57, max 85.35 (27 cells, reproduces T5)
+  L1 x10: pos 16.58%
+  L1 x20: pos 6.90%
+  L1 x40: pos 2.68%
+  L2 grids done (frozen cells reproduce the main table)
+wrote out/reports/paper_v1/Barn_sens_*.csv (156 AUC rows)

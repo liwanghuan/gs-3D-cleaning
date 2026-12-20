@@ -1,0 +1,30 @@
+Inria images: 371   T&T log poses: 371
+first/last Inria names: 000001.jpg / 000371.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 371; scale Inria->scan = 1.430337
+  centre error: RMS 0.01025  median 0.00802  max 0.02429  (trajectory diagonal 17.031)
+  orientation error (deg): median 0.0551  max 0.2220
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/meetingroom/Meetingroom.ply ...
+  scan points: 44,452,218 total, 44,437,563 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 114,136 of 123,353)
+  NN distance (m): p50 0.0218  p90 0.1225  p99 0.7804
+  within  1 x tau (0.010 m):  25.84%
+  within  2 x tau (0.020 m):  47.09%
+  within  5 x tau (0.050 m):  75.78%
+  within 10 x tau (0.100 m):  87.77%
+
+[2b] diagnostic rigid ICP (max corr 0.100 m, 50 iters) — NOT applied
+  rotation 0.2476 deg, shift at crop centre 0.0100 m
+  RMS over correspondences: 0.0332 -> 0.0316 m
+  NN distance after ICP (m): p50 0.0186  p90 0.1217  p99 0.7820
+
+wrote out/alignment/Meetingroom_to_gt.txt
+[[ 0.014947 -0.057982  1.429083 12.191978]
+ [-1.423997  0.132976  0.020289  3.556365]
+ [-0.133682 -1.422961 -0.056335 -5.290942]
+ [ 0.        0.        0.        1.      ]]

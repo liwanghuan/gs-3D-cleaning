@@ -1,0 +1,9 @@
+[Courthouse] N = 588,950; top 2.0% by anisotropy: n = 11,779 (anisotropy >= 776.3); median COLMAP spacing = 0.0054605
+  near  (<= 1.0 x spacing = 0.00546): 2,853 (24.22%)
+  ambiguous                              : 8,707 (73.92%)
+  far   (>  20.0 x spacing = 0.1092, == L1+): 219 (1.86%)
+  unseen by all 40 views within the subset: 0
+  near      median: view_count 29, isolation 0.463, opacity 0.067, anisotropy 1417.1
+  ambiguous median: view_count 30, isolation 0.580, opacity 0.089, anisotropy 1396.0
+  far       median: view_count 17, isolation 17.377, opacity 0.901, anisotropy 1694.7
+  sample: 20 ambiguous Gaussians -> out/reports/protocol_v1/Courthouse_T5_sample.csv (not classified)

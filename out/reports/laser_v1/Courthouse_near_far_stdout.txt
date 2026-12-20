@@ -1,0 +1,13 @@
+     scene  label  stratum     N  n_pos  usable  auc_isolation  auc_view_frac      D
+Courthouse L2_raw        1 88364   1852    True         0.9720         0.4608 0.5113
+Courthouse L2_raw        2 88364   1421    True         0.9505         0.2471 0.7034
+Courthouse L2_raw        3 88364   1219    True         0.9906         0.1530 0.8375
+Courthouse L2_raw        4 88364   1848    True         0.9758         0.1631 0.8127
+Courthouse L2_raw        5 88365   1842    True         0.9800         0.2397 0.7403
+
+     scene  label  primary  tau_factor  n_strata      N  n_pos  testable  usable_strata  near  far  D_near  D_far       C  crossover   ci_lo   ci_hi  n_resamples_valid
+Courthouse L2_raw     True      1.0000         5 441821   8182      True              5     1    5  0.5113 0.7403 -0.2291      False -0.2891 -0.1756           200.0000
+Courthouse L2_raw    False      0.5000         5 441821  20379      True              5     1    5  0.4564 0.5749 -0.1185      False     NaN     NaN                NaN
+Courthouse L2_raw    False      2.0000         5 441821   3694      True              5     1    5  0.7767 0.8834 -0.1067      False     NaN     NaN                NaN
+Courthouse L2_raw    False      1.0000         3 441821   8182      True              3     1    3  0.5677 0.7532 -0.1855      False     NaN     NaN                NaN
+Courthouse L2_raw    False      1.0000        10 441821   8182      True             10     1   10  0.4696 0.6864 -0.2168      False     NaN     NaN                NaN

@@ -1,0 +1,94 @@
+Barn: done (1,537 positives)
+Caterpillar: done (18,475 positives)
+Courthouse: done (8,182 positives)
+Ignatius: done (2,227 positives)
+Meetingroom: done (11,716 positives)
+
+E1: C = iso_term + minus_vf_term
+      scene          where      C  iso_term  minus_vf_term
+       Barn near 1 / far 5  0.792    -0.000          0.792
+Caterpillar near 2 / far 5  0.620     0.019          0.601
+ Courthouse near 1 / far 5 -0.229    -0.008         -0.221
+   Ignatius near 1 / far 5  0.298     0.287          0.010
+Meetingroom near 1 / far 5  0.291     0.056          0.234
+
+E2: positives split by observation (view_frac vs median of negatives in the same stratum)
+      scene          where           group           n  share_of_positives  median_dist_over_tau  median_isolation  mean_r  mean_g  mean_b  green_share  sky_like_share
+       Barn         pooled   well_observed    1042.000               0.678                 1.687            16.550   0.567   0.558   0.510        0.132           0.240
+       Barn         pooled poorly_observed     495.000               0.322                 7.479            19.432   0.960   0.971   0.969        0.012           0.952
+       Barn         pooled       negatives  579892.000                 NaN                 0.034             0.724   0.482   0.475   0.431        0.077           0.024
+       Barn near stratum 1   well_observed     781.000               0.959                 1.795            17.853   0.568   0.557   0.506        0.147           0.210
+       Barn near stratum 1 poorly_observed      33.000               0.041                 3.372            20.128   0.828   0.843   0.811        0.061           0.667
+       Barn near stratum 1       negatives  115472.000                 NaN                 0.045             0.890   0.520   0.510   0.465        0.077           0.032
+       Barn  far stratum 5   well_observed      50.000               0.116                 2.480            17.228   0.807   0.822   0.793        0.080           0.720
+       Barn  far stratum 5 poorly_observed     382.000               0.884                 7.725            19.287   0.981   0.991   0.992        0.010           0.982
+       Barn  far stratum 5       negatives  115854.000                 NaN                 0.030             0.644   0.463   0.461   0.420        0.080           0.011
+Caterpillar         pooled   well_observed    7709.000               0.417                 1.206             0.901   0.610   0.560   0.452        0.014           0.063
+Caterpillar         pooled poorly_observed   10766.000               0.583                 1.500             0.831   0.665   0.633   0.562        0.008           0.091
+Caterpillar         pooled       negatives  356820.000                 NaN                 0.021             0.385   0.515   0.456   0.344        0.025           0.072
+Caterpillar near stratum 2   well_observed    1858.000               0.992                 1.223             0.858   0.706   0.651   0.518        0.016           0.052
+Caterpillar near stratum 2 poorly_observed      15.000               0.008                 1.209             3.436   0.302   0.390   0.513        0.000           0.000
+Caterpillar near stratum 2       negatives   73186.000                 NaN                 0.024             0.381   0.444   0.405   0.329        0.039           0.071
+Caterpillar  far stratum 5   well_observed     695.000               0.070                 1.192             0.923   0.427   0.391   0.327        0.020           0.063
+Caterpillar  far stratum 5 poorly_observed    9192.000               0.930                 1.533             0.785   0.661   0.632   0.569        0.008           0.096
+Caterpillar  far stratum 5       negatives   65172.000                 NaN                 0.026             0.403   0.540   0.486   0.387        0.016           0.104
+ Courthouse         pooled   well_observed    6151.000               0.752                 2.297            11.808   0.470   0.474   0.451        0.103           0.183
+ Courthouse         pooled poorly_observed    2031.000               0.248                 1.299             6.124   0.363   0.373   0.322        0.238           0.093
+ Courthouse         pooled       negatives  433639.000                 NaN                 0.044             0.924   0.439   0.435   0.390        0.075           0.050
+ Courthouse near stratum 1   well_observed     949.000               0.512                 1.643            10.264   0.427   0.429   0.410        0.112           0.083
+ Courthouse near stratum 1 poorly_observed     903.000               0.488                 1.318             5.457   0.259   0.275   0.212        0.322           0.024
+ Courthouse near stratum 1       negatives   86512.000                 NaN                 0.044             0.877   0.485   0.476   0.426        0.053           0.030
+ Courthouse  far stratum 5   well_observed    1477.000               0.802                 1.982            15.981   0.491   0.496   0.475        0.093           0.201
+ Courthouse  far stratum 5 poorly_observed     365.000               0.198                 1.253             9.411   0.424   0.432   0.404        0.129           0.088
+ Courthouse  far stratum 5       negatives   86523.000                 NaN                 0.051             1.118   0.421   0.420   0.386        0.077           0.046
+   Ignatius         pooled   well_observed      37.000               0.017                 1.250            10.412   0.716   0.722   0.655        0.162           0.351
+   Ignatius         pooled poorly_observed    2190.000               0.983                 2.229             0.792   0.745   0.792   0.729        0.372           0.348
+   Ignatius         pooled       negatives  191107.000                 NaN                 0.015             0.456   0.565   0.569   0.525        0.165           0.218
+   Ignatius near stratum 1   well_observed       7.000               0.025                 1.179            14.081   0.552   0.646   0.352        0.857           0.000
+   Ignatius near stratum 1 poorly_observed     269.000               0.975                 2.219             1.409   0.960   0.977   0.975        0.030           0.952
+   Ignatius near stratum 1       negatives   38391.000                 NaN                 0.016             0.384   0.533   0.521   0.483        0.054           0.216
+   Ignatius  far stratum 5   well_observed      21.000               0.012                 1.386             9.663   0.754   0.739   0.727        0.000           0.429
+   Ignatius  far stratum 5 poorly_observed    1756.000               0.988                 2.256             0.674   0.694   0.747   0.672        0.446           0.213
+   Ignatius  far stratum 5       negatives   36890.000                 NaN                 0.015             0.555   0.698   0.693   0.647        0.067           0.374
+Meetingroom         pooled   well_observed   10225.000               0.873                 1.490             9.426   0.416   0.403   0.356        0.142           0.113
+Meetingroom         pooled poorly_observed    1491.000               0.127                 1.335            15.856   0.499   0.482   0.452        0.072           0.165
+Meetingroom         pooled       negatives 1175178.000                 NaN                 0.035             0.950   0.424   0.404   0.377        0.070           0.174
+Meetingroom near stratum 1   well_observed    3198.000               0.955                 1.558             8.818   0.389   0.374   0.330        0.124           0.128
+Meetingroom near stratum 1 poorly_observed     152.000               0.045                 1.316            14.707   0.389   0.358   0.325        0.059           0.086
+Meetingroom near stratum 1       negatives  234029.000                 NaN                 0.018             0.588   0.326   0.306   0.270        0.092           0.085
+Meetingroom  far stratum 5   well_observed    1139.000               0.685                 1.304             8.126   0.551   0.563   0.509        0.216           0.275
+Meetingroom  far stratum 5 poorly_observed     524.000               0.315                 1.417            14.439   0.582   0.574   0.547        0.052           0.300
+Meetingroom  far stratum 5       negatives  235716.000                 NaN                 0.054             1.262   0.597   0.584   0.570        0.064           0.335
+
+E3 overlays
+      scene   view           group  n_in_image
+       Barn 000129 poorly_observed         370
+       Barn 000129   well_observed        1005
+       Barn 000145 poorly_observed         346
+       Barn 000145   well_observed         998
+       Barn 000113 poorly_observed         339
+       Barn 000113   well_observed         995
+Caterpillar 000065 poorly_observed        9582
+Caterpillar 000065   well_observed        7708
+Caterpillar 000377 poorly_observed        9858
+Caterpillar 000377   well_observed        7707
+Caterpillar 000369 poorly_observed        9930
+Caterpillar 000369   well_observed        7706
+ Courthouse 000273 poorly_observed        2031
+ Courthouse 000273   well_observed        6148
+ Courthouse 000281 poorly_observed        2029
+ Courthouse 000281   well_observed        6144
+ Courthouse 001073 poorly_observed        2013
+ Courthouse 001073   well_observed        6132
+   Ignatius 000241 poorly_observed          71
+   Ignatius 000241   well_observed          37
+   Ignatius 000233 poorly_observed          68
+   Ignatius 000233   well_observed          37
+   Ignatius 000105 poorly_observed          56
+   Ignatius 000105   well_observed          37
+Meetingroom 000001 poorly_observed         780
+Meetingroom 000001   well_observed        8639
+Meetingroom 000009 poorly_observed         837
+Meetingroom 000009   well_observed        8202
+Meetingroom 000145 poorly_observed         331
+Meetingroom 000145   well_observed        8119

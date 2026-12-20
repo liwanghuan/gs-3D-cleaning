@@ -1,0 +1,28 @@
+Inria images: 383   T&T log poses: 383
+first/last Inria names: 000001.jpg / 000383.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 383; scale Inria->scan = 1.566770
+  centre error: RMS 0.00438  median 0.00350  max 0.01041  (trajectory diagonal 21.291)
+  orientation error (deg): median 0.0583  max 0.1365
+
+loading laser scan data/tnt/caterpillar/Caterpillar.ply ...
+  scan points: 7,255,523 total, 7,255,523 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 73,072 of 187,804)
+  NN distance (m): p50 0.0117  p90 0.2675  p99 0.7328
+  within  1 x tau (0.005 m):  29.61%
+  within  2 x tau (0.010 m):  46.50%
+  within  5 x tau (0.025 m):  64.62%
+  within 10 x tau (0.050 m):  74.74%
+
+[2b] diagnostic rigid ICP (max corr 0.050 m, 50 iters) — NOT applied
+  rotation 0.0483 deg, shift at crop centre 0.0027 m
+  RMS over correspondences: 0.0160 -> 0.0160 m
+  NN distance after ICP (m): p50 0.0115  p90 0.2670  p99 0.7311
+
+wrote out/alignment/Caterpillar_to_gt.txt
+[[  1.033722   0.047283  -1.176415   2.060492]
+ [  1.177039  -0.078324   1.031122  -0.52559 ]
+ [ -0.027692  -1.564096  -0.087198 157.594434]
+ [  0.         0.         0.         1.      ]]

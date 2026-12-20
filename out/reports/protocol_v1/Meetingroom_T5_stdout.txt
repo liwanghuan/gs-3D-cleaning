@@ -1,0 +1,9 @@
+[Meetingroom] N = 1,246,289; top 2.0% by anisotropy: n = 24,926 (anisotropy >= 2160); median COLMAP spacing = 0.019321
+  near  (<= 1.0 x spacing = 0.01932): 3,683 (14.78%)
+  ambiguous                              : 20,554 (82.46%)
+  far   (>  20.0 x spacing = 0.3864, == L1+): 689 (2.76%)
+  unseen by all 40 views within the subset: 0
+  near      median: view_count 17, isolation 0.469, opacity 0.074, anisotropy 3560.8
+  ambiguous median: view_count 15, isolation 1.894, opacity 0.078, anisotropy 4807.2
+  far       median: view_count 16, isolation 11.960, opacity 0.979, anisotropy 7088.1
+  sample: 20 ambiguous Gaussians -> out/reports/protocol_v1/Meetingroom_T5_sample.csv (not classified)

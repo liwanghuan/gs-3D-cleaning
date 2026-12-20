@@ -1,0 +1,13 @@
+   scene  label  stratum     N  n_pos  usable  auc_isolation  auc_view_frac       D
+Ignatius L2_raw        1 38667    276    True         0.9011         0.9765 -0.0755
+Ignatius L2_raw        2 38667     22   False            NaN            NaN     NaN
+Ignatius L2_raw        3 38666     55   False            NaN            NaN     NaN
+Ignatius L2_raw        4 38667     97   False            NaN            NaN     NaN
+Ignatius L2_raw        5 38667   1777    True         0.6136         0.9867 -0.3731
+
+   scene  label  primary  tau_factor  n_strata      N  n_pos  testable  usable_strata  near  far  D_near   D_far      C  crossover  ci_lo  ci_hi  n_resamples_valid
+Ignatius L2_raw     True      1.0000         5 193334   2227      True              2     1    5 -0.0755 -0.3731 0.2976      False 0.1239 0.4345           200.0000
+Ignatius L2_raw    False      0.5000         5 193334   2423      True              3     1    5 -0.0147 -0.3299 0.3152      False    NaN    NaN                NaN
+Ignatius L2_raw    False      2.0000         5 193334   1542      True              2     1    5 -0.1031 -0.3642 0.2611      False    NaN    NaN                NaN
+Ignatius L2_raw    False      1.0000         3 193334   2227      True              3     1    3 -0.0825 -0.3460 0.2636      False    NaN    NaN                NaN
+Ignatius L2_raw    False      1.0000        10 193334   2227      True              2     1   10 -0.0694 -0.4339 0.3646      False    NaN    NaN                NaN

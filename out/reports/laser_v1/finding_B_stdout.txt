@@ -1,0 +1,7 @@
+      scene                              role  tau_scan_m  n_in_crop  share_of_model_in_crop  L1_pos  L2_pos  both  L1_only  L2_only  neither  precision_L1_vs_L2  recall_L1_vs_L2  agreement
+      truck generating scene (earlier result)      0.2890     516630                  0.2033    1850    5124  1805       45     3319   511461              0.9757           0.3523     0.9935
+       Barn                   new laser scene      0.6300     581435                  0.6082    1774    1543   882      892      661   579000              0.4972           0.5716     0.9973
+Caterpillar                   new laser scene      0.4760     375550                  0.3192    1772   18730  1771        1    16959   356819              0.9994           0.0946     0.9548
+ Courthouse                   new laser scene      1.0390     441821                  0.7502    1957    8182  1779      178     6403   433461              0.9090           0.2174     0.9851
+   Ignatius                   new laser scene      0.4170     198776                  0.0675    7555    7669  7555        0      114   191107              1.0000           0.9851     0.9994
+Meetingroom                   new laser scene      0.5530    1186895                  0.9523    3814   11717  1832     1982     9885  1173196              0.4803           0.1564     0.9900

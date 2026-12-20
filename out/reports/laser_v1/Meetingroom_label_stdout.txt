@@ -1,0 +1,14 @@
+Gaussians N = 1,246,289; scan points inside crop = 44,437,563
+inside crop (labelled): 1,186,895 (95.23%); outside (label missing): 59,394
+tau = 0.553 m
+unsupported_scan = 1: 11,717 of 1,186,895 (0.99%)
+dist_to_scan_m, in crop: p5 0.0027  p25 0.0088  p50 0.0197  p75 0.0419  p95 0.1429  p99 0.5481
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan        0     1
+L1 unsupported                    
+0                    1173196  9885
+1                       1982  1832
+agreement 99.00%; of L2 positives, L1 also flags 15.64%; of L1 positives, L2 also flags 48.03%
+
+wrote out/features/Meetingroom_L2_label.parquet  sha256 592a2cfb643d5bbac241466f8f6a189ba74b2ac7ffb3dfb8ab7578e82aa63666

@@ -1,0 +1,12 @@
+2,946,525 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/Ignatius_extra.parquet (2,946,525 rows)
+                     count   mean    std        min       25%      50%     75%    max
+mean_depth       2.779e+06  19.91   18.3      2.954     7.015    12.96   27.06    152
+max_parallax_deg 2.947e+06  44.08  54.01          0     4.809    16.69   65.31    180
+angular_spread   2.779e+06 0.1016 0.2105 -1.329e-07 0.0006604 0.006046 0.05922 0.9952
+contrib_F1       2.779e+06 0.2187 0.2359    0.02588    0.1047   0.1337  0.1907      1
+contrib_F2       2.779e+06  1.306 0.2927          1     1.087    1.201    1.47  8.001
+sh_rest_ratio    2.947e+06 0.2843 0.4825          0   0.08594   0.1701  0.3293  249.4
+unseen (NaN depth/spread/F1/F2): 167,533

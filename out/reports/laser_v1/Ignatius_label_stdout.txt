@@ -1,0 +1,14 @@
+Gaussians N = 2,946,525; scan points inside crop = 4,957,123
+inside crop (labelled): 198,776 (6.75%); outside (label missing): 2,747,749
+tau = 0.417 m
+unsupported_scan = 1: 7,669 of 198,776 (3.86%)
+dist_to_scan_m, in crop: p5 0.0008  p25 0.0025  p50 0.0065  p75 0.0176  p95 0.0799  p99 1.1811
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0     1
+L1 unsupported                   
+0                    191107   114
+1                         0  7555
+agreement 99.94%; of L2 positives, L1 also flags 98.51%; of L1 positives, L2 also flags 100.00%
+
+wrote out/features/Ignatius_L2_label.parquet  sha256 2e2a21ee988dee9146f41862193f8c524efd3d444dc38445d15372f593399eab

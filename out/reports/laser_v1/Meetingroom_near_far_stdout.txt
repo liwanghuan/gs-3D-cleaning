@@ -1,0 +1,13 @@
+      scene  label  stratum      N  n_pos  usable  auc_isolation  auc_view_frac      D
+Meetingroom L2_raw        1 237379   3350    True         0.9864         0.1240 0.8623
+Meetingroom L2_raw        2 237379   3101    True         0.9798         0.2941 0.6857
+Meetingroom L2_raw        3 237378   2531    True         0.9652         0.1637 0.8015
+Meetingroom L2_raw        4 237379   1071    True         0.9717         0.2274 0.7443
+Meetingroom L2_raw        5 237379   1663    True         0.9299         0.3585 0.5714
+
+      scene  label  primary  tau_factor  n_strata       N  n_pos  testable  usable_strata  near  far  D_near  D_far      C  crossover  ci_lo  ci_hi  n_resamples_valid
+Meetingroom L2_raw     True      1.0000         5 1186894  11716      True              5     1    5  0.8623 0.5714 0.2909      False 0.2414 0.3719           200.0000
+Meetingroom L2_raw    False      0.5000         5 1186894  26688      True              5     1    5  0.8427 0.5246 0.3182      False    NaN    NaN                NaN
+Meetingroom L2_raw    False      2.0000         5 1186894   1915      True              5     1    5  0.8539 0.3881 0.4658      False    NaN    NaN                NaN
+Meetingroom L2_raw    False      1.0000         3 1186894  11716      True              3     1    3  0.7870 0.6115 0.1755      False    NaN    NaN                NaN
+Meetingroom L2_raw    False      1.0000        10 1186894  11716      True             10     1   10  0.8708 0.3990 0.4717      False    NaN    NaN                NaN

@@ -1,0 +1,13 @@
+      scene  label  stratum     N  n_pos  usable  auc_isolation  auc_view_frac       D
+Caterpillar L2_raw        1 75059     94   False            NaN            NaN     NaN
+Caterpillar L2_raw        2 75059   1873    True         0.7466         0.2621  0.4845
+Caterpillar L2_raw        3 75059   3802    True         0.8098         0.4233  0.3864
+Caterpillar L2_raw        4 75059   2819    True         0.8178         0.1921  0.6258
+Caterpillar L2_raw        5 75059   9887    True         0.7275         0.8627 -0.1352
+
+      scene  label  primary  tau_factor  n_strata      N  n_pos  testable  usable_strata   near     far  D_near   D_far      C crossover  ci_lo  ci_hi  n_resamples_valid
+Caterpillar L2_raw     True      1.0000         5 375295  18475      True              4 2.0000  5.0000  0.4845 -0.1352 0.6197      True 0.4977 0.7715           200.0000
+Caterpillar L2_raw    False      0.5000         5 375295  29338      True              5 1.0000  5.0000  0.2055 -0.0490 0.2545      True    NaN    NaN                NaN
+Caterpillar L2_raw    False      2.0000         5 375295   1555     False              1    NaN     NaN     NaN     NaN    NaN       NaN    NaN    NaN                NaN
+Caterpillar L2_raw    False      1.0000         3 375295  18475      True              3 1.0000  3.0000  0.3236 -0.0883 0.4119      True    NaN    NaN                NaN
+Caterpillar L2_raw    False      1.0000        10 375295  18475      True              8 3.0000 10.0000  0.5432 -0.1658 0.7091      True    NaN    NaN                NaN

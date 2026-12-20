@@ -1,0 +1,38 @@
+# Coupling check for AUC > 0.98 (AGENTS.md section 7): does isolation separate the laser
+# label partly by the label's definition, not by an independent signal?
+#
+# Status: FIXED 2026-12-20, before any number of this check was computed. Requested by the
+# researcher after Barn showed isolation AUC 0.999 in every usable depth stratum.
+# Descriptive only: no threshold, no decision, nothing here changes hypothesis C.
+#
+# Shared inputs: none in the data. isolation = mean distance to the k nearest Gaussians
+# divided by its scene median (Gaussian centres only); the label = distance to the laser
+# scan > tau_scan (scan only). The possible coupling is in the definition: a Gaussian
+# farther than tau_scan from every scanned surface is likely far from other Gaussians too.
+version: coupling_check_v1
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # order of laser_scenes_v1
+scope: L2_raw                       # official crop, seen by >= 1 training view; as hypothesis C
+label: primary L2 (tau_scan of configs/L2_<scene>.yaml)
+signals: {isolation: +1, view_frac: -1}     # directions of paper_v1
+strata: {n: 5, min_per_class: 100}           # = hypothesis C
+flag_auc_above: 0.98                          # AGENTS.md section 7; lists strata only
+
+checks:
+  1_distance_bands:
+    what: >
+      AUC with all negatives (dist <= tau_scan) against the positives of one distance band
+      only, pooled over depth and per depth stratum.
+    bands_tau_mult: [[1, 2], [2, 5], [5, .inf]]     # (lo, hi] in multiples of tau_scan
+    reading: >
+      If isolation is high only for the far bands and drops in (1, 2], the high overall AUC
+      comes mainly from Gaussians far from every surface, i.e. from the label definition.
+  2_boundary:
+    what: AUC of negatives in (0.5, 1] x tau_scan against positives in (1, 2] x tau_scan, pooled
+    reading: the hardest case; both groups are close to the threshold
+  3_scale:
+    what: >
+      Median knn_mean converted to scan metres (x alignment scale) for negatives and for each
+      positive band, beside tau_scan. Shows whether tau_scan is large against the typical
+      Gaussian spacing, which would make the coupling stronger.
+code: src/coupling_check.py
+out: out/reports/laser_v1/coupling_check.csv

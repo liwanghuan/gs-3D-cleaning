@@ -1,0 +1,2 @@
+L1 tau 0.15276 x scale 4.123716 -> tau_scan 0.63 m; camera-centre RMS 0.01305 m, limit 0.06300 m
+wrote configs/L2_Barn.yaml

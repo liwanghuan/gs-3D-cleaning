@@ -1,0 +1,14 @@
+[Caterpillar] 1,176,470 Gaussians, 40 evidence views
+  splataudit pass 1: 7,115,944 edges, 47 s
+  splataudit pass 2: 42 s
+splataudit_confidence: 90 s; zero-confidence (d < 4) = 56.45%
+wrote out/features/Caterpillar_paper_baselines.parquet
+                          count    mean    std  ...     50%     75%    max
+splataudit_confidence 1.176e+06  0.0949 0.1984  ...       0 0.07839 0.9904
+splataudit_n_cover    1.176e+06   6.049  10.34  ...       3       7    180
+splataudit_n_mutual   1.176e+06   1.884  6.057  ...       0       1    146
+refine_view_weight    1.176e+06 0.07403 0.1223  ... 0.01479  0.1031  1.272
+knn_mean_k4           1.176e+06 0.05459 0.1346  ...  0.0154 0.04809   24.2
+knn_mean_k16          1.176e+06 0.09904 0.2382  ... 0.02882  0.1042  42.88
+
+[6 rows x 8 columns]

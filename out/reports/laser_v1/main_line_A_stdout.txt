@@ -1,0 +1,36 @@
+
+L2_raw: within-depth AUC per scene (artefact direction of paper_v1)
+               signal                role  Barn  Caterpillar  Courthouse  Ignatius  Meetingroom            stability     above_0.98
+            view_frac                ours 0.458        0.435       0.253     0.982        0.234           not stable       Ignatius
+            isolation                ours 0.999        0.775       0.974     0.757        0.967     stable above 0.5           Barn
+        contrib_ratio                ours 0.515        0.411       0.654     0.048        0.832           not stable               
+           anisotropy                ours 0.451        0.425       0.242     0.519        0.612           not stable               
+     max_parallax_deg                ours 0.760        0.934       0.485     0.993        0.325           not stable       Ignatius
+              opacity    simple_baselines 0.538        0.388       0.400     0.661        0.601           not stable               
+               volume    simple_baselines 0.931        0.565       0.946     0.800        0.716     stable above 0.5               
+            scale_max    simple_baselines 0.969        0.487       0.881     0.839        0.822           not stable               
+splataudit_confidence           published 0.599        0.650       0.462     0.408        0.746           not stable               
+   refine_view_weight           published 0.598        0.449       0.482     0.580        0.614           not stable               
+   tidi_isolation_k16           published 1.000        0.789       0.979     0.799        0.974     stable above 0.5           Barn
+           mean_depth control:pooled_only   NaN          NaN         NaN       NaN          NaN control (not judged)               
+    dist_to_reference     control:L2_only 0.978        0.640       0.926     1.000        0.950 control (not judged) Barn, Ignatius
+
+L1: within-depth AUC per scene (artefact direction of paper_v1)
+               signal                role  Barn  Caterpillar  Courthouse  Ignatius  Meetingroom            stability above_0.98
+            view_frac                ours 0.543        0.628       0.666     0.724        0.630     stable above 0.5           
+            isolation                ours 0.725        0.784       0.930     0.714        0.930     stable above 0.5           
+        contrib_ratio                ours 0.548        0.532       0.552     0.415        0.531           not stable           
+           anisotropy                ours 0.572        0.539       0.369     0.485        0.445           not stable           
+     max_parallax_deg                ours 0.601        0.643       0.786     0.691        0.689     stable above 0.5           
+              opacity    simple_baselines 0.462        0.566       0.498     0.549        0.350           not stable           
+               volume    simple_baselines 0.586        0.677       0.925     0.666        0.843     stable above 0.5           
+            scale_max    simple_baselines 0.675        0.723       0.905     0.694        0.860     stable above 0.5           
+splataudit_confidence           published 0.591        0.546       0.539     0.519        0.636     stable above 0.5           
+   refine_view_weight           published 0.500        0.590       0.488     0.550        0.419           not stable           
+   tidi_isolation_k16           published 0.752        0.798       0.943     0.733        0.942     stable above 0.5           
+           mean_depth control:pooled_only   NaN          NaN         NaN       NaN          NaN control (not judged)           
+
+n_pos / n_neg (L2_raw): {'Barn': '1,537 / 579,892', 'Caterpillar': '18,475 / 356,820', 'Courthouse': '8,182 / 433,639', 'Ignatius': '2,227 / 191,107', 'Meetingroom': '11,716 / 1,175,178'}
+n_pos / n_neg (L1): {'Barn': '65,938 / 889,888', 'Caterpillar': '238,738 / 930,940', 'Courthouse': '11,162 / 577,788', 'Ignatius': '587,021 / 2,191,971', 'Meetingroom': '14,270 / 1,232,018'}
+
+wrote out/reports/laser_v1/main_line_A.csv

@@ -1,0 +1,6 @@
+[Caterpillar] N3 ambiguous %: frozen 48.81; grid min 18.65, max 77.26 (27 cells, reproduces T5)
+  L1 x10: pos 30.66%
+  L1 x20: pos 20.41%
+  L1 x40: pos 11.56%
+  L2 grids done (frozen cells reproduce the main table)
+wrote out/reports/paper_v1/Caterpillar_sens_*.csv (156 AUC rows)

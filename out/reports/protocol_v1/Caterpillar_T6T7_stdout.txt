@@ -1,0 +1,10 @@
+[Caterpillar] T6 scope: seen 1,169,678 of 1,176,470; unsupported 238,738, supported 930,940
+  volume      shift +2.198 dec  95% CI [+2.190, +2.208]
+  scale_max   shift +0.594 dec  95% CI [+0.591, +0.596]
+  anisotropy  shift -0.187 dec  95% CI [-0.192, -0.182]
+  planarity   shift +0.051 raw  95% CI [+0.049, +0.052]
+
+[Caterpillar] T7: N = 1,176,470; seen by < 3 of 40 views: 32,835 (2.79%); unseen 6,792
+  angular_spread (seen, N=1,169,678) p[10, 25, 50, 75, 90]: 0.0005, 0.0015, 0.1850, 0.6435, 0.7827
+  max_parallax_deg (seen by >= 2, N=1,148,733) p[10, 25, 50, 75, 90]: 6.22, 10.25, 136.82, 162.24, 176.69
+  seen by >= 10 views but max parallax < 5.0 deg: 20,440 (2.44% of N=839,279)

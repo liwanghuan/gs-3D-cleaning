@@ -1,0 +1,49 @@
+# POST HOC exploration of hypothesis C (why is Courthouse C < 0?).
+#
+# Status: FIXED 2026-12-20, after the decision of hypothesis C was known (inconclusive) and
+# before any number of this exploration was computed. Requested by the researcher.
+# Exploratory and descriptive: nothing here changes the decision of hypothesis C, removes a
+# scene, or tunes a threshold. Any explanation it suggests is a new hypothesis that needs
+# new scenes to test. Every analysis runs on all five scenes, never on Courthouse alone.
+version: c_explore_v1
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]
+scope: L2_raw            # = hypothesis C: official crop, seen by >= 1 training view
+label: primary L2        # dist_to_scan > tau_scan
+strata: {n: 5, min_per_class: 100}   # = hypothesis C; near / far = its near / far strata
+signals: {isolation: +1, view_frac: -1}
+
+E1_decomposition:
+  what: >
+    C = (AUC_iso_near - AUC_iso_far) - (AUC_vf_near - AUC_vf_far). Report the two terms, so
+    it is visible which signal moves C. Arithmetic on the strata of near_far_test only.
+
+E2_positives:
+  groups:
+    well_observed: positive with view_frac >= median view_frac of the negatives in its own depth stratum
+    poorly_observed: the other positives
+  report_per_scene: [pooled, near stratum, far stratum]
+  quantities:
+    - share of positives that are well_observed
+    - median dist_to_scan / tau_scan per group (and for the negatives' reference, none)
+    - median isolation per group and for the negatives
+    - colour from the SH DC term (rgb = 0.5 + 0.28209479 * f_dc, clipped to [0, 1]); mean r, g, b
+      per group and for the negatives
+    - green-dominant share: g > r + 0.02 and g > b + 0.02 (the 0.02 margin is fixed here, not tuned)
+    - sky-like share: brightness (r + g + b) / 3 > 0.8 and max - min < 0.1
+
+E3_overlays:
+  what: >
+    Project the positives into held-out photographs (test/ours_30000/gt; no rendering) and mark
+    well_observed (red) and poorly_observed (cyan). No depth test: a positive behind a surface
+    is drawn too, so an overlay shows where a positive lies along the ray, not that it is visible.
+  views_per_scene: 3
+  view_selection: the 3 held-out views containing the most well_observed positives inside the image, in front of the camera
+  max_points_per_overlay: 20000          # random subsample, seed 0
+  figure: {width_in: 7.4, height_in: 4.3, dpi: 200}   # AGENTS.md section 3
+  reading: >
+    For a human. I describe what the overlays show in words and do not label any individual
+    Gaussian (AGENTS.md section 2 spirit). Pinholes only: the GOF images are undistorted.
+
+code: src/c_explore.py
+out_csv: out/reports/laser_v1/c_explore.csv
+out_figures: out/figures/laser_v1/c_explore/

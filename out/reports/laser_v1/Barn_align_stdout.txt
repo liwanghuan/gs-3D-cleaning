@@ -1,0 +1,28 @@
+Inria images: 410   T&T log poses: 410
+first/last Inria names: 000001.jpg / 000410.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 410; scale Inria->scan = 4.123716
+  centre error: RMS 0.01305  median 0.01195  max 0.02379  (trajectory diagonal 47.209)
+  orientation error (deg): median 0.0770  max 0.2486
+
+loading laser scan data/tnt/barn/Barn.ply ...
+  scan points: 12,746,387 total, 11,729,295 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 102,523 of 202,747)
+  NN distance (m): p50 0.0124  p90 0.0469  p99 0.5486
+  within  1 x tau (0.010 m):  40.75%
+  within  2 x tau (0.020 m):  70.39%
+  within  5 x tau (0.050 m):  90.64%
+  within 10 x tau (0.100 m):  95.12%
+
+[2b] diagnostic rigid ICP (max corr 0.100 m, 50 iters) — NOT applied
+  rotation 0.0485 deg, shift at crop centre 0.0090 m
+  RMS over correspondences: 0.0227 -> 0.0223 m
+  NN distance after ICP (m): p50 0.0115  p90 0.0467  p99 0.5486
+
+wrote out/alignment/Barn_to_gt.txt
+[[ -3.155761   0.093098   2.652836  -8.021603]
+ [ -2.653728  -0.208038  -3.149521   0.694334]
+ [  0.062729  -4.117412   0.219117 -21.871257]
+ [  0.         0.         0.         1.      ]]

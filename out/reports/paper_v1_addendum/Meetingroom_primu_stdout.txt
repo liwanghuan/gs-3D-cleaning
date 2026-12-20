@@ -1,0 +1,5 @@
+[Meetingroom] 1,246,289 Gaussians, 40 views 978x546, 38 s; never visible 209,566 (16.82 %); T = 1 exactly 0.55 %
+                       0.00   0.05   0.25   0.50   0.75   0.95   1.00
+coverage_max         0.0000 0.0000 0.2455 0.6552 0.8314 0.9507 1.0000
+coverage_max_opacity 0.0000 0.0000 0.0023 0.0217 0.0993 0.3648 0.9966
+wrote out/features/Meetingroom_primu.parquet

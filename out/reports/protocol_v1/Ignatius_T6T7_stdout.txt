@@ -1,0 +1,10 @@
+[Ignatius] T6 scope: seen 2,778,992 of 2,946,525; unsupported 587,021, supported 2,191,971
+  volume      shift +1.288 dec  95% CI [+1.282, +1.294]
+  scale_max   shift +0.371 dec  95% CI [+0.369, +0.372]
+  anisotropy  shift -0.116 dec  95% CI [-0.119, -0.113]
+  planarity   shift -0.034 raw  95% CI [-0.035, -0.033]
+
+[Ignatius] T7: N = 2,946,525; seen by < 3 of 40 views: 482,706 (16.38%); unseen 167,533
+  angular_spread (seen, N=2,778,992) p[10, 25, 50, 75, 90]: 0.0002, 0.0007, 0.0060, 0.0592, 0.3856
+  max_parallax_deg (seen by >= 2, N=2,589,785) p[10, 25, 50, 75, 90]: 3.98, 7.58, 22.19, 76.80, 142.94
+  seen by >= 10 views but max parallax < 5.0 deg: 74,084 (4.76% of N=1,556,653)

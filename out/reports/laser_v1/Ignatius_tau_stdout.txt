@@ -1,0 +1,2 @@
+L1 tau 0.47364 x scale 0.880065 -> tau_scan 0.417 m; camera-centre RMS 0.00295 m, limit 0.04170 m
+wrote configs/L2_Ignatius.yaml

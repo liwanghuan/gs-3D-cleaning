@@ -1,0 +1,2 @@
+L1 tau 0.30391 x scale 1.566770 -> tau_scan 0.476 m; camera-centre RMS 0.00438 m, limit 0.04760 m
+wrote configs/L2_Caterpillar.yaml

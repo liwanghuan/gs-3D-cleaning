@@ -1,0 +1,6 @@
+[Meetingroom] N3 ambiguous %: frozen 82.46; grid min 51.98, max 96.08 (27 cells, reproduces T5)
+  L1 x10: pos 6.21%
+  L1 x20: pos 1.15%
+  L1 x40: pos 0.26%
+  L2 grids done (frozen cells reproduce the main table)
+wrote out/reports/paper_v1/Meetingroom_sens_*.csv (156 AUC rows)

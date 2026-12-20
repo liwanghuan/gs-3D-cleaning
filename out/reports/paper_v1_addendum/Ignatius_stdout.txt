@@ -1,0 +1,55 @@
+[Ignatius] seen N = 2,778,992; of these never visible (coverage 0): 438,747
+  [L1] N = 2,778,992, pos = 587,021; strata used 10/10; 146,590 blocks of side 0.4736
+    view_frac                pooled 0.7681 [0.7535, 0.7816]   within 0.7242 [0.7079, 0.7362]
+    isolation                pooled 0.7989 [0.7921, 0.8051]   within 0.7143 [0.6956, 0.7379]
+    contrib_ratio            pooled 0.2618 [0.2497, 0.2742]   within 0.4146 [0.3935, 0.4407]
+    anisotropy               pooled 0.4673 [0.4638, 0.4719]   within 0.4853 [0.4704, 0.5023]
+    max_parallax_deg         pooled 0.8761 [0.8674, 0.8848]   within 0.6907 [0.6668, 0.7099]
+    opacity                  pooled 0.4913 [0.4862, 0.4963]   within 0.5493 [0.5400, 0.5605]
+    volume                   pooled 0.6963 [0.6903, 0.7035]   within 0.6661 [0.6540, 0.6783]
+    scale_max                pooled 0.7591 [0.7522, 0.7663]   within 0.6942 [0.6837, 0.7069]
+    splataudit_confidence    pooled 0.5560 [0.5515, 0.5611]   within 0.5192 [0.5081, 0.5323]
+    refine_view_weight       pooled 0.7120 [0.7047, 0.7186]   within 0.5504 [0.5414, 0.5598]
+    tidi_isolation_k16       pooled 0.8327 [0.8265, 0.8390]   within 0.7329 [0.7138, 0.7572]
+    mean_depth               pooled 0.8968 [0.8911, 0.9027]   within nan [nan, nan]
+    primu_coverage_max       pooled 0.6123 [0.6059, 0.6194]   within 0.5139 [0.4977, 0.5282]
+    primu_coverage_max_opacity pooled 0.5394 [0.5345, 0.5454]   within 0.5860 [0.5755, 0.5975]
+  L1: frozen signals reproduced (AUC and CI, 1e-9)
+  [L2_raw] N = 193,334, pos = 2,227; strata used 2/5; 180 blocks of side 0.4736
+    view_frac                pooled 0.9886 [0.9712, 0.9948]   within 0.9816 [0.9504, 0.9920]   !! >0.98
+    isolation                pooled 0.7306 [0.6684, 0.8700]   within 0.7573 [0.6795, 0.8665]
+    contrib_ratio            pooled 0.0563 [0.0301, 0.1256]   within 0.0476 [0.0247, 0.1187]
+    anisotropy               pooled 0.5812 [0.4306, 0.7270]   within 0.5187 [0.4243, 0.6558]
+    max_parallax_deg         pooled 0.9945 [0.9866, 0.9978]   within 0.9930 [0.9774, 0.9978]   !! >0.98
+    opacity                  pooled 0.6205 [0.5838, 0.6737]   within 0.6611 [0.6212, 0.7110]
+    volume                   pooled 0.7522 [0.6407, 0.8852]   within 0.7996 [0.7051, 0.8856]
+    scale_max                pooled 0.8285 [0.7700, 0.9365]   within 0.8393 [0.7773, 0.9303]
+    splataudit_confidence    pooled 0.4640 [0.3561, 0.5725]   within 0.4083 [0.3433, 0.4931]
+    refine_view_weight       pooled 0.5346 [0.4943, 0.5962]   within 0.5801 [0.5367, 0.6364]
+    tidi_isolation_k16       pooled 0.7702 [0.7090, 0.8947]   within 0.7987 [0.7144, 0.8834]
+    mean_depth               pooled 0.8411 [0.6171, 0.9453]   within nan [nan, nan]
+    dist_to_reference        pooled 1.0000 [1.0000, 1.0000]   within 1.0000 [0.9999, 1.0000]   !! >0.98
+    primu_coverage_max       pooled 0.6499 [0.5608, 0.7914]   within 0.6979 [0.6125, 0.7932]
+    primu_coverage_max_opacity pooled 0.7444 [0.6659, 0.8688]   within 0.7910 [0.7320, 0.8751]
+  L2_raw: frozen signals reproduced (AUC and CI, 1e-9)
+
+  L2_raw: precision in % (recall in %) by share deleted; base rate 1.15 %, N = 193,334
+share_pct                           0.1           0.5           1.0           2.0           5.0
+signal                                                                                         
+view_frac                   100.0 (8.7)  100.0 (43.4)  100.0 (86.8)   54.9 (95.4)   22.2 (96.4)
+isolation                    60.0 (5.2)   29.9 (13.0)   20.4 (17.7)   12.8 (22.2)    6.9 (30.0)
+contrib_ratio                 2.1 (0.2)     1.2 (0.5)     1.0 (0.9)     0.6 (1.0)     0.4 (1.8)
+anisotropy                    4.7 (0.4)     5.6 (2.4)     5.2 (4.5)     4.1 (7.2)    3.3 (14.3)
+max_parallax_deg            100.0 (8.7)  100.0 (43.4)  100.0 (86.8)   56.6 (98.3)   22.7 (98.4)
+opacity                      10.3 (0.9)     8.7 (3.8)     6.9 (6.0)     5.0 (8.8)    3.1 (13.2)
+volume                       32.1 (2.8)    18.7 (8.1)   12.8 (11.1)    8.8 (15.3)    6.2 (26.9)
+scale_max                    24.0 (2.1)    20.2 (8.8)   15.7 (13.7)   12.1 (21.0)    8.3 (36.0)
+splataudit_confidence         1.1 (0.1)     1.1 (0.5)     1.1 (0.9)     1.1 (1.8)     1.1 (4.6)
+refine_view_weight            0.5 (0.0)     0.8 (0.4)     0.4 (0.4)     0.3 (0.4)     0.2 (1.0)
+tidi_isolation_k16           64.3 (5.6)   33.4 (14.5)   22.8 (19.8)   14.1 (24.4)    7.9 (34.1)
+mean_depth                  100.0 (8.7)  100.0 (43.4)   77.6 (67.4)   42.5 (73.8)   18.0 (78.0)
+dist_to_reference           100.0 (8.7)  100.0 (43.4)  100.0 (86.8)  57.6 (100.0)  23.0 (100.0)
+primu_coverage_max            6.7 (0.6)     6.7 (2.9)     6.7 (5.8)    6.7 (11.6)    6.7 (29.0)
+primu_coverage_max_opacity    6.7 (0.6)     6.7 (2.9)     6.7 (5.8)    6.7 (11.6)    6.7 (29.0)
+  best possible: 100.0, 100.0, 100.0, 57.6, 23.0
+wrote out/reports/paper_v1_addendum/Ignatius_*.csv

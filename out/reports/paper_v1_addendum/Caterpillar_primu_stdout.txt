@@ -1,0 +1,5 @@
+[Caterpillar] 1,176,470 Gaussians, 40 views 978x545, 41 s; never visible 141,201 (12.00 %); T = 1 exactly 0.59 %
+                       0.00   0.05   0.25   0.50   0.75   0.95   1.00
+coverage_max         0.0000 0.0000 0.4712 0.7323 0.8573 0.9555 1.0000
+coverage_max_opacity 0.0000 0.0000 0.0094 0.0757 0.2421 0.5380 0.9984
+wrote out/features/Caterpillar_primu.parquet

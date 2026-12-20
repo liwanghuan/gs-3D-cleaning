@@ -1,0 +1,4 @@
+L1 tau 0.38642 x scale 1.430337 -> tau_scan 0.553 m; camera-centre RMS 0.01025 m, limit 0.05530 m
+  v1 rule, all 371 cameras: RMS 0.01025 m, limit 0.05530 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.01025 m -> PASS; excluded []
+wrote configs/L2_Meetingroom.yaml

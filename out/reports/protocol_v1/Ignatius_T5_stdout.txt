@@ -1,0 +1,9 @@
+[Ignatius] N = 2,946,525; top 2.0% by anisotropy: n = 58,931 (anisotropy >= 2013); median COLMAP spacing = 0.023682
+  near  (<= 1.0 x spacing = 0.02368): 3,174 (5.39%)
+  ambiguous                              : 31,652 (53.71%)
+  far   (>  20.0 x spacing = 0.4736, == L1+): 24,105 (40.90%)
+  unseen by all 40 views within the subset: 269
+  near      median: view_count 27, isolation 0.417, opacity 0.092, anisotropy 3144.1
+  ambiguous median: view_count 11, isolation 1.480, opacity 0.075, anisotropy 4124.8
+  far       median: view_count 9, isolation 4.966, opacity 0.179, anisotropy 5848.9
+  sample: 20 ambiguous Gaussians -> out/reports/protocol_v1/Ignatius_T5_sample.csv (not classified)

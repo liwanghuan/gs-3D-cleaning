@@ -1,0 +1,13 @@
+scene  label  stratum      N  n_pos  usable  auc_isolation  auc_view_frac      D
+ Barn L2_raw        1 116286    814    True         0.9991         0.1018 0.8973
+ Barn L2_raw        2 116286     71   False            NaN            NaN    NaN
+ Barn L2_raw        3 116285    109    True         0.9997         0.3672 0.6326
+ Barn L2_raw        4 116286    111    True         0.9995         0.4700 0.5295
+ Barn L2_raw        5 116286    432    True         0.9993         0.8941 0.1052
+
+scene  label  primary  tau_factor  n_strata      N  n_pos  testable  usable_strata  near  far  D_near  D_far      C  crossover  ci_lo  ci_hi  n_resamples_valid
+ Barn L2_raw     True      1.0000         5 581429   1537      True              4     1    5  0.8973 0.1052 0.7921      False 0.7553 0.8283           200.0000
+ Barn L2_raw    False      0.5000         5 581429   6252      True              5     1    5  0.7487 0.3093 0.4394      False    NaN    NaN                NaN
+ Barn L2_raw    False      2.0000         5 581429    882      True              2     1    5  0.9043 0.0816 0.8227      False    NaN    NaN                NaN
+ Barn L2_raw    False      1.0000         3 581429   1537      True              3     1    3  0.9002 0.1351 0.7650      False    NaN    NaN                NaN
+ Barn L2_raw    False      1.0000        10 581429   1537      True              3     1   10  0.9120 0.0686 0.8434      False    NaN    NaN                NaN
