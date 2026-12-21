@@ -1,0 +1,14 @@
+Gaussians N = 2,391,712; scan points inside crop = 7,143,563
+inside crop (labelled): 486,751 (20.35%); outside (label missing): 1,904,961
+tau = 0.29 m
+unsupported_scan = 1: 4,629 of 486,751 (0.95%)
+dist_to_scan_m, in crop: p5 0.0013  p25 0.0033  p50 0.0078  p75 0.0181  p95 0.0648  p99 0.2579
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0     1
+L1 unsupported                   
+0                    482080  2925
+1                        42  1704
+agreement 99.39%; of L2 positives, L1 also flags 36.81%; of L1 positives, L2 also flags 97.59%
+
+wrote out/features/Truck_run2_L2_label.parquet  sha256 f149e015c379460ab3a657ced2881002d853d7e681a36b080aa067334138cdb7

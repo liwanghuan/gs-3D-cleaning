@@ -1,0 +1,339 @@
+[Barn] centre: 1,537 positives of 581,429 (centre 1,537); tau_scan 0.63 m
+  [centre] N = 581,429, pos = 1,537; strata used 4/5; 3,365 blocks of side 0.1528
+    view_frac                pooled 0.3793 [0.3453, 0.4134]   within 0.4583 [0.4194, 0.4959]
+    isolation                pooled 0.9992 [0.9983, 0.9997]   within 0.9994 [0.9990, 0.9996]   !! >0.98
+    contrib_ratio            pooled 0.4945 [0.4610, 0.5264]   within 0.5153 [0.4811, 0.5535]
+    anisotropy               pooled 0.4011 [0.3810, 0.4268]   within 0.4514 [0.4238, 0.4855]
+    max_parallax_deg         pooled 0.7236 [0.6958, 0.7482]   within 0.7603 [0.7271, 0.7900]   !! >0.98
+    opacity                  pooled 0.5173 [0.4954, 0.5364]   within 0.5381 [0.5096, 0.5672]
+    volume                   pooled 0.9349 [0.9231, 0.9451]   within 0.9310 [0.9169, 0.9438]
+    scale_max                pooled 0.9695 [0.9533, 0.9804]   within 0.9688 [0.9562, 0.9782]   !! >0.98
+    splataudit_confidence    pooled 0.5346 [0.5156, 0.5573]   within 0.5990 [0.5766, 0.6193]
+    refine_view_weight       pooled 0.5907 [0.5729, 0.6094]   within 0.5978 [0.5699, 0.6227]
+    tidi_isolation_k16       pooled 0.9994 [0.9988, 0.9998]   within 0.9995 [0.9993, 0.9997]   !! >0.98
+    mean_depth               pooled 0.3825 [0.3514, 0.4164]   within nan [nan, nan]
+[Barn] extent_k3: 519 positives of 581,429 (centre 1,537); tau_scan 0.63 m
+  [extent_k3] N = 581,429, pos = 519; strata used 1/5; 3,365 blocks of side 0.1528
+    view_frac                pooled 0.8809 [0.8484, 0.9063]   within 0.9379 [0.9140, 0.9595]
+    isolation                pooled 0.9978 [0.9951, 0.9992]   within 0.9989 [0.9976, 0.9997]   !! >0.98
+    contrib_ratio            pooled 0.2462 [0.2037, 0.2814]   within 0.1503 [0.1157, 0.1881]
+    anisotropy               pooled 0.7077 [0.6606, 0.7483]   within 0.7227 [0.6667, 0.7779]
+    max_parallax_deg         pooled 0.9927 [0.9850, 0.9995]   within 0.9997 [0.9995, 0.9999]   !! >0.98
+    opacity                  pooled 0.6470 [0.6108, 0.6911]   within 0.6495 [0.6022, 0.7002]
+    volume                   pooled 0.8336 [0.8043, 0.8574]   within 0.8215 [0.7874, 0.8501]
+    scale_max                pooled 0.9263 [0.8868, 0.9548]   within 0.9282 [0.8825, 0.9621]
+    splataudit_confidence    pooled 0.7514 [0.7413, 0.7608]   within 0.7783 [0.7586, 0.7942]
+    refine_view_weight       pooled 0.7113 [0.6881, 0.7420]   within 0.7468 [0.7167, 0.7826]
+    tidi_isolation_k16       pooled 0.9985 [0.9966, 0.9994]   within 0.9993 [0.9987, 0.9997]   !! >0.98
+    mean_depth               pooled 0.8142 [0.7782, 0.8503]   within nan [nan, nan]
+[Barn] extent_k1: 843 positives of 581,429 (centre 1,537); tau_scan 0.63 m
+  [extent_k1] N = 581,429, pos = 843; strata used 2/5; 3,365 blocks of side 0.1528
+    view_frac                pooled 0.6025 [0.5594, 0.6418]   within 0.5236 [0.4761, 0.5677]
+    isolation                pooled 0.9988 [0.9971, 0.9996]   within 0.9992 [0.9985, 0.9996]   !! >0.98
+    contrib_ratio            pooled 0.3548 [0.3164, 0.3874]   within 0.3392 [0.3084, 0.3720]
+    anisotropy               pooled 0.5818 [0.5552, 0.6133]   within 0.5553 [0.5213, 0.5913]
+    max_parallax_deg         pooled 0.8943 [0.8740, 0.9128]   within 0.8729 [0.8447, 0.8995]   !! >0.98
+    opacity                  pooled 0.5820 [0.5456, 0.6116]   within 0.5655 [0.5262, 0.5973]
+    volume                   pooled 0.8854 [0.8685, 0.9021]   within 0.8905 [0.8737, 0.9067]
+    scale_max                pooled 0.9512 [0.9247, 0.9703]   within 0.9577 [0.9358, 0.9752]   !! >0.98
+    splataudit_confidence    pooled 0.6709 [0.6511, 0.6917]   within 0.6542 [0.6260, 0.6774]
+    refine_view_weight       pooled 0.6592 [0.6356, 0.6802]   within 0.6537 [0.6252, 0.6788]
+    tidi_isolation_k16       pooled 0.9992 [0.9980, 0.9998]   within 0.9994 [0.9990, 0.9997]   !! >0.98
+    mean_depth               pooled 0.5706 [0.5322, 0.6116]   within nan [nan, nan]
+[Caterpillar] centre: 18,475 positives of 375,295 (centre 18,475); tau_scan 0.476 m
+  [centre] N = 375,295, pos = 18,475; strata used 4/5; 1,148 blocks of side 0.3039
+    view_frac                pooled 0.7082 [0.6006, 0.8012]   within 0.4350 [0.3787, 0.4868]
+    isolation                pooled 0.7619 [0.7235, 0.7977]   within 0.7754 [0.7512, 0.8071]
+    contrib_ratio            pooled 0.4339 [0.3994, 0.4690]   within 0.4107 [0.3727, 0.4629]
+    anisotropy               pooled 0.4175 [0.3973, 0.4393]   within 0.4249 [0.4054, 0.4524]
+    max_parallax_deg         pooled 0.9401 [0.9184, 0.9576]   within 0.9341 [0.9168, 0.9552]   !! >0.98
+    opacity                  pooled 0.4033 [0.3804, 0.4341]   within 0.3882 [0.3665, 0.4097]
+    volume                   pooled 0.5632 [0.5202, 0.6082]   within 0.5652 [0.5309, 0.6192]
+    scale_max                pooled 0.4759 [0.4322, 0.5280]   within 0.4871 [0.4588, 0.5428]
+    splataudit_confidence    pooled 0.6419 [0.6240, 0.6624]   within 0.6504 [0.6325, 0.6682]
+    refine_view_weight       pooled 0.4007 [0.3663, 0.4369]   within 0.4491 [0.4252, 0.4724]
+    tidi_isolation_k16       pooled 0.7757 [0.7373, 0.8115]   within 0.7889 [0.7647, 0.8210]
+    mean_depth               pooled 0.7674 [0.6783, 0.8468]   within nan [nan, nan]
+[Caterpillar] extent_k3: 14,164 positives of 375,295 (centre 18,475); tau_scan 0.476 m
+  [extent_k3] N = 375,295, pos = 14,164; strata used 4/5; 1,148 blocks of side 0.3039
+    view_frac                pooled 0.7690 [0.6609, 0.8652]   within 0.4482 [0.3868, 0.5033]
+    isolation                pooled 0.7342 [0.6921, 0.7777]   within 0.7410 [0.7128, 0.7802]
+    contrib_ratio            pooled 0.3936 [0.3560, 0.4309]   within 0.3543 [0.3186, 0.3925]
+    anisotropy               pooled 0.3961 [0.3760, 0.4179]   within 0.3898 [0.3629, 0.4176]
+    max_parallax_deg         pooled 0.9447 [0.9204, 0.9615]   within 0.9303 [0.9105, 0.9528]   !! >0.98
+    opacity                  pooled 0.4097 [0.3835, 0.4446]   within 0.3838 [0.3589, 0.4084]
+    volume                   pooled 0.5216 [0.4811, 0.5717]   within 0.5030 [0.4709, 0.5377]
+    scale_max                pooled 0.4087 [0.3606, 0.4644]   within 0.3793 [0.3526, 0.4082]
+    splataudit_confidence    pooled 0.6367 [0.6179, 0.6565]   within 0.6453 [0.6261, 0.6649]
+    refine_view_weight       pooled 0.3917 [0.3522, 0.4348]   within 0.4450 [0.4190, 0.4723]
+    tidi_isolation_k16       pooled 0.7481 [0.7068, 0.7917]   within 0.7549 [0.7253, 0.7930]
+    mean_depth               pooled 0.8140 [0.7245, 0.8926]   within nan [nan, nan]
+[Caterpillar] extent_k1: 17,095 positives of 375,295 (centre 18,475); tau_scan 0.476 m
+  [extent_k1] N = 375,295, pos = 17,095; strata used 4/5; 1,148 blocks of side 0.3039
+    view_frac                pooled 0.7280 [0.6192, 0.8256]   within 0.4400 [0.3808, 0.4922]
+    isolation                pooled 0.7521 [0.7132, 0.7887]   within 0.7633 [0.7383, 0.7956]
+    contrib_ratio            pooled 0.4204 [0.3840, 0.4568]   within 0.3914 [0.3525, 0.4352]
+    anisotropy               pooled 0.4095 [0.3902, 0.4318]   within 0.4131 [0.3920, 0.4384]
+    max_parallax_deg         pooled 0.9424 [0.9201, 0.9599]   within 0.9343 [0.9175, 0.9559]   !! >0.98
+    opacity                  pooled 0.4041 [0.3794, 0.4352]   within 0.3856 [0.3627, 0.4071]
+    volume                   pooled 0.5501 [0.5068, 0.5974]   within 0.5452 [0.5111, 0.5926]
+    scale_max                pooled 0.4544 [0.4116, 0.5064]   within 0.4546 [0.4269, 0.4987]
+    splataudit_confidence    pooled 0.6391 [0.6207, 0.6600]   within 0.6476 [0.6300, 0.6658]
+    refine_view_weight       pooled 0.3975 [0.3613, 0.4363]   within 0.4476 [0.4230, 0.4726]
+    tidi_isolation_k16       pooled 0.7661 [0.7268, 0.8027]   within 0.7772 [0.7504, 0.8108]
+    mean_depth               pooled 0.7825 [0.6925, 0.8640]   within nan [nan, nan]
+[Courthouse] centre: 8,182 positives of 441,821 (centre 8,182); tau_scan 1.039 m
+  [centre] N = 441,821, pos = 8,182; strata used 5/5; 10,480 blocks of side 0.1092
+    view_frac                pooled 0.2660 [0.2424, 0.2888]   within 0.2527 [0.2288, 0.2758]
+    isolation                pooled 0.9714 [0.9639, 0.9776]   within 0.9738 [0.9676, 0.9800]   !! >0.98
+    contrib_ratio            pooled 0.6517 [0.6355, 0.6677]   within 0.6543 [0.6368, 0.6703]
+    anisotropy               pooled 0.2415 [0.2330, 0.2518]   within 0.2418 [0.2334, 0.2522]
+    max_parallax_deg         pooled 0.4968 [0.4758, 0.5199]   within 0.4853 [0.4640, 0.5081]
+    opacity                  pooled 0.3998 [0.3910, 0.4116]   within 0.4003 [0.3915, 0.4127]
+    volume                   pooled 0.9444 [0.9354, 0.9517]   within 0.9457 [0.9376, 0.9534]
+    scale_max                pooled 0.8824 [0.8656, 0.8957]   within 0.8810 [0.8645, 0.8945]
+    splataudit_confidence    pooled 0.4635 [0.4527, 0.4732]   within 0.4620 [0.4511, 0.4718]
+    refine_view_weight       pooled 0.4780 [0.4662, 0.4919]   within 0.4820 [0.4716, 0.4934]
+    tidi_isolation_k16       pooled 0.9769 [0.9702, 0.9828]   within 0.9794 [0.9741, 0.9852]   !! >0.98
+    mean_depth               pooled 0.5090 [0.4917, 0.5303]   within nan [nan, nan]
+[Courthouse] extent_k3: 1,605 positives of 441,821 (centre 8,182); tau_scan 1.039 m
+  [extent_k3] N = 441,821, pos = 1,605; strata used 5/5; 10,480 blocks of side 0.1092
+    view_frac                pooled 0.2313 [0.1794, 0.2905]   within 0.2748 [0.2381, 0.3161]
+    isolation                pooled 0.9325 [0.9064, 0.9535]   within 0.9585 [0.9485, 0.9687]   !! >0.98
+    contrib_ratio            pooled 0.6171 [0.5944, 0.6433]   within 0.6038 [0.5805, 0.6282]
+    anisotropy               pooled 0.2330 [0.2082, 0.2555]   within 0.2102 [0.1885, 0.2320]
+    max_parallax_deg         pooled 0.4759 [0.4363, 0.5190]   within 0.4478 [0.4189, 0.4752]
+    opacity                  pooled 0.3842 [0.3562, 0.4120]   within 0.3990 [0.3782, 0.4220]
+    volume                   pooled 0.8775 [0.8485, 0.9023]   within 0.8897 [0.8694, 0.9085]
+    scale_max                pooled 0.7696 [0.7188, 0.8107]   within 0.7745 [0.7438, 0.8063]
+    splataudit_confidence    pooled 0.5358 [0.5022, 0.5652]   within 0.5562 [0.5353, 0.5762]
+    refine_view_weight       pooled 0.4827 [0.4559, 0.5090]   within 0.4954 [0.4738, 0.5170]
+    tidi_isolation_k16       pooled 0.9444 [0.9223, 0.9639]   within 0.9674 [0.9586, 0.9761]   !! >0.98
+    mean_depth               pooled 0.4478 [0.4181, 0.4758]   within nan [nan, nan]
+[Courthouse] extent_k1: 4,490 positives of 441,821 (centre 8,182); tau_scan 1.039 m
+  [extent_k1] N = 441,821, pos = 4,490; strata used 5/5; 10,480 blocks of side 0.1092
+    view_frac                pooled 0.2307 [0.2058, 0.2599]   within 0.2331 [0.2059, 0.2613]
+    isolation                pooled 0.9679 [0.9564, 0.9763]   within 0.9733 [0.9660, 0.9798]   !! >0.98
+    contrib_ratio            pooled 0.6418 [0.6267, 0.6603]   within 0.6442 [0.6292, 0.6629]
+    anisotropy               pooled 0.2204 [0.2085, 0.2336]   within 0.2178 [0.2063, 0.2291]
+    max_parallax_deg         pooled 0.4965 [0.4710, 0.5206]   within 0.4660 [0.4443, 0.4887]
+    opacity                  pooled 0.4258 [0.4129, 0.4440]   within 0.4243 [0.4131, 0.4403]
+    volume                   pooled 0.9311 [0.9168, 0.9416]   within 0.9344 [0.9232, 0.9443]
+    scale_max                pooled 0.8533 [0.8275, 0.8721]   within 0.8519 [0.8323, 0.8700]
+    splataudit_confidence    pooled 0.4799 [0.4652, 0.4943]   within 0.4810 [0.4675, 0.4947]
+    refine_view_weight       pooled 0.5120 [0.4951, 0.5288]   within 0.5122 [0.5009, 0.5273]
+    tidi_isolation_k16       pooled 0.9739 [0.9641, 0.9816]   within 0.9791 [0.9727, 0.9850]   !! >0.98
+    mean_depth               pooled 0.4991 [0.4779, 0.5211]   within nan [nan, nan]
+[Ignatius] centre: 2,227 positives of 193,334 (centre 2,227); tau_scan 0.417 m
+  [centre] N = 193,334, pos = 2,227; strata used 2/5; 180 blocks of side 0.4736
+    view_frac                pooled 0.9886 [0.9712, 0.9948]   within 0.9816 [0.9504, 0.9920]   !! >0.98
+    isolation                pooled 0.7306 [0.6684, 0.8700]   within 0.7573 [0.6795, 0.8665]
+    contrib_ratio            pooled 0.0563 [0.0301, 0.1256]   within 0.0476 [0.0247, 0.1187]
+    anisotropy               pooled 0.5812 [0.4306, 0.7270]   within 0.5187 [0.4243, 0.6558]
+    max_parallax_deg         pooled 0.9945 [0.9866, 0.9978]   within 0.9930 [0.9774, 0.9978]   !! >0.98
+    opacity                  pooled 0.6205 [0.5838, 0.6737]   within 0.6611 [0.6212, 0.7110]
+    volume                   pooled 0.7522 [0.6407, 0.8852]   within 0.7996 [0.7051, 0.8856]
+    scale_max                pooled 0.8285 [0.7700, 0.9365]   within 0.8393 [0.7773, 0.9303]
+    splataudit_confidence    pooled 0.4640 [0.3561, 0.5725]   within 0.4083 [0.3433, 0.4931]
+    refine_view_weight       pooled 0.5346 [0.4943, 0.5962]   within 0.5801 [0.5367, 0.6364]
+    tidi_isolation_k16       pooled 0.7702 [0.7090, 0.8947]   within 0.7987 [0.7144, 0.8834]
+    mean_depth               pooled 0.8411 [0.6171, 0.9453]   within nan [nan, nan]
+[Ignatius] extent_k3: 2,099 positives of 193,334 (centre 2,227); tau_scan 0.417 m
+  [extent_k3] N = 193,334, pos = 2,099; strata used 2/5; 180 blocks of side 0.4736
+    view_frac                pooled 0.9999 [0.9996, 1.0000]   within 1.0000 [1.0000, 1.0000]   !! >0.98
+    isolation                pooled 0.7137 [0.6521, 0.8521]   within 0.7454 [0.6601, 0.8517]
+    contrib_ratio            pooled 0.0162 [0.0088, 0.0371]   within 0.0123 [0.0053, 0.0280]
+    anisotropy               pooled 0.5809 [0.4212, 0.7291]   within 0.5116 [0.4177, 0.6528]
+    max_parallax_deg         pooled 0.9991 [0.9973, 0.9998]   within 0.9991 [0.9960, 1.0000]   !! >0.98
+    opacity                  pooled 0.6248 [0.5895, 0.6813]   within 0.6623 [0.6182, 0.7249]
+    volume                   pooled 0.7395 [0.6298, 0.8751]   within 0.7927 [0.6977, 0.8780]
+    scale_max                pooled 0.8180 [0.7600, 0.9296]   within 0.8312 [0.7693, 0.9233]
+    splataudit_confidence    pooled 0.4593 [0.3485, 0.5758]   within 0.3994 [0.3294, 0.4897]
+    refine_view_weight       pooled 0.5326 [0.4917, 0.5976]   within 0.5772 [0.5274, 0.6437]
+    tidi_isolation_k16       pooled 0.7557 [0.6944, 0.8793]   within 0.7887 [0.6966, 0.8750]
+    mean_depth               pooled 0.8454 [0.5950, 0.9531]   within nan [nan, nan]   !! >0.98
+[Ignatius] extent_k1: 2,169 positives of 193,334 (centre 2,227); tau_scan 0.417 m
+  [extent_k1] N = 193,334, pos = 2,169; strata used 2/5; 180 blocks of side 0.4736
+    view_frac                pooled 0.9980 [0.9944, 0.9994]   within 0.9962 [0.9866, 0.9995]   !! >0.98
+    isolation                pooled 0.7232 [0.6612, 0.8634]   within 0.7521 [0.6701, 0.8591]
+    contrib_ratio            pooled 0.0346 [0.0181, 0.0783]   within 0.0272 [0.0133, 0.0631]
+    anisotropy               pooled 0.5802 [0.4230, 0.7277]   within 0.5147 [0.4189, 0.6528]
+    max_parallax_deg         pooled 0.9976 [0.9935, 0.9993]   within 0.9979 [0.9930, 0.9997]   !! >0.98
+    opacity                  pooled 0.6259 [0.5896, 0.6807]   within 0.6621 [0.6206, 0.7185]
+    volume                   pooled 0.7464 [0.6375, 0.8805]   within 0.7967 [0.7014, 0.8849]
+    scale_max                pooled 0.8238 [0.7659, 0.9337]   within 0.8357 [0.7738, 0.9274]
+    splataudit_confidence    pooled 0.4628 [0.3518, 0.5755]   within 0.4026 [0.3372, 0.4892]
+    refine_view_weight       pooled 0.5363 [0.4948, 0.5991]   within 0.5789 [0.5322, 0.6476]
+    tidi_isolation_k16       pooled 0.7638 [0.7047, 0.8877]   within 0.7944 [0.7047, 0.8791]
+    mean_depth               pooled 0.8437 [0.6066, 0.9503]   within nan [nan, nan]   !! >0.98
+[Meetingroom] centre: 11,716 positives of 1,186,894 (centre 11,716); tau_scan 0.553 m
+  [centre] N = 1,186,894, pos = 11,716; strata used 5/5; 6,936 blocks of side 0.3864
+    view_frac                pooled 0.2340 [0.2115, 0.2547]   within 0.2336 [0.2115, 0.2569]
+    isolation                pooled 0.9697 [0.9632, 0.9759]   within 0.9666 [0.9567, 0.9759]   !! >0.98
+    contrib_ratio            pooled 0.8411 [0.8261, 0.8551]   within 0.8318 [0.8136, 0.8460]
+    anisotropy               pooled 0.6476 [0.6240, 0.6687]   within 0.6123 [0.5840, 0.6381]
+    max_parallax_deg         pooled 0.3142 [0.2806, 0.3473]   within 0.3250 [0.2996, 0.3524]
+    opacity                  pooled 0.6264 [0.6149, 0.6382]   within 0.6010 [0.5834, 0.6164]
+    volume                   pooled 0.6714 [0.6446, 0.7036]   within 0.7155 [0.6842, 0.7485]
+    scale_max                pooled 0.8107 [0.7963, 0.8241]   within 0.8225 [0.8072, 0.8382]
+    splataudit_confidence    pooled 0.7559 [0.7487, 0.7616]   within 0.7465 [0.7361, 0.7541]
+    refine_view_weight       pooled 0.6242 [0.6100, 0.6358]   within 0.6144 [0.5980, 0.6302]
+    tidi_isolation_k16       pooled 0.9769 [0.9714, 0.9822]   within 0.9739 [0.9648, 0.9819]   !! >0.98
+    mean_depth               pooled 0.3887 [0.3582, 0.4203]   within nan [nan, nan]
+[Meetingroom] extent_k3: 5,018 positives of 1,186,894 (centre 11,716); tau_scan 0.553 m
+  [extent_k3] N = 1,186,894, pos = 5,018; strata used 5/5; 6,936 blocks of side 0.3864
+    view_frac                pooled 0.1797 [0.1558, 0.2015]   within 0.2239 [0.1953, 0.2633]
+    isolation                pooled 0.9520 [0.9436, 0.9620]   within 0.9445 [0.9322, 0.9628]
+    contrib_ratio            pooled 0.8820 [0.8640, 0.9000]   within 0.8523 [0.8306, 0.8718]
+    anisotropy               pooled 0.7162 [0.6795, 0.7474]   within 0.6373 [0.5935, 0.6751]
+    max_parallax_deg         pooled 0.1762 [0.1436, 0.2110]   within 0.1963 [0.1735, 0.2334]
+    opacity                  pooled 0.7341 [0.7225, 0.7425]   within 0.7072 [0.6877, 0.7214]
+    volume                   pooled 0.5155 [0.4848, 0.5610]   within 0.5861 [0.5564, 0.6325]
+    scale_max                pooled 0.6931 [0.6770, 0.7115]   within 0.6951 [0.6774, 0.7211]
+    splataudit_confidence    pooled 0.7753 [0.7677, 0.7818]   within 0.7683 [0.7581, 0.7788]
+    refine_view_weight       pooled 0.7057 [0.6893, 0.7177]   within 0.6954 [0.6723, 0.7127]
+    tidi_isolation_k16       pooled 0.9621 [0.9555, 0.9703]   within 0.9540 [0.9426, 0.9709]   !! >0.98
+    mean_depth               pooled 0.3287 [0.2942, 0.3696]   within nan [nan, nan]
+[Meetingroom] extent_k1: 8,217 positives of 1,186,894 (centre 11,716); tau_scan 0.553 m
+  [extent_k1] N = 1,186,894, pos = 8,217; strata used 5/5; 6,936 blocks of side 0.3864
+    view_frac                pooled 0.2092 [0.1864, 0.2339]   within 0.2303 [0.2042, 0.2650]
+    isolation                pooled 0.9610 [0.9523, 0.9693]   within 0.9548 [0.9408, 0.9683]   !! >0.98
+    contrib_ratio            pooled 0.8628 [0.8480, 0.8775]   within 0.8461 [0.8271, 0.8639]
+    anisotropy               pooled 0.6751 [0.6436, 0.7019]   within 0.6173 [0.5774, 0.6561]
+    max_parallax_deg         pooled 0.2472 [0.2157, 0.2811]   within 0.2566 [0.2290, 0.2888]
+    opacity                  pooled 0.6929 [0.6829, 0.7016]   within 0.6686 [0.6507, 0.6819]
+    volume                   pooled 0.5985 [0.5701, 0.6371]   within 0.6561 [0.6218, 0.6979]
+    scale_max                pooled 0.7606 [0.7445, 0.7753]   within 0.7678 [0.7509, 0.7886]
+    splataudit_confidence    pooled 0.7693 [0.7613, 0.7755]   within 0.7609 [0.7495, 0.7691]
+    refine_view_weight       pooled 0.6742 [0.6600, 0.6847]   within 0.6661 [0.6453, 0.6798]
+    tidi_isolation_k16       pooled 0.9698 [0.9624, 0.9768]   within 0.9642 [0.9514, 0.9761]   !! >0.98
+    mean_depth               pooled 0.3586 [0.3266, 0.3959]   within nan [nan, nan]
+
+positives per label
+      scene     label  tau_scan_m  alignment_scale  n_scope  n_pos   n_neg  pos_to_neg  median_sigma_max_m_of_centre_pos
+       Barn    centre       0.630            4.124   581429   1537  579892           0                             0.564
+       Barn extent_k3       0.630            4.124   581429    519  580910        1018                             0.564
+       Barn extent_k1       0.630            4.124   581429    843  580586         694                             0.564
+Caterpillar    centre       0.476            1.567   375295  18475  356820           0                             0.020
+Caterpillar extent_k3       0.476            1.567   375295  14164  361131        4311                             0.020
+Caterpillar extent_k1       0.476            1.567   375295  17095  358200        1380                             0.020
+ Courthouse    centre       1.039            9.513   441821   8182  433639           0                             0.722
+ Courthouse extent_k3       1.039            9.513   441821   1605  440216        6577                             0.722
+ Courthouse extent_k1       1.039            9.513   441821   4490  437331        3692                             0.722
+   Ignatius    centre       0.417            0.880   193334   2227  191107           0                             0.029
+   Ignatius extent_k3       0.417            0.880   193334   2099  191235         128                             0.029
+   Ignatius extent_k1       0.417            0.880   193334   2169  191165          58                             0.029
+Meetingroom    centre       0.553            1.430  1186894  11716 1175178           0                             0.088
+Meetingroom extent_k3       0.553            1.430  1186894   5018 1181876        6698                             0.088
+Meetingroom extent_k1       0.553            1.430  1186894   8217 1178677        3499                             0.088
+
+within-depth AUC (coupled signals marked * under the variants are NOT interpreted)
+label                 centre                                             extent_k1                                             extent_k3                                            
+scene                   Barn Caterpillar Courthouse Ignatius Meetingroom      Barn Caterpillar Courthouse Ignatius Meetingroom      Barn Caterpillar Courthouse Ignatius Meetingroom
+signal                                                                                                                                                                              
+anisotropy             0.451       0.425      0.242    0.519       0.612     0.555       0.413      0.218    0.515       0.617     0.723       0.390      0.210    0.512       0.637
+contrib_ratio          0.515       0.411      0.654    0.048       0.832     0.339       0.391      0.644    0.027       0.846     0.150       0.354      0.604    0.012       0.852
+isolation              0.999       0.775      0.974    0.757       0.967     0.999       0.763      0.973    0.752       0.955     0.999       0.741      0.958    0.745       0.945
+max_parallax_deg       0.760       0.934      0.485    0.993       0.325     0.873       0.934      0.466    0.998       0.257     1.000       0.930      0.448    0.999       0.196
+opacity                0.538       0.388      0.400    0.661       0.601     0.565       0.386      0.424    0.662       0.669     0.650       0.384      0.399    0.662       0.707
+refine_view_weight     0.598       0.449      0.482    0.580       0.614     0.654       0.448      0.512    0.579       0.666     0.747       0.445      0.495    0.577       0.695
+scale_max              0.969       0.487      0.881    0.839       0.822     0.958       0.455      0.852    0.836       0.768     0.928       0.379      0.775    0.831       0.695
+splataudit_confidence  0.599       0.650      0.462    0.408       0.746     0.654       0.648      0.481    0.403       0.761     0.778       0.645      0.556    0.399       0.768
+tidi_isolation_k16     1.000       0.789      0.979    0.799       0.974     0.999       0.777      0.979    0.794       0.964     0.999       0.755      0.967    0.789       0.954
+view_frac              0.458       0.435      0.253    0.982       0.234     0.524       0.440      0.233    0.996       0.230     0.938       0.448      0.275    1.000       0.224
+volume                 0.931       0.565      0.946    0.800       0.716     0.890       0.545      0.934    0.797       0.656     0.821       0.503      0.890    0.793       0.586
+
+stability: same side of 0.5 on all scenes (within depth)
+                       above                      below                        nan                     stable                     coupled                    
+label                 centre extent_k1 extent_k3 centre extent_k1 extent_k3 centre extent_k1 extent_k3 centre extent_k1 extent_k3  centre extent_k1 extent_k3
+signal                                                                                                                                                       
+anisotropy                 2         3         3      3         2         2      0         0         0  False     False     False   False      True      True
+contrib_ratio              3         2         2      2         3         3      0         0         0  False     False     False   False     False     False
+isolation                  5         5         5      0         0         0      0         0         0   True      True      True   False     False     False
+max_parallax_deg           3         3         3      2         2         2      0         0         0  False     False     False   False     False     False
+opacity                    3         3         3      2         2         2      0         0         0  False     False     False   False     False     False
+refine_view_weight         3         4         3      2         1         2      0         0         0  False     False     False   False     False     False
+scale_max                  4         4         4      1         1         1      0         0         0  False     False     False   False      True      True
+splataudit_confidence      3         3         4      2         2         1      0         0         0  False     False     False   False     False     False
+tidi_isolation_k16         5         5         5      0         0         0      0         0         0   True      True      True   False     False     False
+view_frac                  1         2         2      4         3         3      0         0         0  False     False     False   False     False     False
+volume                     5         5         5      0         0         0      0         0         0   True      True      True   False      True      True
+
+paired within-depth differences
+    label       scene                  a                     b  delta  ci_lo  ci_hi   verdict
+   centre        Barn          isolation splataudit_confidence  0.400  0.380  0.423 a beats b
+   centre        Barn          isolation    refine_view_weight  0.402  0.377  0.430 a beats b
+   centre        Barn tidi_isolation_k16 splataudit_confidence  0.401  0.380  0.423 a beats b
+   centre        Barn tidi_isolation_k16    refine_view_weight  0.402  0.377  0.430 a beats b
+extent_k3        Barn          isolation splataudit_confidence  0.221  0.205  0.239 a beats b
+extent_k3        Barn          isolation    refine_view_weight  0.252  0.217  0.282 a beats b
+extent_k3        Barn tidi_isolation_k16 splataudit_confidence  0.221  0.205  0.240 a beats b
+extent_k3        Barn tidi_isolation_k16    refine_view_weight  0.253  0.217  0.282 a beats b
+extent_k1        Barn          isolation splataudit_confidence  0.345  0.322  0.373 a beats b
+extent_k1        Barn          isolation    refine_view_weight  0.345  0.320  0.374 a beats b
+extent_k1        Barn tidi_isolation_k16 splataudit_confidence  0.345  0.322  0.373 a beats b
+extent_k1        Barn tidi_isolation_k16    refine_view_weight  0.346  0.321  0.374 a beats b
+   centre Caterpillar          isolation splataudit_confidence  0.125  0.099  0.161 a beats b
+   centre Caterpillar          isolation    refine_view_weight  0.326  0.285  0.377 a beats b
+   centre Caterpillar tidi_isolation_k16 splataudit_confidence  0.139  0.111  0.176 a beats b
+   centre Caterpillar tidi_isolation_k16    refine_view_weight  0.340  0.299  0.392 a beats b
+extent_k3 Caterpillar          isolation splataudit_confidence  0.096  0.068  0.135 a beats b
+extent_k3 Caterpillar          isolation    refine_view_weight  0.296  0.249  0.355 a beats b
+extent_k3 Caterpillar tidi_isolation_k16 splataudit_confidence  0.110  0.081  0.151 a beats b
+extent_k3 Caterpillar tidi_isolation_k16    refine_view_weight  0.310  0.262  0.369 a beats b
+extent_k1 Caterpillar          isolation splataudit_confidence  0.116  0.088  0.153 a beats b
+extent_k1 Caterpillar          isolation    refine_view_weight  0.316  0.272  0.369 a beats b
+extent_k1 Caterpillar tidi_isolation_k16 splataudit_confidence  0.130  0.102  0.168 a beats b
+extent_k1 Caterpillar tidi_isolation_k16    refine_view_weight  0.330  0.287  0.384 a beats b
+   centre  Courthouse          isolation splataudit_confidence  0.512  0.500  0.524 a beats b
+   centre  Courthouse          isolation    refine_view_weight  0.492  0.479  0.503 a beats b
+   centre  Courthouse tidi_isolation_k16 splataudit_confidence  0.517  0.506  0.530 a beats b
+   centre  Courthouse tidi_isolation_k16    refine_view_weight  0.497  0.485  0.507 a beats b
+extent_k3  Courthouse          isolation splataudit_confidence  0.402  0.381  0.422 a beats b
+extent_k3  Courthouse          isolation    refine_view_weight  0.463  0.438  0.487 a beats b
+extent_k3  Courthouse tidi_isolation_k16 splataudit_confidence  0.411  0.391  0.431 a beats b
+extent_k3  Courthouse tidi_isolation_k16    refine_view_weight  0.472  0.448  0.494 a beats b
+extent_k1  Courthouse          isolation splataudit_confidence  0.492  0.479  0.509 a beats b
+extent_k1  Courthouse          isolation    refine_view_weight  0.461  0.446  0.472 a beats b
+extent_k1  Courthouse tidi_isolation_k16 splataudit_confidence  0.498  0.485  0.513 a beats b
+extent_k1  Courthouse tidi_isolation_k16    refine_view_weight  0.467  0.451  0.478 a beats b
+   centre    Ignatius          isolation splataudit_confidence  0.349  0.223  0.472 a beats b
+   centre    Ignatius          isolation    refine_view_weight  0.177  0.097  0.275 a beats b
+   centre    Ignatius tidi_isolation_k16 splataudit_confidence  0.390  0.258  0.504 a beats b
+   centre    Ignatius tidi_isolation_k16    refine_view_weight  0.219  0.139  0.303 a beats b
+extent_k3    Ignatius          isolation splataudit_confidence  0.346  0.213  0.470 a beats b
+extent_k3    Ignatius          isolation    refine_view_weight  0.168  0.086  0.267 a beats b
+extent_k3    Ignatius tidi_isolation_k16 splataudit_confidence  0.389  0.254  0.506 a beats b
+extent_k3    Ignatius tidi_isolation_k16    refine_view_weight  0.212  0.125  0.302 a beats b
+extent_k1    Ignatius          isolation splataudit_confidence  0.350  0.218  0.472 a beats b
+extent_k1    Ignatius          isolation    refine_view_weight  0.173  0.091  0.272 a beats b
+extent_k1    Ignatius tidi_isolation_k16 splataudit_confidence  0.392  0.258  0.508 a beats b
+extent_k1    Ignatius tidi_isolation_k16    refine_view_weight  0.215  0.133  0.304 a beats b
+   centre Meetingroom          isolation splataudit_confidence  0.220  0.205  0.235 a beats b
+   centre Meetingroom          isolation    refine_view_weight  0.352  0.333  0.376 a beats b
+   centre Meetingroom tidi_isolation_k16 splataudit_confidence  0.227  0.213  0.242 a beats b
+   centre Meetingroom tidi_isolation_k16    refine_view_weight  0.359  0.340  0.383 a beats b
+extent_k3 Meetingroom          isolation splataudit_confidence  0.176  0.159  0.196 a beats b
+extent_k3 Meetingroom          isolation    refine_view_weight  0.249  0.225  0.288 a beats b
+extent_k3 Meetingroom tidi_isolation_k16 splataudit_confidence  0.186  0.169  0.206 a beats b
+extent_k3 Meetingroom tidi_isolation_k16    refine_view_weight  0.259  0.235  0.296 a beats b
+extent_k1 Meetingroom          isolation splataudit_confidence  0.194  0.176  0.212 a beats b
+extent_k1 Meetingroom          isolation    refine_view_weight  0.289  0.262  0.322 a beats b
+extent_k1 Meetingroom tidi_isolation_k16 splataudit_confidence  0.203  0.187  0.220 a beats b
+extent_k1 Meetingroom tidi_isolation_k16    refine_view_weight  0.298  0.272  0.330 a beats b
+                                                    win  lose
+label     a                  b                               
+centre    isolation          refine_view_weight       5     0
+                             splataudit_confidence    5     0
+          tidi_isolation_k16 refine_view_weight       5     0
+                             splataudit_confidence    5     0
+extent_k1 isolation          refine_view_weight       5     0
+                             splataudit_confidence    5     0
+          tidi_isolation_k16 refine_view_weight       5     0
+                             splataudit_confidence    5     0
+extent_k3 isolation          refine_view_weight       5     0
+                             splataudit_confidence    5     0
+          tidi_isolation_k16 refine_view_weight       5     0
+                             splataudit_confidence    5     0
+
+wrote out/reports/laser_v1/extent_label_auc.csv, out/reports/laser_v1/extent_label_delta.csv, out/reports/laser_v1/extent_label_counts.csv

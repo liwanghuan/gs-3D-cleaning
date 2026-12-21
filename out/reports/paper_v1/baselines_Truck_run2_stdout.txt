@@ -1,0 +1,14 @@
+[Truck_run2] 2,391,712 Gaussians, 40 evidence views
+  splataudit pass 1: 20,548,470 edges, 144 s
+  splataudit pass 2: 130 s
+splataudit_confidence: 276 s; zero-confidence (d < 4) = 44.20%
+wrote out/features/Truck_run2_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 2.392e+06  0.1218   0.225  ...        0  0.1505 0.9904
+splataudit_n_cover    2.392e+06   8.592   14.94  ...        4       9    368
+splataudit_n_mutual   2.392e+06   3.094   10.12  ...        0       2    319
+refine_view_weight    2.392e+06 0.03974 0.08924  ... 0.003916  0.0298  1.384
+knn_mean_k4           2.392e+06 0.03405 0.06446  ...  0.01172 0.03341  6.655
+knn_mean_k16          2.392e+06 0.06322  0.1175  ...  0.02533 0.07114  29.42
+
+[6 rows x 8 columns]

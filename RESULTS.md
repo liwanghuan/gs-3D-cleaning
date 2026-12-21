@@ -2,6 +2,16 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-21 · Extent-aware laser label (dist − k·sigma_max > tau_scan, k = 3 and 1), 5 laser scenes · `configs/extent_label_v1.yaml`
+- No conclusion changes: stable set is still isolation, tidi k16 and volume (volume coupled under the variants, not read); isolation and k16 still beat SplatAudit and REFINE 20/0 under k = 3 and k = 1. Report: `out/reports/laser_v1/extent_label.md`.
+- The label itself changes where positives are large: at k = 3, Barn loses 66 % (1,537 → 519) and Courthouse 80 % (8,182 → 1,605) of its positives; Ignatius loses 6 % (2,227 → 2,099).
+- Post hoc: on Barn the remaining positives have high view_frac / parallax AUCs (0.938 / 1.000), but this uses 1 depth stratum. L2 still counts scanner-missed surfaces as positive.
+
+## 2026-12-21 · Seed replicate: Truck_run1 vs Truck_run2 (same code and seed, RTX 5090) · `configs/seed_replicate_v1.yaml`
+- Retraining alone moves within-depth AUCs by a median of 0.027 and up to 0.082 (N = 22 signal–label pairs; L2 positives 3,707 vs 4,482). 9 of 22 changes exceed the bootstrap CI width. Report: `out/reports/laser_v1/seed_replicate.md`.
+- 3 signals within ~0.06 of 0.5 change side (L1 opacity, L2 anisotropy, L2 SplatAudit). All 8 isolation / k16 vs SplatAudit / REFINE verdicts are unchanged (L2 isolation 0.839 vs 0.797).
+- One scene, two runs: size, not distribution. Run 1 vs the published model (other code version) differs by a median of 0.038 and is not read as seed variation. L2 on truck counts the wire and other scanner-missed surfaces as positive.
+
 ## 2026-12-21 · Check B (isolation vs SplatAudit / REFINE near the threshold) and check A (are positives behind scanned surfaces?) · `configs/near_threshold_v1.yaml`, `configs/behind_surface_v1.yaml`, `configs/behind_surface_v2.yaml`
 - B: isolation never loses in any distance band. Positives in (1,2] × tau vs all negatives: it beats both on 4/5 scenes (not Ignatius: −0.029 [−0.128, 0.430]). At the boundary (0.5,1] vs (1,2]: 2/4; on Caterpillar and Meetingroom all three are at 0.46–0.57. Report: `out/reports/laser_v1/checks_A_B.md`.
 - A v1 failed its control (negatives "behind" on Barn 98.9 %: occlusion by other surfaces). v2 (POST HOC, same day) counts only views where the nearest scan point is visible; control passes on 5/5 (negatives at the surface 92.1–99.5 %). Well-observed positives: behind on Barn 62.8 % (N = 854) and Courthouse 70.5 % (N = 5,577); over laser holes on Caterpillar 96.8 % (N = 7,696); in front on Meetingroom 70.7 % (N = 10,136).

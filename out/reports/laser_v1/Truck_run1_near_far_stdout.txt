@@ -1,0 +1,13 @@
+     scene  label  stratum     N  n_pos  usable  auc_isolation  auc_view_frac       D
+Truck_run1 L2_raw        1 97551    156    True         0.9916         0.4193  0.5723
+Truck_run1 L2_raw        2 97551    385    True         0.9152         0.6018  0.3134
+Truck_run1 L2_raw        3 97552    212    True         0.9591         0.4980  0.4611
+Truck_run1 L2_raw        4 97550    343    True         0.8814         0.6697  0.2117
+Truck_run1 L2_raw        5 97552   2611    True         0.4452         0.9895 -0.5442
+
+     scene  label  primary  tau_factor  n_strata      N  n_pos  testable  usable_strata  near  far  D_near   D_far      C  crossover  ci_lo  ci_hi  n_resamples_valid
+Truck_run1 L2_raw     True      1.0000         5 487756   3707      True              5     1    5  0.5723 -0.5442 1.1166       True 0.8898 1.2447           200.0000
+Truck_run1 L2_raw    False      0.5000         5 487756   6758      True              5     1    5  0.5932 -0.4969 1.0901       True    NaN    NaN                NaN
+Truck_run1 L2_raw    False      2.0000         5 487756   2982      True              2     4    5 -0.0189 -0.5570 0.5382      False    NaN    NaN                NaN
+Truck_run1 L2_raw    False      1.0000         3 487756   3707      True              3     1    3  0.4708 -0.5020 0.9729       True    NaN    NaN                NaN
+Truck_run1 L2_raw    False      1.0000        10 487756   3707      True              7     2   10  0.6190 -0.5596 1.1787       True    NaN    NaN                NaN

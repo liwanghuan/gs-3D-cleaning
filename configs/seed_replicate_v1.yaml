@@ -1,0 +1,30 @@
+# Limitation (v): how much do the results move when the SAME recipe is trained twice?
+#
+# Status: FIXED 2026-12-21 after the researcher's confirmation, before any number of Truck_run1 or Truck_run2 is computed. Neither run
+# has been analysed yet (data/models_laser/Truck_run1, Truck_run2; trained 2026-12-19/20
+# as the control of configs/training_v1_5090.yaml). GPU training is not bitwise
+# deterministic, so the two runs differ although the seed is the same.
+version: seed_replicate_v1
+runs: [Truck_run1, Truck_run2]      # the two controls, both analysed; neither is dropped
+reference: truck (the published Inria model, already analysed; reported beside, not a third replicate)
+pipeline: >
+  src/run_laser_scene.sh unchanged for each run (alignment check first, then T1 features,
+  L1, L2 raw, paper_v1 evaluation). The wire-excluded scope is not available: its 2,103
+  judged ids belong to the published model's Gaussians.
+labels: [L1, L2_raw]
+signals: all eleven of configs/paper_v1.yaml, fixed directions
+report:
+  - per signal and label: within-depth AUC of run 1 and run 2, and |difference|
+  - per signal and label: whether the side of 0.5 is the same in both runs
+  - isolation vs SplatAudit / REFINE: whether the paired verdict is the same in both runs
+  - the |difference| beside the width of each run's block-bootstrap 95 % interval
+  - the same three items for run 1 vs the published model (different code version, see
+    training_v1_5090 known_difference; reported, not interpreted as seed variation)
+reading: >
+  Descriptive. If |difference| between the two runs is small against the gaps the paper
+  interprets (e.g. distance of an AUC from 0.5, paired differences), the scene-level
+  conclusions do not depend on the training draw. Any side or verdict that changes is
+  reported by name. One scene and two runs only: this measures the size of the effect on
+  truck, not its distribution.
+code: src/seed_replicate.py (comparison only; the pipeline is unchanged)
+out: out/reports/laser_v1/seed_replicate.csv, out/reports/laser_v1/seed_replicate.md

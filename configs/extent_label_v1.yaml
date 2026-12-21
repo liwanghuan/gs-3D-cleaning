@@ -1,0 +1,35 @@
+# Limitation (iii): the laser label uses Gaussian CENTRES and ignores their extent. Does a
+# label that accounts for extent change the conclusions?
+#
+# Status: FIXED 2026-12-21 after the researcher's confirmation, before any number of it is computed. Sensitivity analysis only: the
+# primary label of the paper stays the centre label.
+version: extent_label_v1
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]
+scope: L2_raw                               # unchanged (crop, seen by >= 1 training view)
+variant_label:
+  definition: >
+    positive if dist_to_scan_m - k * sigma_max_m > tau_scan, where sigma_max_m is the largest
+    scale of the Gaussian (activated, model units) times the alignment scale. Every point
+    of the k-sigma ellipsoid is within k * sigma_max of the centre, so this is positive
+    only if the WHOLE ellipsoid lies farther than tau_scan from the scan (a lower bound of
+    the ellipsoid-to-scan distance; no new search).
+  k: 3                                      # = footprint_sigma of the T1 projection; not a new number
+  also_reported: {k: 1}                     # one alternative, reported beside, never chosen
+evaluation: configs/paper_v1.yaml unchanged (within-depth AUC, 5 strata >= 100 per class, block bootstrap)
+report:
+  - positives under the centre label and under each variant (N), and how many change
+  - within-depth AUC of every signal under each variant, beside the centre label
+  - stability (same side of 0.5 on all 5 scenes) under each variant
+  - isolation vs SplatAudit / REFINE verdicts under each variant
+shared_input_warning: >
+  The variant label uses sigma_max, which is the signal "largest scale" and enters "volume"
+  and "anisotropy". Their AUCs under the variant are coupled to the label by construction
+  (large Gaussians become negatives) and are reported but NOT interpreted. The reading uses
+  the signals that do not use the scales: isolation (k = 8, 16), view fraction, max
+  parallax, opacity, SplatAudit, REFINE.
+reading: >
+  If the stable / unstable verdicts and the isolation-vs-baseline verdicts are the same as
+  under the centre label, the conclusions do not depend on ignoring extent. Any change is
+  reported by name.
+code: src/extent_label.py
+out: out/reports/laser_v1/extent_label_auc.csv, out/reports/laser_v1/extent_label.md

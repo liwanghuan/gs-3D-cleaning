@@ -1,0 +1,9 @@
+[Truck_run2] N = 2,391,712; top 2.0% by anisotropy: n = 47,835 (anisotropy >= 2.716e+04); median COLMAP spacing = 0.011307
+  near  (<= 1.0 x spacing = 0.01131): 143 (0.30%)
+  ambiguous                              : 13,963 (29.19%)
+  far   (>  20.0 x spacing = 0.2261, == L1+): 33,729 (70.51%)
+  unseen by all 40 views within the subset: 0
+  near      median: view_count 32, isolation 0.218, opacity 0.016, anisotropy 38763.3
+  ambiguous median: view_count 12, isolation 0.861, opacity 0.034, anisotropy 60024.4
+  far       median: view_count 10, isolation 0.883, opacity 0.023, anisotropy 71333.3
+  sample: 20 ambiguous Gaussians -> out/reports/protocol_v1/Truck_run2_T5_sample.csv (not classified)

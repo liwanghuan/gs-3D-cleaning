@@ -1,0 +1,10 @@
+[Truck_run1] T6 scope: seen 2,396,246 of 2,405,718; unsupported 988,579, supported 1,407,667
+  volume      shift +0.818 dec  95% CI [+0.812, +0.824]
+  scale_max   shift +0.212 dec  95% CI [+0.211, +0.213]
+  anisotropy  shift -0.028 dec  95% CI [-0.031, -0.025]
+  planarity   shift -0.042 raw  95% CI [-0.043, -0.041]
+
+[Truck_run1] T7: N = 2,405,718; seen by < 3 of 40 views: 193,557 (8.05%); unseen 9,472
+  angular_spread (seen, N=2,396,246) p[10, 25, 50, 75, 90]: 0.0004, 0.0013, 0.0052, 0.0527, 0.6625
+  max_parallax_deg (seen by >= 2, N=2,296,080) p[10, 25, 50, 75, 90]: 5.15, 9.65, 19.84, 104.37, 167.02
+  seen by >= 10 views but max parallax < 5.0 deg: 13,014 (1.03% of N=1,258,877)

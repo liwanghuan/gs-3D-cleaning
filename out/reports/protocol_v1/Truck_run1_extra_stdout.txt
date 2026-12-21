@@ -1,0 +1,12 @@
+2,405,718 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/Truck_run1_extra.parquet (2,405,718 rows)
+                     count   mean    std        min      25%     50%     75%    max
+mean_depth       2.396e+06  17.65  14.35      3.031    7.152   13.68    23.3  97.79
+max_parallax_deg 2.406e+06  50.94   62.8          0    8.173   18.57    64.8    180
+angular_spread   2.396e+06 0.1516 0.2711 -1.217e-07 0.001337 0.00519 0.05274 0.9736
+contrib_F1       2.396e+06  0.208 0.1978    0.02508  0.09974   0.142  0.2258      1
+contrib_F2       2.396e+06  1.292 0.3185          1    1.085   1.162   1.371  6.576
+sh_rest_ratio    2.406e+06 0.2844  0.457          0  0.08872   0.164  0.3163  74.83
+unseen (NaN depth/spread/F1/F2): 9,472
