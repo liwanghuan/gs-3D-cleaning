@@ -34,7 +34,7 @@ The colour columns, the "sky-like" share (bright and grey) and the "green-domina
 - **Barn, poorly observed positives:** 95.2 % sky-like (N = 495).
 - **Ignatius, poorly observed positives in the near stratum:** 95.2 % sky-like (N = 269).
 
-**E3: overlays.** Figures are in `out/figures/laser_v1/c_explore/` (15 figures, 3 per scene). What follows is my visual impression; no Gaussian is labelled.
+**E3: overlays.** Figures are in `out/figures/laser_v1/c_explore/` (15 figures, 3 per scene). They are drawn on Tanks and Temples photographs, whose terms forbid passing the data on, so since 2026-12-21 they are kept out of the repository; `python src/c_explore.py` regenerates them locally. What follows is my visual impression; no Gaussian is labelled.
 - **Courthouse:** red (well-observed) points are scattered over the sky above the roof and over the facade and windows. Cyan (poorly observed) points sit at ground level, around the fountains, the bushes, a tent and a seated person.
 - **Meetingroom:** red points are concentrated on the windows, where the outside is seen through glass, and on a large indoor plant.
 - **Barn:** cyan points are in the sky; red points are spread over the walls and just above the roof.

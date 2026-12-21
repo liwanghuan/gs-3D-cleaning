@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 out/inspection/
 .venv-torch/
+# Overlays drawn on Tanks and Temples photographs: the T&T terms forbid passing
+# the photographs on, so these stay local (regenerate with src/c_explore.py).
+out/figures/laser_v1/c_explore/
