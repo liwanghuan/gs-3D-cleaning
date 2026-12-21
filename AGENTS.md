@@ -62,6 +62,16 @@ task prompt that conflicts with them.
    `configs/view_density_v1.yaml`, on the lab RTX 5090. Reason: test whether the
    results depend on the number of photographs and on the dataset. Measurements
    stay on CPU.)*
+   *(Changed 2026-12-21, researcher's decision; config `configs/implementations_v1.yaml`.
+   Old: "training, and rendering of the held-out images for image metrics, are allowed
+   for the laser-scene models of laser_scenes_v1 and view_density_v1, only with the
+   official 3DGS code ...". New: in addition, the six scenes of
+   `configs/implementations_v1.yaml` (Barn, Caterpillar, Courthouse, Ignatius,
+   Meetingroom, Truck) may be trained, and their held-out images rendered for image
+   metrics, with gsplat at the commit and with the two presets (`default`, `mcmc`)
+   FIXED there, on the lab RTX 5090, plus the 1,000-step smoke test of Truck fixed
+   there, which is never analysed. Reason: test whether the results depend on the 3DGS
+   implementation and on its densification. Measurements stay on CPU.)*
 6. **Every reported number must be reproducible** from a committed script and a
    committed config. If you computed something in an ad-hoc shell one-liner,
    move it into a script before reporting it.

@@ -1,0 +1,109 @@
+# Limitation (ii): only one 3DGS implementation was tested. Do the conclusions hold for
+# models trained with another implementation, and with another densification scheme?
+#
+# Status: FIXED 2026-12-21 after the researcher's confirmation, together with the change of
+# AGENTS.md rule 5 below, before any gsplat run (written by the AI agent as a DRAFT the same day).
+version: implementations_v1
+status: FIXED
+fixed: "2026-12-21"
+cutoff: "2027-03-15"                    # = view_density_v1: no run after this date
+
+implementation:
+  name: gsplat
+  repository: https://github.com/nerfstudio-project/gsplat
+  tag: v1.5.3                            # latest release when this was written (2025-07-04)
+  commit: 937e29912570c372bed6747a5c9bf85fed877bae
+  licence: Apache-2.0
+  trainer: examples/simple_trainer.py    # the example trainer of the release, not edited
+  why: >
+    An independent implementation (rasteriser, optimiser, densification) that writes the
+    same 3D Gaussian primitives (3 scales, quaternion, opacity, SH), so every signal of
+    paper_v1 is defined unchanged. 2D-surfel methods (2DGS, GOF) are not used: their
+    smallest scale is zero, which changes what anisotropy and volume mean.
+
+variants:                                # the two presets of simple_trainer.py, defaults only
+  default:
+    preset: default                      # densification of the original paper, gsplat implementation
+  mcmc:
+    preset: mcmc                         # 3DGS as Markov Chain Monte Carlo; preset sets init_opa 0.5,
+                                         # init_scale 0.1, opacity_reg 0.01, scale_reg 0.01, cap_max 1,000,000
+args: [--data_factor, "2", --disable_viewer, --save_ply]
+args_why: >
+  data_factor 2 = half resolution, as -r 2 of the official runs. disable_viewer stops the
+  interactive web viewer (no effect on training). save_ply writes the model at 30,000 steps.
+  Everything else is the preset's default: max_steps 30,000, test_every 8 (every eighth image
+  by sorted name held out, as --eval), normalize_world_space true, seed 42 (hard-coded in
+  simple_trainer.py; not changed, so it differs from seed 0 of the official runs).
+known_differences:
+  - "seed 42 (hard-coded), official runs seed 0"
+  - "MCMC caps the model at 1,000,000 Gaussians (preset default); official models have about 1-6 million"
+  - "gsplat downsamples the photographs itself (bicubic, rounded size, saved as PNG); official code resizes at load time"
+  - "gsplat trains in a normalised frame; the model is mapped back exactly (export below)"
+  - "held-out images are rendered at 7,000 and 30,000 steps for image metrics (preset default)"
+
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom, Truck]   # Truck: comparison with the published and the two official runs
+runs_per_scene: 1
+order: "variant default on all six scenes, then variant mcmc on all six"
+data: $WORK/data/<scene> (the same photographs and COLMAP model as the official runs; not copied)
+
+export: >
+  cloud/export_gsplat.py maps the model from gsplat's normalised frame back to the COLMAP
+  frame with the transform gsplat's own Parser computes (a similarity: x = R^T (x' - t) / s,
+  log-scales minus log s, quaternion premultiplied by R^T). Checks before writing: R is a
+  rotation (|R^T R - I| < 1e-6, det > 0); the Parser's normalised SfM points mapped back equal
+  the COLMAP points (max error < 1e-4 x scene extent). f_rest (higher SH bands) is dropped,
+  because rotating it is not needed: no signal uses it. The raw gsplat file is kept.
+
+analysis:
+  pipeline: >
+    As the official runs (src/run_laser_scene.sh: alignment check, T1, L1, L2 raw, paper_v1
+    evaluation). The cameras and COLMAP model are those of the official run, so the alignment
+    must reproduce its transform; a different transform is a STOP. The Mac-side adaptation is written after
+    the runs come back and before any number is computed; it may not change the analysis.
+  labels: [L1, L2_raw]
+  prediction:                            # written before any gsplat model exists
+    P1: >
+      isolation, tidi k16 and volume have within-depth AUC > 0.5 against L2 on all five laser
+      scenes, separately for each variant.
+    P2: >
+      isolation beats SplatAudit and REFINE (paper_v1 rule, CI excludes 0) on all five laser
+      scenes, separately for each variant.
+    reading: >
+      Each prediction holds or fails per variant; failures are reported by scene and signal.
+      Truck is reported beside the five, never counted.
+  exclusions_allowed: >
+    A run that fails to train is reported as failed, never re-run with other settings. A
+    scene whose L2 scope has fewer than 100 positives is excluded by the laser_scenes_v1 rule.
+
+agents_rule_5_change:                    # appended to AGENTS.md with the date when this becomes FIXED
+  old: >
+    training, and rendering of the held-out images for image metrics, are allowed for the
+    laser-scene models of laser_scenes_v1 and view_density_v1, only with the official 3DGS code ...
+  new: >
+    in addition, the six scenes of configs/implementations_v1.yaml may be trained, and their
+    held-out images rendered for image metrics, with gsplat at the commit and with the two
+    presets FIXED there, on the lab RTX 5090 (plus the 1,000-step smoke test of Truck fixed
+    there, never analysed). Measurements stay on CPU.
+  reason: test whether the results depend on the 3DGS implementation and on its densification.
+
+environment:                             # separate micromamba environment "gsplat"; the official one is untouched
+  python: "3.10"
+  torch: 2.7.1+cu128                     # = training_v1_5090
+  torchvision: 0.22.1+cu128
+  plyfile: "1.0.3"                       # = training_v1_5090; for cloud/export_gsplat.py
+  cuda_arch: "12.0"
+  example_requirements: >
+    examples/requirements.txt of the pinned commit, without fused-bilagrid (used only with
+    the bilateral grid, which is off). Versions are saved with every run (pip freeze).
+
+smoke_test:                              # added at the researcher's request, before FIXED
+  scene: Truck
+  steps: 1000                            # densification starts at step 500 in both presets
+  why: >
+    Check on the RTX 5090 that gsplat trains, densifies, evaluates the held-out images, writes
+    the ply and maps it back to the COLMAP frame, before the unattended queue. Same arguments as
+    the runs, plus --max_steps/--eval_steps/--save_steps/--ply_steps 1000. Output in
+    $WORK/smoke_gsplat/ is never analysed, reported as a result, or packed.
+
+out: $WORK/runs_impl/<scene>_<variant>_run1/
+code: [cloud/setup_gsplat.sh, cloud/smoke_gsplat.py, cloud/prep_gsplat.py, cloud/train_gsplat.py, cloud/export_gsplat.py, cloud/run_gsplat.sh, cloud/run_lab_all.sh]
