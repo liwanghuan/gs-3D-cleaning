@@ -51,6 +51,17 @@ task prompt that conflicts with them.
    `configs/training_v1_5090.yaml`, on the lab RTX 5090. Reason: the rule existed
    only because no GPU was available. Feature extraction and all measurements
    stay on CPU, and the published models are still used where they exist.)*
+   *(Changed 2026-12-21, researcher's decision. Old: "training and rendering are
+   allowed for the laser-scene models, only with the official 3DGS code and the
+   settings FIXED in `configs/training_v1_5090.yaml`". New: training, and rendering
+   of the held-out images for image metrics, are allowed for
+   the laser-scene models of `configs/laser_scenes_v1.yaml` and of
+   `configs/view_density_v1.yaml` (T&T subsampled to 40 images, Church, the ETH3D
+   training scenes), only with the official 3DGS code, the code, seed and iterations
+   FIXED in `configs/training_v1_5090.yaml` and the per-part settings FIXED in
+   `configs/view_density_v1.yaml`, on the lab RTX 5090. Reason: test whether the
+   results depend on the number of photographs and on the dataset. Measurements
+   stay on CPU.)*
 6. **Every reported number must be reproducible** from a committed script and a
    committed config. If you computed something in an ad-hoc shell one-liner,
    move it into a script before reporting it.

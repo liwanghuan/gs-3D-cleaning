@@ -1,0 +1,38 @@
+# Check A, version 2: like behind_surface_v1, but a view counts for a Gaussian only if the
+# scanned surface NEAREST to that Gaussian is visible in it.
+#
+# Status: FIXED 2026-12-21, approved by the researcher, AFTER the v1 result was seen and
+# before any number of v2 was computed. POST HOC change of method: it is reported as such,
+# and v1 is reported beside it (out/reports/laser_v1/behind_surface.csv).
+#
+# changes:
+#   - date: "2026-12-21"
+#     old: "every view in which the Gaussian centre is inside the image counts (v1)"
+#     new: "only views in which the Gaussian's nearest scan point is the front-most laser surface at its pixel count"
+#     reason: >
+#       v1 failed its own control: negatives (within tau_scan of the scan) were "behind" the
+#       laser depth in most views (Barn 98.9 %, Courthouse 81.3 %, Caterpillar 65.1 %),
+#       because a centre is also projected into views where another part of the scene
+#       occludes it (e.g. the far wall of Barn seen through the near wall). v1 therefore
+#       cannot separate "occluded by another surface" from "lies behind its own surface".
+version: behind_surface_v2
+inherits: configs/behind_surface_v1.yaml    # scenes, scope, label, groups, views, depth map unchanged
+nearest_scan_point: >
+  For each Gaussian, the nearest point of the CROPPED scan in the scan frame (the point that
+  defines dist_to_scan of the label; asserted equal to dist_to_scan_m within 1e-6 m), mapped
+  into the model frame.
+valid_view: >
+  The Gaussian centre and its nearest scan point are both in front of the camera (near plane
+  0.2) and inside the image, and the nearest scan point is front-most at its own pixel:
+  depth(point) <= laser_depth(pixel of point) + margin.
+per_view_state: as v1 (behind / in_front / at_surface / hole, margin tau_scan), counted in valid views only
+per_gaussian:
+  behind_majority, in_front_majority, at_surface_majority: more than half of the valid views
+  hole_majority: hole in more than half of the valid views
+  no_valid_view: share with zero valid views (reported, not interpreted)
+method_control: >
+  The method is read only on scenes where more than half of the NEGATIVES with a valid view
+  are at_surface_majority. On any other scene the result is reported and marked
+  "control failed, not interpreted".
+code: src/behind_surface_v2.py
+out: out/reports/laser_v1/behind_surface_v2.csv

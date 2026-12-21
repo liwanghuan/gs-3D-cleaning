@@ -1,0 +1,23 @@
+[Barn] scope N = 581,429; scan 12,746,387 points (11,729,295 in crop); tau_scan 0.63 m = 0.1528 model units; nearest-point check PASS
+[Caterpillar] scope N = 375,295; scan 7,255,523 points (7,255,523 in crop); tau_scan 0.476 m = 0.3038 model units; nearest-point check PASS
+[Courthouse] scope N = 441,821; scan 59,142,190 points (59,140,796 in crop); tau_scan 1.039 m = 0.1092 model units; nearest-point check PASS
+[Ignatius] scope N = 193,334; scan 5,016,769 points (4,957,123 in crop); tau_scan 0.417 m = 0.4738 model units; nearest-point check PASS
+[Meetingroom] scope N = 1,186,894; scan 44,452,218 points (44,437,563 in crop); tau_scan 0.553 m = 0.3866 model units; nearest-point check PASS
+      scene           group       n  n_with_valid_view  share_no_valid_view  median_valid_views  share_behind_majority  share_in_front_majority  share_at_surface_majority  share_hole_majority method_control
+       Barn   well_observed    1042                854                0.180               6.000                  0.628                    0.059                      0.000                0.297           pass
+       Barn poorly_observed     495                344                0.305               4.000                  0.052                    0.006                      0.000                0.933           pass
+       Barn       negatives  579892             579303                0.001              10.000                  0.026                    0.002                      0.964                0.000           pass
+Caterpillar   well_observed    7709               7696                0.002               8.000                  0.024                    0.002                      0.000                0.968           pass
+Caterpillar poorly_observed   10766              10266                0.046               5.000                  0.075                    0.000                      0.000                0.920           pass
+Caterpillar       negatives  356820             356774                0.000              16.000                  0.002                    0.002                      0.921                0.055           pass
+ Courthouse   well_observed    6151               5577                0.093               6.000                  0.705                    0.109                      0.001                0.135           pass
+ Courthouse poorly_observed    2031               2021                0.005               9.000                  0.101                    0.270                      0.000                0.512           pass
+ Courthouse       negatives  433639             432575                0.002              11.000                  0.015                    0.007                      0.954                0.008           pass
+   Ignatius   well_observed      37                 37                0.000              14.000                  0.351                    0.000                      0.000                0.649           pass
+   Ignatius poorly_observed    2190               1320                0.397               1.000                  0.001                    0.000                      0.000                0.998           pass
+   Ignatius       negatives  191107             191107                0.000              25.000                  0.000                    0.000                      0.995                0.004           pass
+Meetingroom   well_observed   10225              10136                0.009              13.000                  0.171                    0.707                      0.000                0.065           pass
+Meetingroom poorly_observed    1491               1369                0.082               5.000                  0.544                    0.371                      0.004                0.056           pass
+Meetingroom       negatives 1175178            1172101                0.003              10.000                  0.011                    0.010                      0.950                0.016           pass
+
+wrote out/reports/laser_v1/behind_surface_v2.csv

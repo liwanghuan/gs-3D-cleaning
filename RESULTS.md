@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-21 · Check B (isolation vs SplatAudit / REFINE near the threshold) and check A (are positives behind scanned surfaces?) · `configs/near_threshold_v1.yaml`, `configs/behind_surface_v1.yaml`, `configs/behind_surface_v2.yaml`
+- B: isolation never loses in any distance band. Positives in (1,2] × tau vs all negatives: it beats both on 4/5 scenes (not Ignatius: −0.029 [−0.128, 0.430]). At the boundary (0.5,1] vs (1,2]: 2/4; on Caterpillar and Meetingroom all three are at 0.46–0.57. Report: `out/reports/laser_v1/checks_A_B.md`.
+- A v1 failed its control (negatives "behind" on Barn 98.9 %: occlusion by other surfaces). v2 (POST HOC, same day) counts only views where the nearest scan point is visible; control passes on 5/5 (negatives at the surface 92.1–99.5 %). Well-observed positives: behind on Barn 62.8 % (N = 854) and Courthouse 70.5 % (N = 5,577); over laser holes on Caterpillar 96.8 % (N = 7,696); in front on Meetingroom 70.7 % (N = 10,136).
+- The "geometry behind glass" reading of view_frac's inversion therefore holds on 2 of 5 scenes and is contradicted on Meetingroom. "Behind" cannot separate reflections from unscanned interiors seen through windows. L2 counts surfaces the scanner missed as positive, which is what "hole" measures.
+
 ## 2026-12-20 · Finding B: L1 (COLMAP distance) vs L2 (laser) inside the crop, truck + 5 laser scenes · `configs/laser_scenes_v1.yaml`
 - Precision of L1 vs L2: Barn 49.72 %, Caterpillar 99.94 %, Courthouse 90.90 %, Ignatius 100.00 %, Meetingroom 48.03 % (truck 97.57 %); recall 57.16 %, 9.46 %, 21.74 %, 98.51 %, 15.64 % (truck 35.23 %). Report: `out/reports/laser_v1/B_finding.md`.
 - "L1 is high-precision / low-recall" holds on truck, Caterpillar and Courthouse only; on Barn and Meetingroom about half of L1's positives lie within tau_scan of the scan (textureless surfaces, untested reading). Ignatius: near-identical labels on a 6.8 % crop.

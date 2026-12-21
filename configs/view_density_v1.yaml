@@ -1,0 +1,135 @@
+# View density, Church and a second dataset.
+#
+# Status: FIXED 2026-12-21. Drafted by the AI agent; decisions D1-D6 below taken by the
+# researcher on 2026-12-21, before anything of it was downloaded, trained or computed.
+# Any later change is logged under `changes` with old value, new value and reason.
+#
+# Question: are the paper's practical claims (isolation, k16 and volume above 0.5 within
+# depth on every scene; isolation beats SplatAudit and REFINE) still true
+#   (1) with far fewer photographs of the SAME scene and the SAME scan (Part 1), and
+#   (2) on a different dataset with few photographs per scene (Part 2)?
+# Part 1 separates the effect of photograph count from the effect of the dataset, which
+# Part 2 alone cannot do (ETH3D differs from T&T in scenes, camera, scanner and count).
+version: view_density_v1
+inherits: [configs/paper_v1.yaml, configs/laser_scenes_v1.yaml]
+status: FIXED
+fixed: "2026-12-21"
+changes:
+  - date: "2026-12-21"
+    what: "`runs` section added (exact arguments, data folders, run names, order) to implement D2-D6; no decision changed"
+    reason: the lab scripts need the settings written out before any run
+
+# ================================================================ Part 1: T&T subsampled
+part1_tt_subsampled:
+  scenes: [Barn, Caterpillar, Church, Courthouse, Ignatius, Meetingroom]   # every T&T laser scene
+                                   # of this paper (Church by D5), so none is picked
+  n_train_images: 40               # ETH3D training scenes have 14-76 (median 31); 40 = the
+                                   # view count of view_frac, so every training image is an evidence view
+  selection: >
+    From the training images of the full run (name-sorted, every 8th removed as test), a fixed
+    stride: step = n_train // 40, take [::step][:40]. Same rule as select_views of
+    src/extract_features.py. No image is chosen by eye.
+  colmap: >
+    The GOF reconstruction of the full run, restricted to the 40 images; poses unchanged.
+    Sparse points kept only if their track has at least 2 of the 40 images (no new SfM run).
+  training: configs/training_v1_5090.yaml unchanged (args, code commit, seed, resolution)
+  test_images: none; all 40 images train, no --eval, no rendering metric (D2)
+  labels: >
+    L2 exactly as for the full model (same scan, same crop, same alignment matrix, same
+    tau_scan). L1 from the restricted sparse points (D3).
+  compare_with: the full model of the same scene, signal by signal (within-depth AUC, paired by scene)
+
+# ================================================================ Church (D5)
+church:
+  role: >
+    Sixth T&T scene at full density, added to the five of laser_scenes_v1 with the same
+    pipeline (training_v1_5090, alignment check incl. the >90 deg rule of 2026-12-20,
+    L1, L2, all analyses), and in Part 1. Reported beside the five; hypothesis C keeps its
+    five pre-registered scenes and is not re-decided with Church.
+  data_condition: >
+    Use the GOF COLMAP reconstruction if TNT_GOF.zip (training_v1_5090 data) contains
+    Church. If it does not, STOP and ask: a COLMAP run of our own would add choices that the
+    other scenes do not have.
+
+# ================================================================ Part 2: ETH3D
+part2_eth3d:
+  dataset: ETH3D high-resolution multi-view benchmark, training set (www.eth3d.net/datasets)
+  licence: CC BY-NC-SA 4.0 (stated on www.eth3d.net); cite Schoeps et al., CVPR 2017
+  scenes: [courtyard, delivery_area, electro, facade, kicker, meadow, office, pipes,
+           playground, relief, relief_2, terrace, terrains]   # all 13, alphabetical
+  n_images: {courtyard: 38, delivery_area: 44, electro: 45, facade: 76, kicker: 31, meadow: 15,
+             office: 26, pipes: 14, playground: 38, relief: 31, relief_2: 31, terrace: 23, terrains: 42}
+  test_scenes: not used (no public scan)
+  images: <scene>_dslr_undistorted.7z (PINHOLE, COLMAP format, undistorted by COLMAP defaults)
+  download_gb_as_listed: {undistorted_all: 5.5, scan_clean_sum_of_13: 4.3}   # asked before download
+  init_points: points3D.txt of the undistorted archive (from ETH3D's own SfM, not ground truth)
+  scan: <scene>_scan_clean.7z (outliers removed); several scans merged with scan_alignment.mlp
+  frame: >
+    Expected: the image poses are registered to the scan (ETH3D renders ground-truth depth
+    maps from the scan with these poses), so no similarity is fitted and the scale is 1.
+    The documentation does not say it in one sentence, so it is CHECKED before labelling:
+    median distance of the sparse points to the scan <= 0.1 x tau_scan, else the scene gets
+    no laser label (as the alignment check of laser_scenes_v1).
+  training: configs/training_v1_5090.yaml code, seed and iterations; --eval; width 977 px (-r 977, D4)
+  label_L2: dist to scan > tau_scan, tau_scan = L1 tau in metres (scale 1)
+  label_scope: Gaussians inside the axis-aligned bounding box of the clean scan, seen by >= 1 training view
+  label_L1: 20 x median spacing of init_points, as protocol v1
+
+# ================================================================ both parts
+evidence_views: min(40, number of training images) at the fixed stride of select_views
+analysis: >
+  Unchanged from paper_v1 / laser_scenes_v1: eleven signals, fixed directions, 5 depth
+  strata (>= 100 per class), within-depth AUC, block bootstrap, stability rule, checks A
+  (behind_surface_v1) and B (near_threshold_v1). No signal, threshold or direction changes.
+prediction:                        # written before any data; reported whatever the outcome
+  P1: isolation, tidi_isolation_k16 and volume have within-depth AUC > 0.5 against L2 on every
+      scene of Part 1, on Church, and on every scene of Part 2 that has a label
+  P2: isolation beats splataudit_confidence and refine_view_weight (paper_v1 comparison_rule)
+      on every such scene
+  reading: >
+    Each prediction is reported per part. A failure on Part 1 but not on the full models
+    means the claim depends on photograph count; a failure on Part 2 only means it depends
+    on the dataset. Neither is hidden, and no scene is dropped because of its result.
+exclusions_allowed:                # before any AUC of the scene, as laser_scenes_v1
+  - training fails or runs out of memory with the fixed recipe
+  - the frame check fails (Part 2)
+  - fewer than 100 laser positives in the label scope
+cutoff: "2027-03-15"               # no training run starts after this date
+
+# ================================================================ decisions (researcher, 2026-12-21)
+decisions:
+  D1: Rule 5 of AGENTS.md changed; old and new text logged there.
+  D2: Part 1 trains on all 40 images without --eval; no rendering metric is reported.
+  D3: L1 of Part 1 from the sparse points seen by >= 2 of the 40 images.
+  D4: ETH3D trained at width 977 px (-r 977), the training width of the T&T models.
+  D5: Church added (full density, and in Part 1), under church.data_condition.
+  D6: All 13 ETH3D scenes kept; failures reported under exclusions_allowed; no minimum
+      image count set after the fact.
+
+# ================================================================ runs (lab RTX 5090; cloud/train_view_density.py)
+runs:
+  base: configs/training_v1_5090.yaml      # code commit, environment, seed, iterations; never changed here
+  work_subdir: runs_vd                     # $WORK/runs_vd/<run name>, apart from the five-scene runs
+  order: [sub40, church, eth3d]            # all of Part 1 first; Church_sub40 after Church data exist
+  sub40:
+    scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom, Church]
+    data: $WORK/data_vd/<scene>_sub40      # made by cloud/prep_subsample.py from $WORK/data/<scene>
+    args: [-r, "2", --data_device, cpu, --iterations, "30000"]          # no --eval (D2)
+    steps: [train]                         # no render, no metrics (D2)
+    name: <scene>_sub40_run1
+  church:
+    scenes: [Church]
+    data: $WORK/data/Church                # made by cloud/prep_church.py from TNT_GOF.zip, if it holds Church
+    args: [--eval, -r, "2", --data_device, cpu, --iterations, "30000"]  # = training_v1_5090
+    steps: [train, render, metrics]
+    name: Church_run1
+  eth3d:
+    scenes: [courtyard, delivery_area, electro, facade, kicker, meadow, office, pipes,
+             playground, relief, relief_2, terrace, terrains]
+    data: $WORK/data_eth3d/<scene>         # made by cloud/prep_eth3d.py from the undistorted archive
+    archive: {url: "https://www.eth3d.net/data/multi_view_training_dslr_undistorted.7z",
+              listed_gb: 5.5, bytes: 5887406146,      # Content-Length of an HTTP HEAD request, 2026-12-21
+              sha256: recorded at first download (none published)}
+    args: [--eval, -r, "977", --data_device, cpu, --iterations, "30000"]   # width 977 px (D4)
+    steps: [train, render, metrics]
+    name: eth3d_<scene>_run1

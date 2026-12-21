@@ -1,0 +1,35 @@
+# Check B: does isolation still beat the published baselines (SplatAudit, REFINE) NEAR the
+# label threshold, where the coupling check showed that most of its AUC disappears?
+#
+# Status: FIXED 2026-12-21, approved by the researcher, before any number of this check was
+# computed. Extends configs/coupling_check_v1.yaml (same bands, same boundary pair) to the
+# signals of the paper's practical claim. No new threshold, no new band.
+version: near_threshold_v1
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # order of laser_scenes_v1
+scope: L2_raw
+label: primary L2 (tau_scan of configs/L2_<scene>.yaml)
+signals:                           # directions of configs/paper_v1.yaml, never flipped
+  isolation: high
+  tidi_isolation_k16: high
+  volume: high
+  view_frac: low
+  splataudit_confidence: low
+  refine_view_weight: low
+subsets:                           # (lo, hi] in multiples of tau_scan; = coupling_check_v1
+  band_1_2:   {positives: [1, 2],   negatives: all}       # primary: closest positives
+  band_2_5:   {positives: [2, 5],   negatives: all}
+  band_5_inf: {positives: [5, .inf], negatives: all}
+  boundary:   {positives: [1, 2],   negatives: [0.5, 1]}  # hardest case
+evaluation: >
+  As configs/paper_v1.yaml, applied to each subset as its own scope: within-depth AUC
+  (5 depth strata of the subset, at least 100 per class), pooled AUC, spatial block bootstrap
+  (block side 20 x median COLMAP spacing, 200 resamples, seed 0), paired differences on the
+  same resampled blocks.
+comparisons: [[isolation, splataudit_confidence], [isolation, refine_view_weight],
+              [tidi_isolation_k16, splataudit_confidence], [tidi_isolation_k16, refine_view_weight]]
+rule: >
+  paper_v1 comparison_rule: A beats B on a scene if the 95 % CI of the within-depth
+  difference excludes 0; "consistently" only if on all five scenes. Primary subset: band_1_2.
+  The other subsets are reported in full beside it; none is picked as "best".
+code: src/near_threshold.py
+out: out/reports/laser_v1/near_threshold_auc.csv, out/reports/laser_v1/near_threshold_delta.csv

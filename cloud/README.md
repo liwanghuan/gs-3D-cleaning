@@ -68,3 +68,9 @@ Compare each model with `ply_sha256` in its manifest before deleting anything on
 The alignment check runs before any AUC is computed and stops the scene if it fails.
 `src/test_laser_pipeline.py` sends the published truck model through the same steps and
 requires the existing truck results exactly.
+
+## View density, Church and ETH3D (`configs/view_density_v1.yaml`)
+
+19 further runs on the lab RTX 5090 with the same environment and official code: the five
+scenes with 40 photographs, Church, and the 13 ETH3D training scenes. Step-by-step commands:
+[`cloud/VIEW_DENSITY.md`](VIEW_DENSITY.md). Local test without a GPU: `python cloud/test_view_density.py`.

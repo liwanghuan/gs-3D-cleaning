@@ -1,0 +1,54 @@
+# Check A: do well-observed laser positives lie BEHIND scanned surfaces (as seen from the
+# training cameras), e.g. virtual geometry behind glass, or IN FRONT of them, or where the
+# scan has no points at all?
+#
+# Status: FIXED 2026-12-21, approved by the researcher, before any number of this check was
+# computed. Motivation: the post hoc reading of Section 5.3 of the paper draft (well-observed
+# positives on windows, vegetation, sky; "reflections modelled as geometry behind glass")
+# was made from overlays WITHOUT a depth test (configs/c_explore_v1.yaml E3).
+# Descriptive only: no pass / fail threshold, no decision, nothing here changes a label,
+# a scene, hypothesis C or any frozen number. Negatives are reported as the control group.
+version: behind_surface_v1
+scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]   # order of laser_scenes_v1
+scope: L2_raw                       # official crop, seen by >= 1 training view; as hypothesis C
+label: primary L2 (tau_scan of configs/L2_<scene>.yaml)
+strata: {n: 5}                      # = hypothesis C; only used for the well-observed split
+groups:                             # = configs/c_explore_v1.yaml E2, unchanged
+  well_observed: positive with view_frac >= median view_frac of the negatives in its own depth stratum
+  poorly_observed: the other positives
+  negatives: dist_to_scan <= tau_scan (control)
+
+views: the same 40 training views as view_frac (src/extract_features.py select_views, max_views 40)
+laser_depth_map:
+  points: the whole T&T laser scan (not cropped; occluders outside the crop count), mapped into
+          the model frame with the inverse of out/alignment/<scene>_to_gt.txt
+  resolution_factor: 0.25          # depth map at 1/4 of the training image size, fixed to close
+                                   # gaps between scan points; not varied
+  near_plane: 0.2                  # model units, = T1 projection near_plane
+  depth: minimum camera depth of the laser points falling in a pixel (z-buffer); no point -> hole
+per_view_state:                    # for a Gaussian centre in front of the camera and inside the image
+  margin: tau_scan                 # converted to model units (tau_scan / alignment scale)
+  behind: depth_gaussian > depth_laser + margin
+  in_front: depth_gaussian < depth_laser - margin
+  at_surface: otherwise (|difference| <= margin)
+  hole: the pixel has no laser point
+per_gaussian:
+  hole_majority: hole in more than half of the views in which the centre is inside the image
+  behind_majority: behind in more than half of the views that have a laser depth at its pixel
+  in_front_majority: in front in more than half of the views that have a laser depth
+  report: share of each group (with N) for each of these, plus the share with no view having
+          a laser depth, per scene, pooled over depth
+known_failure_modes: >
+  (1) Scan points are sparse at distance: through the gaps, points farther back are visible,
+  so the laser depth can be too large and "behind" is UNDER-counted; the 1/4 resolution
+  reduces but does not remove this. (2) The scan itself misses glass, sky and moving objects:
+  a Gaussian at a window with nothing scanned behind it is a "hole", not "behind".
+  (3) Gaussian centres only, as every signal of the paper; extent is ignored. (4) No
+  occlusion between Gaussians is modelled.
+reading: >
+  If well-observed positives are "behind" much more often than negatives and poorly observed
+  positives, this supports the reading "virtual geometry behind surfaces". If they are mostly
+  "hole", the reading is "surfaces the scanner missed". If neither, the post hoc reading of
+  Section 5.3 is not supported, and the paper says so.
+code: src/behind_surface.py
+out: out/reports/laser_v1/behind_surface.csv
