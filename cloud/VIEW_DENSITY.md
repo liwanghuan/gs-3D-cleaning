@@ -28,8 +28,8 @@ data already set up for the five scenes (`$HOME/gs_work_5090`).
 ## 0. Get the scripts (once)
 
     cd ~/gs-3D-cleaning                 # the repository folder on the lab machine
-    git checkout gpu-5090 && git pull
-    git log -1 --oneline                # must show the commit that adds cloud/VIEW_DENSITY.md
+    git checkout main && git pull       # gpu-5090 was merged into main on 2026-12-21
+    git log -1 --oneline                # must show "Lab runbook: run from main ..." or a later commit
     git status --short configs cloud    # must print nothing: runs refuse uncommitted changes
 
 ## 1. Start a tmux session and set the two variables

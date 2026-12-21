@@ -30,7 +30,7 @@ Choose an Ubuntu 22.04 image with an NVIDIA driver (`gcloud compute images list 
 Each run ends in `~/gs_work/runs/<scene>_run<k>/` with logs, held-out metrics and `manifest.json`
 (commits, command lines, versions, time, peak memory, checksum of the model).
 
-## Lab RTX 5090 instead of the cloud (branch `gpu-5090`)
+## Lab RTX 5090 instead of the cloud (branch `gpu-5090`, merged into `main` on 2026-12-21)
 
 The RTX 5090 (Blackwell) cannot run the CUDA 11.8 environment of `training_v1.yaml`.
 `configs/training_v1_5090.yaml` changes only the environment (torch 2.7.1+cu128, CUDA 12.8)
