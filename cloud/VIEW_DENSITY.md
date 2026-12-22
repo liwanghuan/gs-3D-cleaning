@@ -36,6 +36,7 @@ data already set up for the five scenes (`$HOME/gs_work_5090`).
 
     tmux new -s vd                      # later: tmux attach -t vd ; leave with Ctrl-b then d
     export TRAINING_CONFIG=configs/training_v1_5090.yaml WORK=$HOME/gs_work_5090
+    export MAMBA_ROOT_PREFIX=$WORK/mamba PYTHONNOUSERSITE=1     # needed by the commands typed by hand; also in every new tmux window
     ls $WORK/download/TNT_GOF.zip $WORK/data    # the archive and the five scenes must still be there
 
 ## 2. Check the scripts on this machine (no GPU used, about 10 seconds)
@@ -74,6 +75,8 @@ Then a short trial run on the card (about 5 minutes, attended):
     bash cloud/run_lab_all.sh 2>&1 | tee -a $WORK/run_lab_all.log
 
 Then press `Ctrl-b`, release, press `d`. The queue keeps running; you can close SSH and go home.
+The window prints one line per finished run; the progress bar of the current run is in
+`$WORK/runs_vd/<run>_partial/train_log.txt` (gsplat: `$WORK/runs_impl/<run>_partial/train_log.txt`).
 It trains one model at a time: Part 1 → Church → ETH3D → gsplat default → gsplat mcmc.
 
 Next time, check it (in any shell, no need to attach):
@@ -104,7 +107,15 @@ Stop and send me the message. Never edit the official code, a config, or a scrip
 machine: every run checks that `configs/` and `cloud/` match a commit, and that the official
 code (and gsplat) is unmodified, and refuses to train otherwise.
 
-## Not done in the lab (Mac, afterwards)
+## Done on 2026-12-21/22
+All 30 runs finished, none failed; Church was skipped (`TNT_GOF.zip` has no Church) and is not
+added (researcher, 2026-12-22). `RUN_DONE gsplat` lines and the manifests of these runs show the
+image metrics of step 7,000 instead of 30,000 (a sorting error in `cloud/train_gsplat.py`, fixed
+afterwards); the right values are in `gsplat/stats/val_step29999.json`. The models are not affected.
+
+## Analysis
+Changed 2026-12-22: it runs on the CPU of the lab machine, see `cloud/ANALYSIS.md`. The plan
+before that change:
 
 - Feature extraction, alignment, labels and all analyses (CPU). For the gsplat models, the
   Mac-side adaptation of the pipeline is written before any number is computed.

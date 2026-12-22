@@ -113,7 +113,7 @@ def main():
     shutil.copytree(f"{data}/sparse/0", f"{tmp}/sparse/0")          # the analysis needs cameras and points
     for ck in glob.glob(f"{tmp}/gsplat/ckpts/*.pt"):                 # checkpoints repeat the model; not needed
         os.remove(ck)
-    val = sorted(glob.glob(f"{tmp}/gsplat/stats/val_step*.json"))
+    val = sorted(glob.glob(f"{tmp}/gsplat/stats/val_step*.json"), key=lambda p: int(p.rsplit("step", 1)[1][:-5]))
     ply = f"{tmp}/point_cloud/iteration_30000/point_cloud.ply"
     man.update(finished=now().isoformat(), peak_gpu_mib=max(mem, default=None), raw_ply=os.path.relpath(raw[-1], tmp),
                ply_sha256=sha(ply), n_gaussians=json.load(open(f"{tmp}/export.json"))["n_gaussians"],

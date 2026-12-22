@@ -1,0 +1,104 @@
+# How the 30 runs of 2026-12-21 (configs/view_density_v1.yaml, configs/implementations_v1.yaml)
+# are analysed: the adaptation those two configs left open ("written after the runs come back
+# and before any number is computed; it may not change the analysis").
+#
+# Status: FIXED 2026-12-22, approved by the researcher. Written by the AI agent the same day.
+# src/new_part.py refuses to run unless it is FIXED. When this was written no Gaussian of these runs had been
+# measured; known were only the training logs (Gaussian counts, held-out image metrics).
+version: new_parts_analysis_v1
+status: FIXED
+fixed: "2026-12-22"
+inherits: [configs/paper_v1.yaml, configs/laser_scenes_v1.yaml, configs/view_density_v1.yaml, configs/implementations_v1.yaml]
+
+where: >
+  CPU of the lab machine instead of the Mac (researcher's decision, 2026-12-22: the Mac has 8 GB
+  of memory). No GPU is used. Same Python and package versions as the Mac (`environment`).
+
+# ================================================================ parts and names
+parts:
+  sub40:     {suffix: _sub40,     run: data/runs_vd/<scene>_sub40_run1,     scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom]}
+  eth3d:     {prefix: eth3d_,     run: data/runs_vd/eth3d_<scene>_run1,     scenes: [courtyard, delivery_area, electro, facade, kicker, meadow, office, pipes, playground, relief, relief_2, terrace, terrains]}
+  gsdefault: {suffix: _gsdefault, run: data/runs_impl/<scene>_default_run1, scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom, Truck]}
+  gsmcmc:    {suffix: _gsmcmc,    run: data/runs_impl/<scene>_mcmc_run1,    scenes: [Barn, Caterpillar, Courthouse, Ignatius, Meetingroom, Truck]}
+reported_beside_never_counted: [Truck_gsdefault, Truck_gsmcmc]     # implementations_v1 P1/P2 reading
+church: >
+  Not added (researcher, 2026-12-22). TNT_GOF.zip holds no Church, so church.data_condition of
+  view_density_v1 applied; a COLMAP run of our own would add choices the other scenes do not
+  have. Neither Church run exists. Part 1 therefore has five scenes instead of six.
+
+# ================================================================ choices of the adaptation
+sub40:
+  cameras: all 40 training images (no test split, eval_holdout 0)
+  transform_and_tau: copied from the full model of the scene; the 40 poses must equal the full model's poses exactly
+  sparse_points: the restricted cloud of the run (D3); also gives the bootstrap block side (paper_v1 rule, unchanged)
+eth3d:
+  cameras: >
+    images.txt / cameras.txt of the run, written as COLMAP binaries at the training size:
+    width int(W / (W / 977)), height int(H / (W / 977)) per camera, intrinsics scaled with it.
+    Checked against the size of every held-out image the official code wrote.
+  principal_point: >
+    COLMAP values are used, as in every other scene. The official 3DGS code always puts the
+    principal point at the image centre. On T&T the two are equal; on ETH3D the offset is
+    printed and reported per scene, because the official model was trained with that error.
+  evidence_views: min(40, number of training images), as view_density_v1
+  scan: all <scene>_scan_clean scans, each moved by its matrix in the .mlp file, merged
+  transform: identity, scale 1
+  frame_check: median distance of all sparse points to the merged scan <= 0.1 x tau_scan; else no laser label, L1 only
+  scope: axis-aligned bounding box of the merged scan, both ends included
+gsplat:
+  cameras: must be byte-identical to the COLMAP files of the official run of the scene
+  transform: src/align_reference.py is run again; largest difference from the official run's matrix <= 1e-6, else STOP
+  final_model_check: Gaussian count of the exported .ply = num_GS of gsplat's own evaluation at step 30,000
+  image_metrics: >
+    read from gsplat/stats/val_step29999.json. The `heldout` entry of manifest.json is the
+    7,000-step evaluation by mistake (file names sorted as text in cloud/train_gsplat.py at the
+    commit of the runs) and is never reported.
+  sh_rest_ratio: not available (the export drops f_rest); removed from the protocol_v1 table. It is not one of the eleven paper_v1 signals.
+
+analyses: >
+  T1 features, extra signals, L1, L2 raw, protocol_v1 table (evaluate_scene, whose L1 values the
+  paper_v1 reproduction check needs), baselines, paper_v1 evaluation, check A (behind_surface v1
+  and v2) and check B (near_threshold_v1).
+not_run: >
+  T5-T7, the paper_v1 sensitivity grid, the addendum (PRIMU, deletion cost) and hypothesis C:
+  not in the analysis list of either config. C keeps its five pre-registered scenes.
+
+# ================================================================ reading the predictions P1, P2
+reading:
+  P1_signals: [isolation, tidi_isolation_k16, volume]
+  P2_pairs: [[isolation, splataudit_confidence], [isolation, refine_view_weight]]
+  label: L2_raw
+  not_testable: >
+    A scene with a laser label but no depth stratum with 100 per class has no within-depth AUC.
+    It is listed by name as not testable; it counts neither for nor against a prediction.
+  holds: on every testable scene of the part; the number of testable scenes is always printed beside it
+  excluded: scenes without laser label (frame check, fewer than 100 positives) are listed with the reason
+
+# ================================================================ lab machine against Mac
+reproduction_check:
+  scenes: [Barn]                     # official run, already analysed on the Mac and committed
+  auc_tolerance: 0.0005              # every AUC, CI end and paired difference; half of the third decimal the paper prints
+  count_tolerance_rel: 0.0001        # n_pos, n_neg
+  share_tolerance_gaussians: 2       # check A shares: at most 2 Gaussians of the group (Barn's smallest group has 495,
+                                     # so one border case alone moves a share by 0.002); medians of check A are not compared
+  verdicts: identical ("a beats b" etc.)
+  why_not_exact: float32 projection may round differently on another processor; a few border cases can flip
+  if_it_fails: STOP; no new scene is run on the lab machine
+
+environment:
+  python: "3.15.2"                   # the Mac's versions
+  packages: [numpy==2.5.4, scipy==1.18.1, pandas==3.0.6, pyarrow==26.0.0, plyfile==1.1.5, PyYAML==6.0.3,
+             matplotlib==3.11.2, contourpy==1.4.0, cycler==0.12.1, fonttools==4.67.0, kiwisolver==1.5.1,
+             packaging==26.3, pillow==13.0.0, pyparsing==3.3.3, python-dateutil==2.9.0.post0, six==1.17.0, tqdm==4.70.1]
+
+eth3d_scans:                         # bytes = Content-Length of an HTTP HEAD request, 2026-12-22; sha256 recorded at first download
+  url: https://www.eth3d.net/data/<scene>_scan_clean.7z
+  bytes: {courtyard: 304294338, delivery_area: 381363091, electro: 496762607, facade: 392920026, kicker: 362446109,
+          meadow: 365056438, office: 296246589, pipes: 160866047, playground: 240046867, relief: 382859447,
+          relief_2: 386611496, terrace: 306029650, terrains: 315973866}
+eth3d_images_archive_sha256: 0bc3e337626fb37397e6b12af36dc96a18fed6c88872f775aacd589f80e0f941   # multi_view_training_dslr_undistorted.7z, downloaded 2026-12-21
+
+code: [src/new_part.py, src/run_new_part.sh, src/new_parts_summary.py, src/compare_reproduction.py,
+       src/test_new_parts.py, cloud/setup_analysis.sh, cloud/get_eth3d_scans.sh, cloud/run_analysis.sh, cloud/tnt_sha256.txt]
+out: out/reports/new_parts_v1/
+changes: []
