@@ -1,0 +1,14 @@
+scene,signal,rho_view_frac,rho_isolation
+Courthouse_gsmcmc,view_frac,1.0,-0.16797882926523583
+Courthouse_gsmcmc,isolation,-0.1679788292652358,1.0
+Courthouse_gsmcmc,contrib_ratio,-0.04098033598921632,0.1444526948795428
+Courthouse_gsmcmc,anisotropy,0.18204459026176525,-0.020057733116524944
+Courthouse_gsmcmc,max_parallax_deg,-0.2652787405623577,-0.04228782806362442
+Courthouse_gsmcmc,opacity,-0.11756909508165017,0.036372941946717655
+Courthouse_gsmcmc,volume,-0.0634113018690203,0.5289789690214487
+Courthouse_gsmcmc,scale_max,0.082466295303025,0.5512608111742358
+Courthouse_gsmcmc,splataudit_confidence,0.006631239523641102,-0.21918387632551764
+Courthouse_gsmcmc,refine_view_weight,-0.2659689081483049,0.006152166392376212
+Courthouse_gsmcmc,tidi_isolation_k16,-0.1915147779326935,0.9783272919396048
+Courthouse_gsmcmc,mean_depth,-0.41207261373092396,0.22794458247197674
+Courthouse_gsmcmc,dist_to_reference,-0.0942605751540346,0.7221643874346463

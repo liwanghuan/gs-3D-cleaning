@@ -1,0 +1,12 @@
+956,859 Gaussians, 27 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_relief_extra.parquet (956,859 rows)
+                     count    mean     std        min      25%     50%    75%    max
+mean_depth       9.567e+05   4.863   3.736      1.185    3.092   3.557  4.357  31.77
+max_parallax_deg 9.569e+05   53.87   36.33          0    18.83   51.36  89.97  179.8
+angular_spread   9.567e+05 0.06884 0.06803 -1.043e-07 0.007474 0.04523 0.1278 0.9579
+contrib_F1       9.567e+05   0.218  0.1201    0.05882   0.1237  0.1963 0.2799      1
+contrib_F2       9.567e+05   1.248  0.2036          1    1.101   1.207  1.334  6.009
+sh_rest_ratio    9.569e+05  0.3936  0.5093          0   0.1423  0.2529 0.4684  44.59
+unseen (NaN depth/spread/F1/F2): 114

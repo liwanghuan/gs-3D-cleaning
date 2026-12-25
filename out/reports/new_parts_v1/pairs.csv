@@ -1,0 +1,61 @@
+part,name,a,b,delta,ci_lo,ci_hi,verdict,counted
+sub40,Barn_sub40,isolation,splataudit_confidence,0.3834271053627377,0.3707385136209949,0.3973408556017176,a beats b,True
+sub40,Barn_sub40,isolation,refine_view_weight,0.3533311916766414,0.3264490765065527,0.3872920216002726,a beats b,True
+sub40,Caterpillar_sub40,isolation,splataudit_confidence,0.2886770768499911,0.2560395067678659,0.3479614110060307,a beats b,True
+sub40,Caterpillar_sub40,isolation,refine_view_weight,0.3815554699082516,0.3365439172503082,0.4284607546606441,a beats b,True
+sub40,Courthouse_sub40,isolation,splataudit_confidence,0.242128957192352,0.224842312396436,0.2613499937107899,a beats b,True
+sub40,Courthouse_sub40,isolation,refine_view_weight,0.3730521650285301,0.3435193997638083,0.4053373666234575,a beats b,True
+sub40,Ignatius_sub40,isolation,splataudit_confidence,,,,not testable,True
+sub40,Ignatius_sub40,isolation,refine_view_weight,,,,not testable,True
+sub40,Meetingroom_sub40,isolation,splataudit_confidence,0.1825729528010774,0.1400668016508142,0.232701020637195,a beats b,True
+sub40,Meetingroom_sub40,isolation,refine_view_weight,0.1762378805457367,0.1062702731021314,0.27006973839358,a beats b,True
+eth3d,eth3d_courtyard,isolation,splataudit_confidence,0.1609287222735932,0.1287243651937376,0.2043263124054834,a beats b,True
+eth3d,eth3d_courtyard,isolation,refine_view_weight,0.070792817163984,0.0216005805702379,0.1350534641768194,a beats b,True
+eth3d,eth3d_delivery_area,isolation,splataudit_confidence,0.1510970179552654,0.1188874682239559,0.1968362466373084,a beats b,True
+eth3d,eth3d_delivery_area,isolation,refine_view_weight,0.2704829926043011,0.2042718309067302,0.3341072843795173,a beats b,True
+eth3d,eth3d_electro,isolation,splataudit_confidence,-0.0409676457922539,-0.0809128910209309,0.023895816097552,no difference,True
+eth3d,eth3d_electro,isolation,refine_view_weight,-0.0539458139611919,-0.116300562194475,0.0465607415862937,no difference,True
+eth3d,eth3d_facade,isolation,splataudit_confidence,0.1172835874416381,0.0973093675320636,0.140054731660723,a beats b,True
+eth3d,eth3d_facade,isolation,refine_view_weight,-0.0333071325604554,-0.0584084135684844,-0.0077572469975634,b beats a,True
+eth3d,eth3d_kicker,isolation,splataudit_confidence,0.2427877845170756,0.2056226104771112,0.2981088400439217,a beats b,True
+eth3d,eth3d_kicker,isolation,refine_view_weight,0.2807445691654826,0.2176018154310095,0.3519121736716926,a beats b,True
+eth3d,eth3d_meadow,isolation,splataudit_confidence,0.0371847309598148,-0.0368853006577001,0.144852161194741,no difference,True
+eth3d,eth3d_meadow,isolation,refine_view_weight,0.0254207267493157,-0.0412985587052246,0.1224747617136883,no difference,True
+eth3d,eth3d_office,isolation,splataudit_confidence,0.0744947187890141,0.0405930855674527,0.1272156816396224,a beats b,True
+eth3d,eth3d_office,isolation,refine_view_weight,0.2360142613296007,0.155192202065696,0.3177101523650805,a beats b,True
+eth3d,eth3d_pipes,isolation,splataudit_confidence,0.1820821157965514,0.1455545600723574,0.2263044821128311,a beats b,True
+eth3d,eth3d_pipes,isolation,refine_view_weight,0.231530451959246,0.1881822757148788,0.2844644680618819,a beats b,True
+eth3d,eth3d_playground,isolation,splataudit_confidence,0.1816328303665768,0.1523495925260973,0.2153468151848974,a beats b,True
+eth3d,eth3d_playground,isolation,refine_view_weight,0.2243495204241753,0.1879047809523456,0.2694109812573982,a beats b,True
+eth3d,eth3d_relief,isolation,splataudit_confidence,0.2862609803343955,0.2532680168586642,0.3153037390480785,a beats b,True
+eth3d,eth3d_relief,isolation,refine_view_weight,0.2630741939169954,0.2138676879222394,0.3098227152249087,a beats b,True
+eth3d,eth3d_relief_2,isolation,splataudit_confidence,0.359472194856508,0.3381916271058917,0.3791182066472857,a beats b,True
+eth3d,eth3d_relief_2,isolation,refine_view_weight,0.3109820338157203,0.2729214667876475,0.3402344062452691,a beats b,True
+eth3d,eth3d_terrace,isolation,splataudit_confidence,0.1913984801043133,0.1484252025476164,0.2667275370373838,a beats b,True
+eth3d,eth3d_terrace,isolation,refine_view_weight,0.1959231640026063,0.1447602971640732,0.2698153211396573,a beats b,True
+eth3d,eth3d_terrains,isolation,splataudit_confidence,0.2729337521670461,0.2553132970320888,0.2941321221491999,a beats b,True
+eth3d,eth3d_terrains,isolation,refine_view_weight,0.1732151438563011,0.1434985502394453,0.2066432863181015,a beats b,True
+gsdefault,Barn_gsdefault,isolation,splataudit_confidence,0.3119597609718497,0.2802436633092293,0.341547411415542,a beats b,True
+gsdefault,Barn_gsdefault,isolation,refine_view_weight,0.4621516980834712,0.4294540054719619,0.4952074304564759,a beats b,True
+gsdefault,Caterpillar_gsdefault,isolation,splataudit_confidence,0.1037940841267656,0.0718080266783146,0.1420608199465638,a beats b,True
+gsdefault,Caterpillar_gsdefault,isolation,refine_view_weight,0.3041269605147622,0.2450377467421194,0.3564621628371949,a beats b,True
+gsdefault,Courthouse_gsdefault,isolation,splataudit_confidence,0.4436391679227994,0.4301978200520146,0.4613193055100564,a beats b,True
+gsdefault,Courthouse_gsdefault,isolation,refine_view_weight,0.477767251192843,0.4625540634549442,0.4944488025967887,a beats b,True
+gsdefault,Ignatius_gsdefault,isolation,splataudit_confidence,0.3079981268316935,0.2473972320942171,0.4466834160611943,a beats b,True
+gsdefault,Ignatius_gsdefault,isolation,refine_view_weight,0.1541725210981802,0.0490258919038078,0.5579819864529473,a beats b,True
+gsdefault,Meetingroom_gsdefault,isolation,splataudit_confidence,0.0466099263481086,-0.0087799337116494,0.189160431736853,no difference,True
+gsdefault,Meetingroom_gsdefault,isolation,refine_view_weight,0.0422288820790941,-0.0396110335761748,0.2884516868352414,no difference,True
+gsdefault,Truck_gsdefault,isolation,splataudit_confidence,0.2781833910033694,0.2403761412639462,0.3292520476171237,a beats b,False
+gsdefault,Truck_gsdefault,isolation,refine_view_weight,0.3195522869954033,0.2539828997146341,0.4065238820615723,a beats b,False
+gsmcmc,Barn_gsmcmc,isolation,splataudit_confidence,0.5664808523715308,0.5379317810711196,0.5964047384934177,a beats b,True
+gsmcmc,Barn_gsmcmc,isolation,refine_view_weight,0.5269943014821035,0.5062013956608636,0.5503993488089108,a beats b,True
+gsmcmc,Caterpillar_gsmcmc,isolation,splataudit_confidence,0.1306174334768463,0.0961089791018086,0.1920308874776566,a beats b,True
+gsmcmc,Caterpillar_gsmcmc,isolation,refine_view_weight,0.1779009357596052,0.1519018289163279,0.2449123196091802,a beats b,True
+gsmcmc,Courthouse_gsmcmc,isolation,splataudit_confidence,0.3817703978481702,0.3629735108049365,0.399046843553435,a beats b,True
+gsmcmc,Courthouse_gsmcmc,isolation,refine_view_weight,0.3896503774039462,0.3749895444103739,0.4035788161350614,a beats b,True
+gsmcmc,Ignatius_gsmcmc,isolation,splataudit_confidence,0.6342296820433149,0.5339705339328429,0.6950735444652386,a beats b,True
+gsmcmc,Ignatius_gsmcmc,isolation,refine_view_weight,0.663486850841201,0.550145973622677,0.7309328765940548,a beats b,True
+gsmcmc,Meetingroom_gsmcmc,isolation,splataudit_confidence,0.3477782387452909,0.330889200779396,0.3676964131194249,a beats b,True
+gsmcmc,Meetingroom_gsmcmc,isolation,refine_view_weight,0.514064673562773,0.4939703091811309,0.5331257077578314,a beats b,True
+gsmcmc,Truck_gsmcmc,isolation,splataudit_confidence,0.3969666127750382,0.3514827924265524,0.4551091907403947,a beats b,False
+gsmcmc,Truck_gsmcmc,isolation,refine_view_weight,0.4439930073440846,0.4014294889159533,0.5006370139074011,a beats b,False

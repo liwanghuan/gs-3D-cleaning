@@ -1,0 +1,35 @@
+[eth3d_courtyard] scope N = 3,563,043; laser points 37,795,990; tau_scan 1.206 m = 1.206 model units
+[eth3d_courtyard] scope N = 3,563,043; scan 37,795,990 points (37,795,990 in crop); tau_scan 1.206 m = 1.206 model units; nearest-point check PASS
+[eth3d_courtyard] band_1_2: tau_scan 1.206 m
+  [band_1_2] N = 3,538,580, pos = 73,516; strata used 5/5; 4,058 blocks of side 1.206
+    isolation                pooled 0.5879 [0.5482, 0.6354]   within 0.6264 [0.5873, 0.6782]
+    tidi_isolation_k16       pooled 0.5998 [0.5590, 0.6510]   within 0.6436 [0.6010, 0.6995]
+    volume                   pooled 0.6017 [0.5645, 0.6427]   within 0.6372 [0.6084, 0.6701]
+    view_frac                pooled 0.8228 [0.7959, 0.8494]   within 0.8181 [0.7912, 0.8396]
+    splataudit_confidence    pooled 0.4817 [0.4539, 0.5044]   within 0.4598 [0.4382, 0.4846]
+    refine_view_weight       pooled 0.5266 [0.4913, 0.5612]   within 0.5380 [0.5116, 0.5653]
+[eth3d_courtyard] band_2_5: tau_scan 1.206 m
+  [band_2_5] N = 3,489,251, pos = 24,187; strata used 3/5; 3,946 blocks of side 1.206
+    isolation                pooled 0.5103 [0.4171, 0.6697]   within 0.5751 [0.5254, 0.6878]
+    tidi_isolation_k16       pooled 0.5201 [0.4194, 0.6871]   within 0.5939 [0.5438, 0.7156]
+    volume                   pooled 0.5832 [0.5450, 0.6376]   within 0.5461 [0.5091, 0.6289]
+    view_frac                pooled 0.8763 [0.8057, 0.9144]   within 0.7888 [0.7408, 0.8129]
+    splataudit_confidence    pooled 0.4764 [0.4279, 0.5385]   within 0.5063 [0.4887, 0.5268]
+    refine_view_weight       pooled 0.5993 [0.5343, 0.6504]   within 0.6266 [0.5647, 0.6564]
+[eth3d_courtyard] band_5_inf: tau_scan 1.206 m
+  [band_5_inf] N = 3,465,340, pos = 276; strata used 1/5; 3,448 blocks of side 1.206
+    isolation                pooled 0.9548 [0.9253, 0.9894]   within 0.9381 [0.9041, 0.9843]
+    tidi_isolation_k16       pooled 0.9804 [0.9685, 0.9956]   within 0.9689 [0.9517, 0.9927]   !! >0.98
+    volume                   pooled 0.7462 [0.5994, 0.8840]   within 0.7791 [0.6605, 0.8974]
+    view_frac                pooled 0.7769 [0.7303, 0.8155]   within 0.5643 [0.4767, 0.6508]
+    splataudit_confidence    pooled 0.5861 [0.5811, 0.5920]   within 0.5597 [0.5519, 0.5683]
+    refine_view_weight       pooled 0.5440 [0.4909, 0.6062]   within 0.5488 [0.5007, 0.6079]
+[eth3d_courtyard] boundary: tau_scan 1.206 m
+  [boundary] N = 251,250, pos = 73,516; strata used 5/5; 3,357 blocks of side 1.206
+    isolation                pooled 0.4898 [0.4580, 0.5266]   within 0.4960 [0.4655, 0.5427]
+    tidi_isolation_k16       pooled 0.4880 [0.4536, 0.5271]   within 0.4984 [0.4647, 0.5500]
+    volume                   pooled 0.5380 [0.4995, 0.5711]   within 0.5435 [0.5104, 0.5742]
+    view_frac                pooled 0.5781 [0.5303, 0.6238]   within 0.5825 [0.5369, 0.6347]
+    splataudit_confidence    pooled 0.4837 [0.4630, 0.5076]   within 0.4697 [0.4512, 0.4929]
+    refine_view_weight       pooled 0.4904 [0.4560, 0.5292]   within 0.5014 [0.4735, 0.5340]
+CHECKS_DONE eth3d_courtyard

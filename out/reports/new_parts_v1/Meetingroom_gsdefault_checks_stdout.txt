@@ -1,0 +1,35 @@
+[Meetingroom_gsdefault] scope N = 1,997,584; laser points 44,452,218; tau_scan 0.553 m = 0.3866 model units
+[Meetingroom_gsdefault] scope N = 1,997,584; scan 44,452,218 points (44,437,563 in crop); tau_scan 0.553 m = 0.3866 model units; nearest-point check PASS
+[Meetingroom_gsdefault] band_1_2: tau_scan 0.553 m
+  [band_1_2] N = 1,995,645, pos = 21,938; strata used 5/5; 6,687 blocks of side 0.3864
+    isolation                pooled 0.6690 [0.5233, 0.9432]   within 0.6913 [0.6157, 0.9260]   !! >0.98
+    tidi_isolation_k16       pooled 0.6680 [0.5156, 0.9537]   within 0.6927 [0.6138, 0.9368]   !! >0.98
+    volume                   pooled 0.6763 [0.5936, 0.7712]   within 0.6934 [0.6486, 0.7807]
+    view_frac                pooled 0.2197 [0.1643, 0.2722]   within 0.1974 [0.1641, 0.2565]
+    splataudit_confidence    pooled 0.6509 [0.5888, 0.7549]   within 0.6554 [0.6270, 0.7412]
+    refine_view_weight       pooled 0.6890 [0.6648, 0.7134]   within 0.6775 [0.6514, 0.6918]
+[Meetingroom_gsdefault] band_2_5: tau_scan 0.553 m
+  [band_2_5] N = 1,975,566, pos = 1,859; strata used 5/5; 6,019 blocks of side 0.3864
+    isolation                pooled 0.9766 [0.9689, 0.9853]   within 0.9795 [0.9662, 0.9896]   !! >0.98
+    tidi_isolation_k16       pooled 0.9833 [0.9781, 0.9892]   within 0.9857 [0.9769, 0.9925]   !! >0.98
+    volume                   pooled 0.7578 [0.7269, 0.7965]   within 0.8180 [0.7959, 0.8440]
+    view_frac                pooled 0.2157 [0.1829, 0.2518]   within 0.2667 [0.2456, 0.2920]
+    splataudit_confidence    pooled 0.7925 [0.7818, 0.8038]   within 0.7698 [0.7564, 0.7831]
+    refine_view_weight       pooled 0.6143 [0.5875, 0.6413]   within 0.5521 [0.5281, 0.5718]
+[Meetingroom_gsdefault] band_5_inf: tau_scan 0.553 m
+  [band_5_inf] N = 1,973,787, pos = 80; strata used 0/5; 5,443 blocks of side 0.3864
+    isolation                pooled 1.0000 [1.0000, 1.0000]   within nan [nan, nan]   !! >0.98
+    tidi_isolation_k16       pooled 1.0000 [1.0000, 1.0000]   within nan [nan, nan]   !! >0.98
+    volume                   pooled 0.9951 [0.9925, 0.9978]   within nan [nan, nan]   !! >0.98
+    view_frac                pooled 0.9408 [0.9057, 0.9716]   within nan [nan, nan]
+    splataudit_confidence    pooled 0.8363 [0.8311, 0.8422]   within nan [nan, nan]
+    refine_view_weight       pooled 0.3491 [0.3010, 0.4067]   within nan [nan, nan]
+[Meetingroom_gsdefault] boundary: tau_scan 0.553 m
+  [boundary] N = 43,228, pos = 21,938; strata used 5/5; 4,815 blocks of side 0.3864
+    isolation                pooled 0.3776 [0.2692, 0.5849]   within 0.3349 [0.2477, 0.5092]
+    tidi_isolation_k16       pooled 0.3833 [0.2705, 0.5993]   within 0.3413 [0.2514, 0.5225]
+    volume                   pooled 0.4159 [0.3433, 0.4951]   within 0.4021 [0.3444, 0.4783]
+    view_frac                pooled 0.2304 [0.1811, 0.2904]   within 0.2962 [0.2478, 0.3651]
+    splataudit_confidence    pooled 0.4434 [0.3727, 0.5513]   within 0.4233 [0.3696, 0.5167]
+    refine_view_weight       pooled 0.6342 [0.6017, 0.6715]   within 0.6174 [0.5816, 0.6447]
+CHECKS_DONE Meetingroom_gsdefault

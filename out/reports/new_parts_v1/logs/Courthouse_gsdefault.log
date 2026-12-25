@@ -1,0 +1,253 @@
+[13:06:19] Courthouse_gsdefault prepare
+wrote configs/T1_Courthouse_gsdefault.yaml
+wrote configs/align_Courthouse_gsdefault.yaml
+PREPARED Courthouse_gsdefault: 1,061,304 Gaussians at step 30,000, cameras identical to the official run
+[13:06:20] Courthouse_gsdefault align
+Inria images: 1106   T&T log poses: 1106
+first/last Inria names: 000001.jpg / 001106.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 1106; scale Inria->scan = 9.265128
+  centre error: RMS 7.07142  median 0.84984  max 89.16178  (trajectory diagonal 135.412)
+  orientation error (deg): median 0.0985  max 179.8679
+
+  cameras with orientation error > 90 deg: 8  ['000292.jpg', '000293.jpg', '000294.jpg', '000402.jpg', '000795.jpg', '000796.jpg', '000880.jpg', '000881.jpg']
+
+[1 after exclusion] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 1098; scale Inria->scan = 9.512889
+  centre error: RMS 0.05370  median 0.03558  max 0.16443  (trajectory diagonal 135.412)
+  orientation error (deg): median 0.0964  max 0.2351
+
+loading laser scan data/tnt/courthouse/Courthouse.ply ...
+  scan points: 59,142,190 total, 59,140,796 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 298,469 of 495,357)
+  NN distance (m): p50 0.0469  p90 0.4789  p99 3.7096
+  within  1 x tau (0.025 m):  30.65%
+  within  2 x tau (0.050 m):  51.94%
+  within  5 x tau (0.125 m):  74.76%
+  within 10 x tau (0.250 m):  84.38%
+
+[2b] diagnostic rigid ICP (max corr 0.250 m, 50 iters) — NOT applied
+  rotation 0.0629 deg, shift at crop centre 0.0320 m
+  RMS over correspondences: 0.0765 -> 0.0742 m
+  NN distance after ICP (m): p50 0.0424  p90 0.4769  p99 3.7225
+
+wrote out/alignment/Courthouse_gsdefault_to_gt.txt
+[[ -7.96284   -1.452587  -4.997823  32.97368 ]
+ [  5.204187  -2.342367  -7.610836 -21.35477 ]
+ [ -0.068469  -9.104854   2.755359 -24.334546]
+ [  0.         0.         0.         1.      ]]
+[13:12:58] Courthouse_gsdefault label
+transform against the official run Courthouse: largest difference 0
+L1 tau 0.10921 x scale 9.512889 -> tau_scan 1.039 m; camera-centre RMS 0.05370 m, limit 0.10390 m
+  v1 rule, all 1106 cameras: RMS 7.07142 m, limit 0.10120 m -> FAIL
+  rule of 2026-12-20, 8 camera(s) with orientation error > 90 deg excluded: RMS 0.05370 m -> PASS; excluded ['000292.jpg', '000293.jpg', '000294.jpg', '000402.jpg', '000795.jpg', '000796.jpg', '000880.jpg', '000881.jpg']
+wrote configs/L2_Courthouse_gsdefault.yaml
+[13:13:00] Courthouse_gsdefault features
+loaded 1,061,304 Gaussians
+40 of 967 training views (978x545 px), 495,357 reference points
+computing 3D covariances...
+median reference spacing = 0.00546 scene units; tau = 20.0 x spacing = 0.10921
+
+wrote out/features/Courthouse_gsdefault.parquet  (1,061,304 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                      count      mean       std       min       25%       50%       75%       max
+gaussian_id       1.061e+06 5.307e+05 3.064e+05         0 2.653e+05 5.307e+05  7.96e+05 1.061e+06
+x                 1.061e+06   -0.8463      1.88    -13.91    -2.116   -0.8294    0.9458     13.79
+y                 1.061e+06    -0.415    0.7506    -13.03   -0.9023   -0.4809   -0.1221     4.278
+z                 1.061e+06    0.3969     1.766    -20.39   -0.6476   -0.1879      1.16     21.08
+opacity           1.061e+06    0.4647    0.4427 0.0008232   0.01783    0.2755    0.9962         1
+scale_max         1.061e+06    0.0185   0.03648 6.972e-05  0.007006   0.01258   0.02165     6.765
+scale_min         1.061e+06  0.002801   0.00755 2.384e-07 0.0005598  0.001248  0.002634     1.111
+volume            1.061e+06 3.862e-05  0.004964 3.236e-14 9.009e-09 4.231e-08 2.094e-07     3.119
+anisotropy        1.061e+06     47.26      6954         1     3.859     9.153     22.88 5.706e+06
+planarity         1.061e+06     0.388     0.284 0.0004152    0.1398    0.3172    0.6075         1
+sh_dc_norm        1.061e+06     1.691     1.044  0.003641     0.768     1.562     2.595     9.837
+knn_mean          1.061e+06   0.01603   0.03439 8.032e-05  0.005794  0.009646    0.0167     7.237
+knn_max           1.061e+06   0.02082   0.04687 0.0001167  0.007693   0.01257   0.02153      9.03
+isolation         1.061e+06     1.662     3.565  0.008327    0.6007         1     1.731     750.3
+view_count        1.061e+06     25.52     6.389         2        22        27        30        40
+view_frac         1.061e+06    0.6381    0.1597      0.05      0.55     0.675      0.75         1
+cov_sum           1.061e+06      5699 9.258e+04       0.1     26.18     310.6      1413 1.606e+07
+cov_max           1.061e+06      1684 1.839e+04   0.01144     4.189     45.59     263.8  5.33e+05
+radius_max_px     1.061e+06      31.5     75.72     1.644     10.04     18.59     33.62 1.253e+04
+contrib_ratio     1.061e+06     4.849     2.782         1       2.9      4.18     5.986     27.45
+dist_to_reference 1.061e+06    0.0215   0.03499 2.288e-05   0.00746   0.01375   0.02464     3.768
+unsupported       1.061e+06   0.01445    0.1193         0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 1,061,304
+  PASS  scale_min > 0        violations: 0 / 1,061,304
+  PASS  scale_max > 0        violations: 0 / 1,061,304
+  PASS  view_frac in [0,1]   violations: 0 / 1,061,304
+  PASS  all values finite    violations: 0 / 1,061,304
+
+notable but in range:
+           0 / 1,061,304  (0.00%)  view_count == 0 (seen by no sampled view)
+       7,356 / 1,061,304  (0.69%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+           7 / 1,061,304  (0.00%)  scale_min < 1e-6 scene units
+          55 / 1,061,304  (0.01%)  anisotropy > 1e4
+
+unsupported (weak floater label): 15,336 of 1,061,304 = 1.45%
+[13:13:11] Courthouse_gsdefault extra
+1,061,304 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Courthouse_gsdefault_extra.parquet (1,061,304 rows)
+                     count   mean    std       min    25%    50%    75%    max
+mean_depth       1.061e+06  4.235  1.088     2.656  3.554  3.929  4.639   24.3
+max_parallax_deg 1.061e+06  161.5  20.89     4.275  154.3  166.2  174.4    180
+angular_spread   1.061e+06 0.5307 0.1894 0.0006958 0.3902 0.5521 0.6684 0.9924
+contrib_F1       1.061e+06 0.2127 0.1582   0.03175 0.1084 0.1611 0.2569 0.9971
+contrib_F2       1.061e+06   1.92 0.5079         1  1.545  1.834  2.211  5.352
+sh_rest_ratio    1.061e+06      0      0         0      0      0      0      0
+unseen (NaN depth/spread/F1/F2): 0
+[13:13:41] Courthouse_gsdefault scan_label
+Gaussians N = 1,061,304; scan points inside crop = 59,140,796
+inside crop (labelled): 740,923 (69.81%); outside (label missing): 320,381
+tau = 1.039 m
+unsupported_scan = 1: 14,080 of 740,923 (1.90%)
+dist_to_scan_m, in crop: p5 0.0061  p25 0.0295  p50 0.0858  p75 0.2157  p95 0.6017  p99 1.4946
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    726654  12364
+1                       189   1716
+agreement 98.31%; of L2 positives, L1 also flags 12.19%; of L1 positives, L2 also flags 90.08%
+
+wrote out/features/Courthouse_gsdefault_L2_label.parquet  sha256 9c5c811d4a0b7bb8d95e12a75583a3e054eb1160e592dad9079f5ee3e06ea373
+laser positives: 14,080 of 740,923 in the scope; at least 100 needed
+[13:14:56] Courthouse_gsdefault protocol_v1
+[Courthouse_gsdefault] N = 1,061,304; L1 unsupported = 15,336 (1.45%)
+
+[T3] init points 495,357; median init spacing 0.0054605; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    169,073 (15.93%)  unsupported = 0 (0.00%)
+  far-init  N =    892,231 (84.07%)  unsupported = 15,336 (1.72%)
+
+scope: seen by >= 1 of 40 views = 1,061,304; excluded unseen = 0 (of which L1+ 0)
+
+[strata] 10 equal-count bins of mean camera depth; used 3 (min 1000 per class)
+ stratum  depth_lo  depth_hi      N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    2.6558    3.3297 106131    332 105799 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       2    3.3297    3.4827 106130    222 105908 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       3    3.4827    3.6102 106130    493 105637 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       4    3.6102    3.7558 106131    314 105817 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       5    3.7558    3.9292 106130    683 105447 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       6    3.9292    4.1504 106130    941 105189 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       7    4.1504    4.4297 106131    815 105316 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       8    4.4297    4.9629 106130   1689 104441  True         0.6134     0.6592     0.9209   0.3582            0.7053         0.5000      0.7217      0.3481
+       9    4.9629    5.3636 106130   1375 104755  True         0.7671     0.7147     0.8009   0.4122            0.5939         0.5000      0.8231      0.3616
+      10    5.3636   24.3023 106131   8472  97659  True         0.3454     0.7372     0.8390   0.4270            0.8331         0.5000      0.5439      0.3636
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos   n_neg  n_pos_far  n_far  suspicious
+   contrib_ratio        high      0.4443            0.5753        0.4291            3                 1       0.3454       0.7671  15336 1045968      15336 892231       False
+       view_frac         low      0.8007            0.7037        0.7969            3                 0       0.6592       0.7372  15336 1045968      15336 892231       False
+       isolation        high      0.9045            0.8536        0.8933            3                 0       0.8009       0.9209  15336 1045968      15336 892231       False
+         opacity         low      0.3705            0.3991        0.3725            3                 3       0.3582       0.4270  15336 1045968      15336 892231       False
+max_parallax_deg         low      0.7593            0.7108        0.7588            3                 0       0.5939       0.8331  15336 1045968      15336 892231       False
+   sh_rest_ratio        high      0.5000            0.5000        0.5000            3                 0       0.5000       0.5000  15336 1045968      15336 892231       False
+      contrib_F1        high      0.6757            0.6962        0.6593            3                 0       0.5439       0.8231  15336 1045968      15336 892231       False
+      contrib_F2        high      0.2059            0.3578        0.2265            3                 3       0.3481       0.3636  15336 1045968      15336 892231       False
+sh_rest_ratio removed: the gsplat export has no f_rest
+[13:15:00] Courthouse_gsdefault baselines
+[Courthouse_gsdefault] 1,061,304 Gaussians, 40 evidence views
+  splataudit pass 1: 25,528,970 edges, 85 s
+  splataudit pass 2: 86 s
+splataudit_confidence: 172 s; zero-confidence (d < 4) = 11.56%
+wrote out/features/Courthouse_gsdefault_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 1.061e+06  0.1531  0.1828  ...  0.09056   0.247 0.9779
+splataudit_n_cover    1.061e+06   24.05   42.89  ...       13      24    699
+splataudit_n_mutual   1.061e+06    7.17   21.51  ...        1       6    582
+refine_view_weight    1.061e+06  0.1679  0.2153  ...  0.07561  0.2527  1.791
+knn_mean_k4           1.061e+06 0.01287 0.02753  ... 0.007674  0.0135  6.932
+knn_mean_k16          1.061e+06 0.02029 0.04501  ...  0.01228 0.02098  7.803
+
+[6 rows x 8 columns]
+[13:17:54] Courthouse_gsdefault paper_v1
+[Courthouse_gsdefault] N = 1,061,304; unseen excluded = 0; median COLMAP spacing = 0.0054605
+  [L1] N = 1,061,304, pos = 15,336; strata used 3/10; 31,589 blocks of side 0.1092
+    view_frac                pooled 0.8007 [0.7908, 0.8106]   within 0.7037 [0.6787, 0.7243]
+    isolation                pooled 0.9045 [0.8865, 0.9217]   within 0.8536 [0.8253, 0.8792]
+    contrib_ratio            pooled 0.4443 [0.4254, 0.4658]   within 0.5753 [0.5560, 0.5948]
+    anisotropy               pooled 0.3963 [0.3822, 0.4076]   within 0.4002 [0.3827, 0.4179]
+    max_parallax_deg         pooled 0.7593 [0.7333, 0.7846]   within 0.7108 [0.6778, 0.7343]
+    opacity                  pooled 0.3705 [0.3542, 0.3891]   within 0.3991 [0.3734, 0.4249]
+    volume                   pooled 0.9360 [0.9310, 0.9410]   within 0.9106 [0.9029, 0.9193]
+    scale_max                pooled 0.9208 [0.9150, 0.9267]   within 0.8895 [0.8810, 0.8981]
+    splataudit_confidence    pooled 0.4741 [0.4559, 0.4899]   within 0.4275 [0.4034, 0.4501]
+    refine_view_weight       pooled 0.4390 [0.4242, 0.4529]   within 0.4374 [0.4168, 0.4616]
+    tidi_isolation_k16       pooled 0.9165 [0.8986, 0.9339]   within 0.8685 [0.8394, 0.8944]
+    mean_depth               pooled 0.8104 [0.7940, 0.8274]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 740,923, pos = 14,080; strata used 5/5; 11,397 blocks of side 0.1092
+    view_frac                pooled 0.4174 [0.3864, 0.4480]   within 0.3695 [0.3374, 0.3912]
+    isolation                pooled 0.9401 [0.9292, 0.9514]   within 0.9438 [0.9333, 0.9553]   !! >0.98
+    contrib_ratio            pooled 0.6084 [0.5908, 0.6272]   within 0.5986 [0.5828, 0.6158]
+    anisotropy               pooled 0.3029 [0.2916, 0.3146]   within 0.3087 [0.2990, 0.3180]
+    max_parallax_deg         pooled 0.4266 [0.3954, 0.4527]   within 0.4584 [0.4346, 0.4821]
+    opacity                  pooled 0.3616 [0.3519, 0.3718]   within 0.3575 [0.3471, 0.3681]
+    volume                   pooled 0.8693 [0.8471, 0.8905]   within 0.8817 [0.8669, 0.9016]
+    scale_max                pooled 0.7691 [0.7411, 0.7957]   within 0.7930 [0.7736, 0.8168]
+    splataudit_confidence    pooled 0.5105 [0.4958, 0.5236]   within 0.5002 [0.4860, 0.5130]
+    refine_view_weight       pooled 0.4530 [0.4370, 0.4653]   within 0.4660 [0.4528, 0.4760]
+    tidi_isolation_k16       pooled 0.9466 [0.9347, 0.9576]   within 0.9502 [0.9397, 0.9615]   !! >0.98
+    mean_depth               pooled 0.4410 [0.4127, 0.4658]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8466 [0.8204, 0.8714]   within 0.8632 [0.8424, 0.8847]
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/isolation, L2_raw/tidi_isolation_k16 -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.211
+            isolation         -0.211          1.000
+        contrib_ratio         -0.134          0.121
+           anisotropy          0.201         -0.348
+     max_parallax_deg         -0.357          0.033
+              opacity         -0.012          0.250
+               volume         -0.150          0.544
+            scale_max         -0.002          0.237
+splataudit_confidence         -0.005         -0.326
+   refine_view_weight         -0.212          0.207
+   tidi_isolation_k16         -0.224          0.991
+           mean_depth         -0.452          0.158
+    dist_to_reference         -0.136          0.523
+wrote out/reports/paper_v1/Courthouse_gsdefault_*.csv
+[13:19:53] Courthouse_gsdefault checks
+[Courthouse_gsdefault] scope N = 740,923; laser points 59,142,190; tau_scan 1.039 m = 0.1092 model units
+[Courthouse_gsdefault] scope N = 740,923; scan 59,142,190 points (59,140,796 in crop); tau_scan 1.039 m = 0.1092 model units; nearest-point check PASS
+[Courthouse_gsdefault] band_1_2: tau_scan 1.039 m
+  [band_1_2] N = 736,404, pos = 9,561; strata used 5/5; 8,920 blocks of side 0.1092
+    isolation                pooled 0.9252 [0.9040, 0.9435]   within 0.9335 [0.9119, 0.9534]   !! >0.98
+    tidi_isolation_k16       pooled 0.9314 [0.9102, 0.9502]   within 0.9389 [0.9175, 0.9591]   !! >0.98
+    volume                   pooled 0.8270 [0.7954, 0.8545]   within 0.8498 [0.8254, 0.8735]
+    view_frac                pooled 0.5381 [0.5027, 0.5714]   within 0.4795 [0.4472, 0.5078]
+    splataudit_confidence    pooled 0.5481 [0.5285, 0.5637]   within 0.5386 [0.5193, 0.5537]
+    refine_view_weight       pooled 0.4283 [0.4124, 0.4464]   within 0.4423 [0.4274, 0.4607]
+[Courthouse_gsdefault] band_2_5: tau_scan 1.039 m
+  [band_2_5] N = 730,449, pos = 3,606; strata used 5/5; 9,216 blocks of side 0.1092
+    isolation                pooled 0.9645 [0.9504, 0.9776]   within 0.9703 [0.9598, 0.9817]   !! >0.98
+    tidi_isolation_k16       pooled 0.9734 [0.9609, 0.9839]   within 0.9788 [0.9699, 0.9876]   !! >0.98
+    volume                   pooled 0.9512 [0.9436, 0.9585]   within 0.9555 [0.9488, 0.9617]   !! >0.98
+    view_frac                pooled 0.1912 [0.1691, 0.2216]   within 0.1774 [0.1556, 0.2049]
+    splataudit_confidence    pooled 0.4319 [0.4149, 0.4479]   within 0.4293 [0.4129, 0.4473]
+    refine_view_weight       pooled 0.4879 [0.4773, 0.5003]   within 0.4974 [0.4855, 0.5106]
+[Courthouse_gsdefault] band_5_inf: tau_scan 1.039 m
+  [band_5_inf] N = 727,756, pos = 913; strata used 4/5; 8,143 blocks of side 0.1092
+    isolation                pooled 0.9999 [0.9998, 0.9999]   within 0.9999 [0.9999, 1.0000]   !! >0.98
+    tidi_isolation_k16       pooled 0.9999 [0.9999, 1.0000]   within 1.0000 [1.0000, 1.0000]   !! >0.98
+    volume                   pooled 0.9891 [0.9847, 0.9932]   within 0.9893 [0.9836, 0.9938]   !! >0.98
+    view_frac                pooled 0.0474 [0.0386, 0.0585]   within 0.0409 [0.0295, 0.0536]
+    splataudit_confidence    pooled 0.4264 [0.4048, 0.4475]   within 0.4398 [0.4112, 0.4660]
+    refine_view_weight       pooled 0.5736 [0.5564, 0.5899]   within 0.5739 [0.5516, 0.5930]
+[Courthouse_gsdefault] boundary: tau_scan 1.039 m
+  [boundary] N = 43,700, pos = 9,561; strata used 5/5; 6,708 blocks of side 0.1092
+    isolation                pooled 0.6736 [0.6288, 0.7088]   within 0.7126 [0.6711, 0.7472]
+    tidi_isolation_k16       pooled 0.6834 [0.6370, 0.7202]   within 0.7247 [0.6817, 0.7616]
+    volume                   pooled 0.6091 [0.5726, 0.6395]   within 0.6343 [0.6044, 0.6633]
+    view_frac                pooled 0.4998 [0.4725, 0.5250]   within 0.4872 [0.4608, 0.5127]
+    splataudit_confidence    pooled 0.4955 [0.4825, 0.5104]   within 0.4922 [0.4795, 0.5049]
+    refine_view_weight       pooled 0.4914 [0.4746, 0.5064]   within 0.4945 [0.4804, 0.5085]
+CHECKS_DONE Courthouse_gsdefault
+PART_DONE Courthouse_gsdefault laser=1

@@ -1,0 +1,175 @@
+scenes
+     part                  name laser_label  n_gaussians  n_images  tau_scan_m  frame_check_median_m principal_point_offset_px  n_pos   n_neg  strata_used   psnr  ssim  lpips
+    sub40            Barn_sub40         yes       738493    40.000       0.630                   NaN                      None   2551  475449            5    NaN   NaN    NaN
+    sub40     Caterpillar_sub40         yes       830345    40.000       0.476                   NaN                      None   9305  283582            4    NaN   NaN    NaN
+    sub40      Courthouse_sub40         yes       696685    40.000       1.039                   NaN                      None  19543  413045            5    NaN   NaN    NaN
+    sub40        Ignatius_sub40         yes      2204694    40.000       0.417                   NaN                      None    169  142676            0    NaN   NaN    NaN
+    sub40     Meetingroom_sub40         yes       902396    40.000       0.553                   NaN                      None  31186  833853            5    NaN   NaN    NaN
+    eth3d       eth3d_courtyard         yes      3632414    38.000       1.206                 0.014           [2.793, -0.312]  97979 3465064            5 20.582 0.689  0.261
+    eth3d   eth3d_delivery_area         yes      2430787    44.000       0.978                 0.012           [2.084, -0.539] 132826 2265324            5 18.836 0.799  0.297
+    eth3d         eth3d_electro         yes      2297651    45.000       1.549                 0.154            [3.405, -0.76] 611305 1644725            5 16.673 0.719  0.360
+    eth3d          eth3d_facade         yes      5262984    76.000       1.353                 0.032           [2.154, -0.843] 826167 4000383            5 20.750 0.735  0.210
+    eth3d          eth3d_kicker         yes       969135    31.000       0.379                 0.007           [2.488, -0.225]   9756  918796            5 23.487 0.792  0.303
+    eth3d          eth3d_meadow         yes      1988380    15.000       1.853                 0.022           [2.724, -0.258] 125619 1808799            4 14.973 0.404  0.456
+    eth3d          eth3d_office         yes       503440    26.000       0.371                 0.004           [2.621, -0.945] 193126  286653            4 17.075 0.773  0.338
+    eth3d           eth3d_pipes         yes       467337    14.000       0.389                 0.006           [1.445, -2.001]  74027  371014            5 13.387 0.652  0.439
+    eth3d      eth3d_playground         yes      3414598    38.000       1.000                 0.015            [1.105, 1.599] 303100 3007109            5 15.713 0.516  0.398
+    eth3d          eth3d_relief         yes       956859    31.000       0.297                 0.003           [2.354, -1.305]  86630  853634            5 26.468 0.846  0.246
+    eth3d        eth3d_relief_2         yes       833081    31.000       0.377                 0.003            [2.35, -0.782]  63812  761194            5 27.765 0.897  0.200
+    eth3d         eth3d_terrace         yes      1135538    23.000       1.328                 0.015           [1.853, -1.256]  46848 1080933            5 21.180 0.802  0.238
+    eth3d        eth3d_terrains         yes      1244408    42.000       0.182                 0.002           [1.647, -1.856] 116371 1110020            5 23.124 0.851  0.261
+gsdefault        Barn_gsdefault         yes      1475866       NaN       0.630                   NaN                      None   1929  878236            3 28.708 0.882  0.133
+gsdefault Caterpillar_gsdefault         yes      1967440       NaN       0.476                   NaN                      None  30052  599572            5 23.639 0.823  0.150
+gsdefault  Courthouse_gsdefault         yes      1061304       NaN       1.039                   NaN                      None  14080  726843            5 21.063 0.761  0.305
+gsdefault    Ignatius_gsdefault         yes      4474686       NaN       0.417                   NaN                      None   4638  288801            3 22.275 0.823  0.121
+gsdefault Meetingroom_gsdefault         yes      2039258       NaN       0.553                   NaN                      None  23877 1973707            5 24.834 0.871  0.141
+gsdefault       Truck_gsdefault         yes      3510853       NaN       0.290                   NaN                      None   4424  737324            5 25.420 0.884  0.086
+   gsmcmc           Barn_gsmcmc         yes      1000000       NaN       0.630                   NaN                      None   3353  449570            5 29.416 0.897  0.114
+   gsmcmc    Caterpillar_gsmcmc         yes      1000000       NaN       0.476                   NaN                      None  26825  309386            5 24.436 0.840  0.146
+   gsmcmc     Courthouse_gsmcmc         yes      1000000       NaN       1.039                   NaN                      None  31112  682359            5 23.189 0.815  0.214
+   gsmcmc       Ignatius_gsmcmc         yes      1000000       NaN       0.417                   NaN                      None    208  155049            1 23.158 0.832  0.140
+   gsmcmc    Meetingroom_gsmcmc         yes      1000000       NaN       0.553                   NaN                      None   3732  898275            5 26.747 0.903  0.112
+   gsmcmc          Truck_gsmcmc         yes      1000000       NaN       0.290                   NaN                      None   2340  498147            5 26.307 0.897  0.079
+
+within-depth AUC against L2_raw
+signal                           anisotropy  contrib_ratio  dist_to_reference  isolation  max_parallax_deg  mean_depth  opacity  refine_view_weight  scale_max  splataudit_confidence  tidi_isolation_k16  view_frac  volume
+part      name                                                                                                                                                                                                              
+eth3d     eth3d_courtyard             0.405          0.389              0.956      0.623             0.694         NaN    0.532               0.553      0.597                  0.462               0.641      0.813   0.634
+          eth3d_delivery_area         0.465          0.535              0.936      0.717             0.593         NaN    0.497               0.446      0.584                  0.565               0.733      0.643   0.577
+          eth3d_electro               0.504          0.365              0.834      0.476             0.578         NaN    0.548               0.530      0.460                  0.517               0.483      0.713   0.456
+          eth3d_facade                0.319          0.186              0.935      0.603             0.833         NaN    0.522               0.636      0.429                  0.486               0.637      0.892   0.593
+          eth3d_kicker                0.360          0.621              0.916      0.785             0.426         NaN    0.464               0.504      0.698                  0.542               0.808      0.715   0.734
+          eth3d_meadow                0.555          0.583              0.628      0.525             0.544         NaN    0.545               0.499      0.593                  0.487               0.526      0.506   0.537
+          eth3d_office                0.569          0.507              0.797      0.645             0.564         NaN    0.451               0.409      0.534                  0.570               0.655      0.580   0.451
+          eth3d_pipes                 0.449          0.702              0.815      0.697             0.408         NaN    0.504               0.466      0.589                  0.515               0.707      0.610   0.622
+          eth3d_playground            0.413          0.538              0.900      0.683             0.570         NaN    0.498               0.458      0.571                  0.501               0.701      0.680   0.623
+          eth3d_relief                0.341          0.393              0.955      0.775             0.736         NaN    0.563               0.512      0.639                  0.489               0.795      0.771   0.702
+          eth3d_relief_2              0.294          0.481              0.962      0.877             0.608         NaN    0.568               0.566      0.714                  0.517               0.895      0.627   0.787
+          eth3d_terrace               0.580          0.738              0.949      0.710             0.416         NaN    0.520               0.514      0.627                  0.519               0.722      0.401   0.586
+          eth3d_terrains              0.368          0.431              0.937      0.763             0.656         NaN    0.540               0.590      0.663                  0.490               0.782      0.751   0.727
+gsdefault Barn_gsdefault              0.635          0.425              0.971      0.968             0.749         NaN    0.310               0.506      0.910                  0.656               0.986      0.526   0.741
+          Caterpillar_gsdefault       0.458          0.402              0.622      0.758             0.922         NaN    0.402               0.454      0.478                  0.654               0.772      0.530   0.539
+          Courthouse_gsdefault        0.309          0.599              0.863      0.944             0.458         NaN    0.357               0.466      0.793                  0.500               0.950      0.369   0.882
+          Ignatius_gsdefault          0.333          0.035              1.000      0.520             1.000         NaN    0.452               0.365      0.879                  0.212               0.539      0.991   0.901
+          Meetingroom_gsdefault       0.534          0.865              0.930      0.711             0.182         NaN    0.655               0.669      0.691                  0.665               0.713      0.204   0.702
+          Truck_gsdefault             0.547          0.534              0.949      0.841             0.685         NaN    0.424               0.521      0.844                  0.563               0.857      0.524   0.755
+gsmcmc    Barn_gsmcmc                 0.470          0.694              0.987      0.993             0.713         NaN    0.468               0.466      0.971                  0.426               0.997      0.292   0.920
+          Caterpillar_gsmcmc          0.417          0.383              0.637      0.656             0.892         NaN    0.440               0.478      0.478                  0.525               0.677      0.581   0.555
+          Courthouse_gsmcmc           0.509          0.613              0.892      0.903             0.461         NaN    0.478               0.513      0.822                  0.521               0.923      0.346   0.779
+          Ignatius_gsmcmc             0.439          0.666              1.000      0.972             0.999         NaN    0.296               0.309      0.996                  0.338               0.994      0.576   0.976
+          Meetingroom_gsmcmc          0.600          0.618              0.985      0.979             0.763         NaN    0.458               0.465      0.956                  0.631               0.990      0.489   0.802
+          Truck_gsmcmc                0.530          0.563              0.937      0.876             0.619         NaN    0.403               0.432      0.817                  0.479               0.900      0.573   0.763
+sub40     Barn_sub40                  0.735          0.444              0.995      0.992             0.862         NaN    0.599               0.639      0.793                  0.609               0.994      0.592   0.535
+          Caterpillar_sub40           0.628          0.528              0.771      0.865             0.945         NaN    0.420               0.484      0.661                  0.577               0.877      0.492   0.533
+          Courthouse_sub40            0.488          0.522              0.957      0.813             0.392         NaN    0.405               0.440      0.681                  0.571               0.833      0.636   0.685
+          Meetingroom_sub40           0.552          0.625              0.964      0.771             0.461         NaN    0.592               0.595      0.614                  0.589               0.790      0.490   0.554
+
+pairs
+     part                  name         a                     b  delta  ci_lo  ci_hi       verdict  counted
+    sub40            Barn_sub40 isolation splataudit_confidence  0.383  0.371  0.397     a beats b     True
+    sub40            Barn_sub40 isolation    refine_view_weight  0.353  0.326  0.387     a beats b     True
+    sub40     Caterpillar_sub40 isolation splataudit_confidence  0.289  0.256  0.348     a beats b     True
+    sub40     Caterpillar_sub40 isolation    refine_view_weight  0.382  0.337  0.428     a beats b     True
+    sub40      Courthouse_sub40 isolation splataudit_confidence  0.242  0.225  0.261     a beats b     True
+    sub40      Courthouse_sub40 isolation    refine_view_weight  0.373  0.344  0.405     a beats b     True
+    sub40        Ignatius_sub40 isolation splataudit_confidence    NaN    NaN    NaN  not testable     True
+    sub40        Ignatius_sub40 isolation    refine_view_weight    NaN    NaN    NaN  not testable     True
+    sub40     Meetingroom_sub40 isolation splataudit_confidence  0.183  0.140  0.233     a beats b     True
+    sub40     Meetingroom_sub40 isolation    refine_view_weight  0.176  0.106  0.270     a beats b     True
+    eth3d       eth3d_courtyard isolation splataudit_confidence  0.161  0.129  0.204     a beats b     True
+    eth3d       eth3d_courtyard isolation    refine_view_weight  0.071  0.022  0.135     a beats b     True
+    eth3d   eth3d_delivery_area isolation splataudit_confidence  0.151  0.119  0.197     a beats b     True
+    eth3d   eth3d_delivery_area isolation    refine_view_weight  0.270  0.204  0.334     a beats b     True
+    eth3d         eth3d_electro isolation splataudit_confidence -0.041 -0.081  0.024 no difference     True
+    eth3d         eth3d_electro isolation    refine_view_weight -0.054 -0.116  0.047 no difference     True
+    eth3d          eth3d_facade isolation splataudit_confidence  0.117  0.097  0.140     a beats b     True
+    eth3d          eth3d_facade isolation    refine_view_weight -0.033 -0.058 -0.008     b beats a     True
+    eth3d          eth3d_kicker isolation splataudit_confidence  0.243  0.206  0.298     a beats b     True
+    eth3d          eth3d_kicker isolation    refine_view_weight  0.281  0.218  0.352     a beats b     True
+    eth3d          eth3d_meadow isolation splataudit_confidence  0.037 -0.037  0.145 no difference     True
+    eth3d          eth3d_meadow isolation    refine_view_weight  0.025 -0.041  0.122 no difference     True
+    eth3d          eth3d_office isolation splataudit_confidence  0.074  0.041  0.127     a beats b     True
+    eth3d          eth3d_office isolation    refine_view_weight  0.236  0.155  0.318     a beats b     True
+    eth3d           eth3d_pipes isolation splataudit_confidence  0.182  0.146  0.226     a beats b     True
+    eth3d           eth3d_pipes isolation    refine_view_weight  0.232  0.188  0.284     a beats b     True
+    eth3d      eth3d_playground isolation splataudit_confidence  0.182  0.152  0.215     a beats b     True
+    eth3d      eth3d_playground isolation    refine_view_weight  0.224  0.188  0.269     a beats b     True
+    eth3d          eth3d_relief isolation splataudit_confidence  0.286  0.253  0.315     a beats b     True
+    eth3d          eth3d_relief isolation    refine_view_weight  0.263  0.214  0.310     a beats b     True
+    eth3d        eth3d_relief_2 isolation splataudit_confidence  0.359  0.338  0.379     a beats b     True
+    eth3d        eth3d_relief_2 isolation    refine_view_weight  0.311  0.273  0.340     a beats b     True
+    eth3d         eth3d_terrace isolation splataudit_confidence  0.191  0.148  0.267     a beats b     True
+    eth3d         eth3d_terrace isolation    refine_view_weight  0.196  0.145  0.270     a beats b     True
+    eth3d        eth3d_terrains isolation splataudit_confidence  0.273  0.255  0.294     a beats b     True
+    eth3d        eth3d_terrains isolation    refine_view_weight  0.173  0.143  0.207     a beats b     True
+gsdefault        Barn_gsdefault isolation splataudit_confidence  0.312  0.280  0.342     a beats b     True
+gsdefault        Barn_gsdefault isolation    refine_view_weight  0.462  0.429  0.495     a beats b     True
+gsdefault Caterpillar_gsdefault isolation splataudit_confidence  0.104  0.072  0.142     a beats b     True
+gsdefault Caterpillar_gsdefault isolation    refine_view_weight  0.304  0.245  0.356     a beats b     True
+gsdefault  Courthouse_gsdefault isolation splataudit_confidence  0.444  0.430  0.461     a beats b     True
+gsdefault  Courthouse_gsdefault isolation    refine_view_weight  0.478  0.463  0.494     a beats b     True
+gsdefault    Ignatius_gsdefault isolation splataudit_confidence  0.308  0.247  0.447     a beats b     True
+gsdefault    Ignatius_gsdefault isolation    refine_view_weight  0.154  0.049  0.558     a beats b     True
+gsdefault Meetingroom_gsdefault isolation splataudit_confidence  0.047 -0.009  0.189 no difference     True
+gsdefault Meetingroom_gsdefault isolation    refine_view_weight  0.042 -0.040  0.288 no difference     True
+gsdefault       Truck_gsdefault isolation splataudit_confidence  0.278  0.240  0.329     a beats b    False
+gsdefault       Truck_gsdefault isolation    refine_view_weight  0.320  0.254  0.407     a beats b    False
+   gsmcmc           Barn_gsmcmc isolation splataudit_confidence  0.566  0.538  0.596     a beats b     True
+   gsmcmc           Barn_gsmcmc isolation    refine_view_weight  0.527  0.506  0.550     a beats b     True
+   gsmcmc    Caterpillar_gsmcmc isolation splataudit_confidence  0.131  0.096  0.192     a beats b     True
+   gsmcmc    Caterpillar_gsmcmc isolation    refine_view_weight  0.178  0.152  0.245     a beats b     True
+   gsmcmc     Courthouse_gsmcmc isolation splataudit_confidence  0.382  0.363  0.399     a beats b     True
+   gsmcmc     Courthouse_gsmcmc isolation    refine_view_weight  0.390  0.375  0.404     a beats b     True
+   gsmcmc       Ignatius_gsmcmc isolation splataudit_confidence  0.634  0.534  0.695     a beats b     True
+   gsmcmc       Ignatius_gsmcmc isolation    refine_view_weight  0.663  0.550  0.731     a beats b     True
+   gsmcmc    Meetingroom_gsmcmc isolation splataudit_confidence  0.348  0.331  0.368     a beats b     True
+   gsmcmc    Meetingroom_gsmcmc isolation    refine_view_weight  0.514  0.494  0.533     a beats b     True
+   gsmcmc          Truck_gsmcmc isolation splataudit_confidence  0.397  0.351  0.455     a beats b    False
+   gsmcmc          Truck_gsmcmc isolation    refine_view_weight  0.444  0.401  0.501     a beats b    False
+
+change against the full / official model
+signal                           anisotropy  contrib_ratio  isolation  max_parallax_deg  opacity  refine_view_weight  scale_max  splataudit_confidence  tidi_isolation_k16  view_frac  volume
+part      name                                                                                                                                                                               
+gsdefault Barn_gsdefault              0.183         -0.090     -0.032            -0.011   -0.228              -0.092     -0.059                  0.057              -0.013      0.068  -0.190
+          Caterpillar_gsdefault       0.034         -0.009     -0.017            -0.012    0.014               0.005     -0.009                  0.004              -0.017      0.095  -0.027
+          Courthouse_gsdefault        0.067         -0.056     -0.030            -0.027   -0.043              -0.016     -0.088                  0.038              -0.029      0.117  -0.064
+          Ignatius_gsdefault         -0.186         -0.013     -0.238             0.007   -0.209              -0.215      0.040                 -0.197              -0.260      0.009   0.102
+          Meetingroom_gsdefault      -0.078          0.033     -0.255            -0.143    0.054               0.054     -0.131                 -0.082              -0.261     -0.029  -0.014
+          Truck_gsdefault             0.033          0.098      0.002            -0.016   -0.118              -0.066      0.025                  0.007              -0.000     -0.111  -0.000
+gsmcmc    Barn_gsmcmc                 0.018          0.179     -0.006            -0.047   -0.070              -0.132      0.003                 -0.173              -0.002     -0.166  -0.011
+          Caterpillar_gsmcmc         -0.008         -0.028     -0.119            -0.042    0.052               0.029     -0.009                 -0.125              -0.112      0.146  -0.010
+          Courthouse_gsmcmc           0.267         -0.041     -0.071            -0.024    0.078               0.031     -0.059                  0.059              -0.056      0.094  -0.167
+          Ignatius_gsmcmc            -0.079          0.619      0.215             0.006   -0.366              -0.271      0.156                 -0.070               0.195     -0.406   0.177
+          Meetingroom_gsmcmc         -0.012         -0.214      0.012             0.438   -0.143              -0.150      0.134                 -0.116               0.016      0.255   0.087
+          Truck_gsmcmc                0.016          0.127      0.038            -0.083   -0.138              -0.155     -0.002                 -0.077               0.042     -0.063   0.008
+sub40     Barn_sub40                  0.283         -0.072     -0.007             0.102    0.061               0.041     -0.176                  0.010              -0.006      0.133  -0.396
+          Caterpillar_sub40           0.204          0.118      0.090             0.011    0.032               0.035      0.174                 -0.074               0.088      0.057  -0.032
+          Courthouse_sub40            0.246         -0.132     -0.161            -0.094    0.004              -0.042     -0.200                  0.109              -0.147      0.383  -0.261
+          Meetingroom_sub40          -0.060         -0.207     -0.195             0.136   -0.009              -0.020     -0.208                 -0.158              -0.184      0.256  -0.161
+
+AUC above 0.98 (shared-input check before reporting): Barn_sub40/isolation, Barn_sub40/tidi_isolation_k16, Barn_sub40/dist_to_reference, Caterpillar_sub40/max_parallax_deg, Courthouse_sub40/dist_to_reference, Ignatius_sub40/dist_to_reference, Meetingroom_sub40/dist_to_reference, eth3d_electro/dist_to_reference, eth3d_facade/dist_to_reference, eth3d_pipes/dist_to_reference, eth3d_relief/dist_to_reference, eth3d_relief_2/tidi_isolation_k16, eth3d_relief_2/dist_to_reference, eth3d_terrace/dist_to_reference, Barn_gsdefault/isolation, Barn_gsdefault/max_parallax_deg, Barn_gsdefault/scale_max, Barn_gsdefault/tidi_isolation_k16, Barn_gsdefault/dist_to_reference, Caterpillar_gsdefault/max_parallax_deg, Courthouse_gsdefault/isolation, Courthouse_gsdefault/tidi_isolation_k16, Ignatius_gsdefault/view_frac, Ignatius_gsdefault/max_parallax_deg, Ignatius_gsdefault/mean_depth, Ignatius_gsdefault/dist_to_reference, Meetingroom_gsdefault/isolation, Meetingroom_gsdefault/tidi_isolation_k16, Meetingroom_gsdefault/dist_to_reference, Truck_gsdefault/view_frac, Truck_gsdefault/isolation, Truck_gsdefault/max_parallax_deg, Truck_gsdefault/tidi_isolation_k16, Truck_gsdefault/dist_to_reference, Barn_gsmcmc/isolation, Barn_gsmcmc/scale_max, Barn_gsmcmc/tidi_isolation_k16, Barn_gsmcmc/dist_to_reference, Ignatius_gsmcmc/isolation, Ignatius_gsmcmc/max_parallax_deg, Ignatius_gsmcmc/scale_max, Ignatius_gsmcmc/tidi_isolation_k16, Ignatius_gsmcmc/dist_to_reference, Meetingroom_gsmcmc/isolation, Meetingroom_gsmcmc/scale_max, Meetingroom_gsmcmc/tidi_isolation_k16, Meetingroom_gsmcmc/dist_to_reference, Truck_gsmcmc/max_parallax_deg, Truck_gsmcmc/tidi_isolation_k16, Truck_gsmcmc/dist_to_reference
+
+predictions (Truck beside, never counted)
+     part                                statement  holds_on  testable verdict                                  fails_on   not_testable
+    sub40                       P1 isolation > 0.5         4         4   holds                                           Ignatius_sub40
+    sub40              P1 tidi_isolation_k16 > 0.5         4         4   holds                                           Ignatius_sub40
+    sub40                          P1 volume > 0.5         4         4   holds                                           Ignatius_sub40
+    sub40 P2 isolation beats splataudit_confidence         4         4   holds                                           Ignatius_sub40
+    sub40    P2 isolation beats refine_view_weight         4         4   holds                                           Ignatius_sub40
+    eth3d                       P1 isolation > 0.5        12        13   fails                             eth3d_electro               
+    eth3d              P1 tidi_isolation_k16 > 0.5        12        13   fails                             eth3d_electro               
+    eth3d                          P1 volume > 0.5        11        13   fails               eth3d_electro, eth3d_office               
+    eth3d P2 isolation beats splataudit_confidence        11        13   fails               eth3d_electro, eth3d_meadow               
+    eth3d    P2 isolation beats refine_view_weight        10        13   fails eth3d_electro, eth3d_facade, eth3d_meadow               
+gsdefault                       P1 isolation > 0.5         5         5   holds                                                         
+gsdefault              P1 tidi_isolation_k16 > 0.5         5         5   holds                                                         
+gsdefault                          P1 volume > 0.5         5         5   holds                                                         
+gsdefault P2 isolation beats splataudit_confidence         4         5   fails                     Meetingroom_gsdefault               
+gsdefault    P2 isolation beats refine_view_weight         4         5   fails                     Meetingroom_gsdefault               
+   gsmcmc                       P1 isolation > 0.5         5         5   holds                                                         
+   gsmcmc              P1 tidi_isolation_k16 > 0.5         5         5   holds                                                         
+   gsmcmc                          P1 volume > 0.5         5         5   holds                                                         
+   gsmcmc P2 isolation beats splataudit_confidence         5         5   holds                                                         
+   gsmcmc    P2 isolation beats refine_view_weight         5         5   holds                                                         
+
+SUMMARY_DONE 30 of 30 runs

@@ -1,0 +1,14 @@
+scene,signal,rho_view_frac,rho_isolation
+Caterpillar_gsdefault,view_frac,1.0,-0.5490887523754422
+Caterpillar_gsdefault,isolation,-0.5490887523754422,1.0
+Caterpillar_gsdefault,contrib_ratio,0.7648081016167967,-0.3797661460854428
+Caterpillar_gsdefault,anisotropy,0.14028233663933018,-0.11583424357548866
+Caterpillar_gsdefault,max_parallax_deg,0.9158307454908275,-0.6329551761155044
+Caterpillar_gsdefault,opacity,-0.06261162922869695,0.3821248383577929
+Caterpillar_gsdefault,volume,-0.5042952208167514,0.5617886433511423
+Caterpillar_gsdefault,scale_max,-0.5104810831237755,0.5752150351288735
+Caterpillar_gsdefault,splataudit_confidence,-0.014415749782819424,-0.4122923208186443
+Caterpillar_gsdefault,refine_view_weight,0.2653546750609676,0.03641125994619598
+Caterpillar_gsdefault,tidi_isolation_k16,-0.6012266827971796,0.984689477985678
+Caterpillar_gsdefault,mean_depth,-0.9161701849935724,0.6308219987839633
+Caterpillar_gsdefault,dist_to_reference,-0.7590570520124763,0.6775816404651942

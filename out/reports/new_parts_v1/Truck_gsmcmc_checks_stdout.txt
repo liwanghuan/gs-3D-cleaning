@@ -1,0 +1,35 @@
+[Truck_gsmcmc] scope N = 500,487; laser points 8,071,886; tau_scan 0.29 m = 0.2264 model units
+[Truck_gsmcmc] scope N = 500,487; scan 8,071,886 points (7,143,563 in crop); tau_scan 0.29 m = 0.2264 model units; nearest-point check PASS
+[Truck_gsmcmc] band_1_2: tau_scan 0.29 m
+  [band_1_2] N = 499,867, pos = 1,720; strata used 4/5; 1,561 blocks of side 0.2261
+    isolation                pooled 0.9093 [0.8671, 0.9515]   within 0.9270 [0.9021, 0.9568]
+    tidi_isolation_k16       pooled 0.9309 [0.8912, 0.9677]   within 0.9456 [0.9225, 0.9695]   !! >0.98
+    volume                   pooled 0.7542 [0.6770, 0.8263]   within 0.7795 [0.7343, 0.8295]
+    view_frac                pooled 0.4479 [0.3864, 0.4994]   within 0.5558 [0.4887, 0.6105]
+    splataudit_confidence    pooled 0.4848 [0.4475, 0.5309]   within 0.4832 [0.4515, 0.5248]
+    refine_view_weight       pooled 0.4187 [0.3900, 0.4460]   within 0.3924 [0.3668, 0.4217]
+[Truck_gsmcmc] band_2_5: tau_scan 0.29 m
+  [band_2_5] N = 498,362, pos = 215; strata used 1/5; 1,530 blocks of side 0.2261
+    isolation                pooled 0.5424 [0.4265, 0.8917]   within 0.4696 [0.3583, 0.8137]
+    tidi_isolation_k16       pooled 0.5660 [0.4606, 0.9055]   within 0.5066 [0.4035, 0.8342]
+    volume                   pooled 0.7152 [0.6627, 0.8315]   within 0.6910 [0.6133, 0.7947]
+    view_frac                pooled 0.8479 [0.5436, 0.9231]   within 0.9413 [0.6890, 0.9784]
+    splataudit_confidence    pooled 0.3860 [0.3148, 0.5842]   within 0.3442 [0.2721, 0.6151]
+    refine_view_weight       pooled 0.5678 [0.4673, 0.6506]   within 0.6759 [0.5692, 0.7588]
+[Truck_gsmcmc] band_5_inf: tau_scan 0.29 m
+  [band_5_inf] N = 498,552, pos = 405; strata used 2/5; 1,552 blocks of side 0.2261
+    isolation                pooled 0.8063 [0.7240, 0.9159]   within 0.8334 [0.7823, 0.9164]
+    tidi_isolation_k16       pooled 0.8468 [0.7650, 0.9446]   within 0.8851 [0.8511, 0.9534]
+    volume                   pooled 0.7397 [0.6389, 0.8616]   within 0.8135 [0.7724, 0.8740]
+    view_frac                pooled 0.6966 [0.4577, 0.8885]   within 0.4013 [0.2938, 0.4764]
+    splataudit_confidence    pooled 0.4817 [0.4472, 0.5312]   within 0.4731 [0.4303, 0.5101]
+    refine_view_weight       pooled 0.3958 [0.3036, 0.4786]   within 0.4009 [0.3451, 0.4666]
+[Truck_gsmcmc] boundary: tau_scan 0.29 m
+  [boundary] N = 9,523, pos = 1,720; strata used 5/5; 868 blocks of side 0.2261
+    isolation                pooled 0.5664 [0.4850, 0.6387]   within 0.6036 [0.5560, 0.6628]
+    tidi_isolation_k16       pooled 0.5936 [0.5072, 0.6739]   within 0.6363 [0.5772, 0.6980]
+    volume                   pooled 0.5065 [0.4405, 0.5794]   within 0.5356 [0.4913, 0.5947]
+    view_frac                pooled 0.5364 [0.4751, 0.5912]   within 0.5582 [0.4963, 0.6060]
+    splataudit_confidence    pooled 0.5093 [0.4675, 0.5489]   within 0.5036 [0.4644, 0.5378]
+    refine_view_weight       pooled 0.4578 [0.4283, 0.4853]   within 0.4612 [0.4308, 0.4935]
+CHECKS_DONE Truck_gsmcmc

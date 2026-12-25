@@ -1,0 +1,16 @@
+{
+ "name": "Truck_gsmcmc",
+ "heldout_30000": {
+  "psnr": 26.307174682617188,
+  "ssim": 0.8967933654785156,
+  "lpips": 0.07915869355201721
+ },
+ "part": "gsmcmc",
+ "scene": "Truck",
+ "n_gaussians": 1000000,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.29,
+ "laser_positives": 2340,
+ "laser_scope": 500487
+}

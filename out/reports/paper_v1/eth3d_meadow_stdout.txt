@@ -1,0 +1,45 @@
+[eth3d_meadow] N = 1,988,380; unseen excluded = 3,052; median COLMAP spacing = 0.092648
+  [L1] N = 1,985,328, pos = 1,173,523; strata used 10/10; 3,193 blocks of side 1.853
+    view_frac                pooled 0.8401 [0.7570, 0.9076]   within 0.8287 [0.7737, 0.8766]
+    isolation                pooled 0.3339 [0.2662, 0.4005]   within 0.3327 [0.3009, 0.3594]
+    contrib_ratio            pooled 0.2212 [0.1668, 0.2888]   within 0.2455 [0.1954, 0.2878]
+    anisotropy               pooled 0.3555 [0.3231, 0.3899]   within 0.3650 [0.3341, 0.3970]
+    max_parallax_deg         pooled 0.8086 [0.7371, 0.8678]   within 0.7953 [0.7382, 0.8455]
+    opacity                  pooled 0.5834 [0.5626, 0.6033]   within 0.5772 [0.5586, 0.5949]
+    volume                   pooled 0.5472 [0.5081, 0.5842]   within 0.5569 [0.5223, 0.5875]
+    scale_max                pooled 0.3808 [0.3104, 0.4440]   within 0.3926 [0.3508, 0.4216]
+    splataudit_confidence    pooled 0.4602 [0.4500, 0.4690]   within 0.4621 [0.4509, 0.4714]
+    refine_view_weight       pooled 0.5108 [0.4554, 0.5651]   within 0.5326 [0.4938, 0.5644]
+    tidi_isolation_k16       pooled 0.3377 [0.2662, 0.4083]   within 0.3322 [0.2985, 0.3597]
+    mean_depth               pooled 0.4438 [0.3197, 0.5466]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 1,934,418, pos = 125,619; strata used 4/5; 2,568 blocks of side 1.853
+    view_frac                pooled 0.5236 [0.4584, 0.5878]   within 0.5060 [0.4354, 0.5965]
+    isolation                pooled 0.6362 [0.5782, 0.7006]   within 0.5245 [0.4583, 0.6282]
+    contrib_ratio            pooled 0.4896 [0.3945, 0.5673]   within 0.5832 [0.4255, 0.6518]
+    anisotropy               pooled 0.5096 [0.4455, 0.5710]   within 0.5549 [0.4442, 0.6158]
+    max_parallax_deg         pooled 0.5914 [0.5219, 0.6789]   within 0.5442 [0.4747, 0.6537]
+    opacity                  pooled 0.4911 [0.4679, 0.5124]   within 0.5449 [0.5216, 0.5742]
+    volume                   pooled 0.6241 [0.5723, 0.6718]   within 0.5370 [0.4840, 0.6439]
+    scale_max                pooled 0.6378 [0.5966, 0.6780]   within 0.5930 [0.5453, 0.6519]
+    splataudit_confidence    pooled 0.4822 [0.4606, 0.5031]   within 0.4873 [0.4506, 0.5069]
+    refine_view_weight       pooled 0.5661 [0.5208, 0.6066]   within 0.4991 [0.4514, 0.5527]
+    tidi_isolation_k16       pooled 0.6599 [0.5983, 0.7291]   within 0.5259 [0.4544, 0.6376]
+    mean_depth               pooled 0.8843 [0.8468, 0.9211]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8011 [0.7389, 0.8609]   within 0.6282 [0.5169, 0.7430]
+  L2_raw: first result of this scene, no earlier value to reproduce
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000          0.521
+            isolation          0.521          1.000
+        contrib_ratio          0.859          0.484
+           anisotropy          0.405          0.221
+     max_parallax_deg          0.864          0.361
+              opacity          0.214          0.300
+               volume         -0.085          0.189
+            scale_max          0.394          0.484
+splataudit_confidence         -0.238         -0.302
+   refine_view_weight         -0.047          0.025
+   tidi_isolation_k16          0.527          0.985
+           mean_depth          0.417          0.509
+    dist_to_reference         -0.676         -0.283
+wrote out/reports/paper_v1/eth3d_meadow_*.csv

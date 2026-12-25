@@ -1,0 +1,46 @@
+[Barn_sub40] N = 738,493; unseen excluded = 28; median COLMAP spacing = 0.013694
+  [L1] N = 738,465, pos = 70,739; strata used 3/10; 20,296 blocks of side 0.2739
+    view_frac                pooled 0.8850 [0.8704, 0.8961]   within 0.5348 [0.5104, 0.5608]
+    isolation                pooled 0.9073 [0.8971, 0.9173]   within 0.7325 [0.7167, 0.7488]
+    contrib_ratio            pooled 0.1747 [0.1625, 0.1879]   within 0.5583 [0.5347, 0.5794]
+    anisotropy               pooled 0.5388 [0.5307, 0.5468]   within 0.5197 [0.5086, 0.5303]
+    max_parallax_deg         pooled 0.9064 [0.8934, 0.9152]   within 0.5444 [0.5214, 0.5720]
+    opacity                  pooled 0.4240 [0.4162, 0.4339]   within 0.4380 [0.4284, 0.4484]
+    volume                   pooled 0.6777 [0.6631, 0.6914]   within 0.5858 [0.5736, 0.5973]
+    scale_max                pooled 0.7609 [0.7471, 0.7740]   within 0.6379 [0.6243, 0.6508]
+    splataudit_confidence    pooled 0.5926 [0.5831, 0.6017]   within 0.5381 [0.5316, 0.5433]
+    refine_view_weight       pooled 0.5990 [0.5893, 0.6106]   within 0.4879 [0.4758, 0.4988]
+    tidi_isolation_k16       pooled 0.9262 [0.9166, 0.9357]   within 0.7536 [0.7368, 0.7706]
+    mean_depth               pooled 0.9033 [0.8920, 0.9121]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 478,000, pos = 2,551; strata used 5/5; 1,098 blocks of side 0.2739
+    view_frac                pooled 0.6018 [0.5507, 0.6387]   within 0.5916 [0.5313, 0.6642]
+    isolation                pooled 0.9901 [0.9839, 0.9966]   within 0.9924 [0.9872, 0.9972]   !! >0.98
+    contrib_ratio            pooled 0.4111 [0.3782, 0.4488]   within 0.4437 [0.3980, 0.4834]
+    anisotropy               pooled 0.7360 [0.7023, 0.7664]   within 0.7348 [0.6932, 0.7748]
+    max_parallax_deg         pooled 0.8598 [0.8248, 0.8894]   within 0.8621 [0.8307, 0.8946]
+    opacity                  pooled 0.5834 [0.5511, 0.6118]   within 0.5993 [0.5691, 0.6249]
+    volume                   pooled 0.5341 [0.4936, 0.5778]   within 0.5352 [0.4877, 0.5802]
+    scale_max                pooled 0.7993 [0.7716, 0.8242]   within 0.7925 [0.7665, 0.8232]
+    splataudit_confidence    pooled 0.6095 [0.5982, 0.6203]   within 0.6089 [0.5972, 0.6197]
+    refine_view_weight       pooled 0.6380 [0.6060, 0.6642]   within 0.6390 [0.6050, 0.6675]
+    tidi_isolation_k16       pooled 0.9928 [0.9872, 0.9979]   within 0.9940 [0.9897, 0.9982]   !! >0.98
+    mean_depth               pooled 0.5423 [0.4869, 0.5904]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9963 [0.9944, 0.9979]   within 0.9948 [0.9915, 0.9974]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/isolation, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.431
+            isolation         -0.431          1.000
+        contrib_ratio          0.556         -0.358
+           anisotropy         -0.014         -0.045
+     max_parallax_deg          0.657         -0.482
+              opacity         -0.045          0.259
+               volume         -0.091          0.353
+            scale_max         -0.102          0.351
+splataudit_confidence          0.183         -0.342
+   refine_view_weight          0.025          0.088
+   tidi_isolation_k16         -0.468          0.986
+           mean_depth         -0.953          0.462
+    dist_to_reference         -0.431          0.577
+wrote out/reports/paper_v1/Barn_sub40_*.csv

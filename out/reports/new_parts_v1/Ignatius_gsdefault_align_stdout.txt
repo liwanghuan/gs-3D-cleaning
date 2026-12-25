@@ -1,0 +1,30 @@
+Inria images: 263   T&T log poses: 263
+first/last Inria names: 000001.jpg / 000263.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 263; scale Inria->scan = 0.880065
+  centre error: RMS 0.00295  median 0.00240  max 0.00713  (trajectory diagonal 12.292)
+  orientation error (deg): median 0.0494  max 0.1357
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/ignatius/Ignatius.ply ...
+  scan points: 5,016,769 total, 4,957,123 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 35,492 of 155,306)
+  NN distance (m): p50 0.0030  p90 0.0127  p99 0.0592
+  within  1 x tau (0.003 m):  50.38%
+  within  2 x tau (0.006 m):  74.45%
+  within  5 x tau (0.015 m):  92.11%
+  within 10 x tau (0.030 m):  96.91%
+
+[2b] diagnostic rigid ICP (max corr 0.030 m, 50 iters) — NOT applied
+  rotation 0.3625 deg, shift at crop centre 0.0022 m
+  RMS over correspondences: 0.0067 -> 0.0065 m
+  NN distance after ICP (m): p50 0.0029  p90 0.0122  p99 0.0596
+
+wrote out/alignment/Ignatius_gsdefault_to_gt.txt
+[[ 0.254925  0.086577 -0.837873 -3.084944]
+ [ 0.84223  -0.039984  0.252119 -0.301809]
+ [-0.013264 -0.874883 -0.094437 -6.058131]
+ [ 0.        0.        0.        1.      ]]

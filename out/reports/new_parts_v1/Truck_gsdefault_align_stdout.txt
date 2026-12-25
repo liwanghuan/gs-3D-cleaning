@@ -1,0 +1,30 @@
+Inria images: 251   T&T log poses: 251
+first/last Inria names: 000001.jpg / 000251.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 251; scale Inria->scan = 1.280940
+  centre error: RMS 0.00368  median 0.00286  max 0.01631  (trajectory diagonal 15.759)
+  orientation error (deg): median 0.0856  max 0.3389
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/truck/Truck.ply ...
+  scan points: 8,071,886 total, 7,143,563 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 75,501 of 136,040)
+  NN distance (m): p50 0.0056  p90 0.0249  p99 0.2216
+  within  1 x tau (0.005 m):  45.78%
+  within  2 x tau (0.010 m):  70.22%
+  within  5 x tau (0.025 m):  90.02%
+  within 10 x tau (0.050 m):  94.81%
+
+[2b] diagnostic rigid ICP (max corr 0.050 m, 50 iters) — NOT applied
+  rotation 0.0597 deg, shift at crop centre 0.0101 m
+  RMS over correspondences: 0.0114 -> 0.0104 m
+  NN distance after ICP (m): p50 0.0042  p90 0.0237  p99 0.2218
+
+wrote out/alignment/Truck_gsdefault_to_gt.txt
+[[ 0.57519  -0.153041  1.134258 -2.417054]
+ [-1.142253 -0.156897  0.558075  1.599346]
+ [ 0.072255 -1.26205  -0.206924 -7.155831]
+ [ 0.        0.        0.        1.      ]]

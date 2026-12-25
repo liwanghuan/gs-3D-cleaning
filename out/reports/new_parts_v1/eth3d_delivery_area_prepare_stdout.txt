@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_delivery_area.yaml
+  scan1.ply: 26,247,836 points
+  scan2.ply: 26,273,013 points
+wrote configs/align_eth3d_delivery_area.yaml
+PREPARED eth3d_delivery_area: 38 training images, 1 camera(s), largest principal-point offset from the image centre +2.08, -0.54 px at the training size; scan 52,520,849 points

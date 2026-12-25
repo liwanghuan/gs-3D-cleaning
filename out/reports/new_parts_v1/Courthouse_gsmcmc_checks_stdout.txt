@@ -1,0 +1,35 @@
+[Courthouse_gsmcmc] scope N = 713,471; laser points 59,142,190; tau_scan 1.039 m = 0.1092 model units
+[Courthouse_gsmcmc] scope N = 713,471; scan 59,142,190 points (59,140,796 in crop); tau_scan 1.039 m = 0.1092 model units; nearest-point check PASS
+[Courthouse_gsmcmc] band_1_2: tau_scan 1.039 m
+  [band_1_2] N = 698,344, pos = 15,985; strata used 5/5; 9,057 blocks of side 0.1092
+    isolation                pooled 0.8371 [0.7960, 0.8711]   within 0.8570 [0.8315, 0.8892]
+    tidi_isolation_k16       pooled 0.8605 [0.8181, 0.8938]   within 0.8809 [0.8537, 0.9133]
+    volume                   pooled 0.7285 [0.6965, 0.7572]   within 0.7451 [0.7229, 0.7693]
+    view_frac                pooled 0.5329 [0.4980, 0.5678]   within 0.4908 [0.4528, 0.5176]
+    splataudit_confidence    pooled 0.5166 [0.5055, 0.5295]   within 0.5162 [0.5052, 0.5292]
+    refine_view_weight       pooled 0.4479 [0.4303, 0.4638]   within 0.4754 [0.4619, 0.4903]
+[Courthouse_gsmcmc] band_2_5: tau_scan 1.039 m
+  [band_2_5] N = 692,921, pos = 10,562; strata used 5/5; 10,506 blocks of side 0.1092
+    isolation                pooled 0.9410 [0.9330, 0.9502]   within 0.9490 [0.9428, 0.9577]
+    tidi_isolation_k16       pooled 0.9612 [0.9555, 0.9688]   within 0.9699 [0.9654, 0.9763]   !! >0.98
+    volume                   pooled 0.8351 [0.8235, 0.8471]   within 0.8356 [0.8242, 0.8472]
+    view_frac                pooled 0.1927 [0.1744, 0.2101]   within 0.1830 [0.1695, 0.1977]
+    splataudit_confidence    pooled 0.4903 [0.4756, 0.5053]   within 0.4941 [0.4799, 0.5091]
+    refine_view_weight       pooled 0.5473 [0.5377, 0.5585]   within 0.5443 [0.5347, 0.5559]
+[Courthouse_gsmcmc] band_5_inf: tau_scan 1.039 m
+  [band_5_inf] N = 686,924, pos = 4,565; strata used 5/5; 10,048 blocks of side 0.1092
+    isolation                pooled 0.9859 [0.9793, 0.9914]   within 0.9853 [0.9778, 0.9918]   !! >0.98
+    tidi_isolation_k16       pooled 0.9938 [0.9898, 0.9967]   within 0.9930 [0.9876, 0.9971]   !! >0.98
+    volume                   pooled 0.7946 [0.7792, 0.8114]   within 0.7737 [0.7543, 0.7960]
+    view_frac                pooled 0.2352 [0.2195, 0.2533]   within 0.1715 [0.1586, 0.1855]
+    splataudit_confidence    pooled 0.6097 [0.5929, 0.6224]   within 0.6113 [0.5930, 0.6269]
+    refine_view_weight       pooled 0.5894 [0.5746, 0.6028]   within 0.5607 [0.5452, 0.5782]
+[Courthouse_gsmcmc] boundary: tau_scan 1.039 m
+  [boundary] N = 44,373, pos = 15,985; strata used 5/5; 6,465 blocks of side 0.1092
+    isolation                pooled 0.5576 [0.5136, 0.6053]   within 0.5788 [0.5425, 0.6183]
+    tidi_isolation_k16       pooled 0.5807 [0.5319, 0.6322]   within 0.6088 [0.5689, 0.6558]
+    volume                   pooled 0.5282 [0.4928, 0.5619]   within 0.5379 [0.5081, 0.5652]
+    view_frac                pooled 0.4955 [0.4656, 0.5278]   within 0.5102 [0.4772, 0.5389]
+    splataudit_confidence    pooled 0.4902 [0.4778, 0.5020]   within 0.4887 [0.4761, 0.5008]
+    refine_view_weight       pooled 0.4799 [0.4671, 0.4943]   within 0.4785 [0.4674, 0.4905]
+CHECKS_DONE Courthouse_gsmcmc

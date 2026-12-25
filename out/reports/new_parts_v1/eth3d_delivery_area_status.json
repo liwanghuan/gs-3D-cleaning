@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_delivery_area",
+ "n_train": 38,
+ "n_test": 6,
+ "n_cameras": 1,
+ "principal_point_offset_px": [
+  2.084,
+  -0.539
+ ],
+ "scan_points": 52520849,
+ "part": "eth3d",
+ "scene": "delivery_area",
+ "n_gaussians": 2430787,
+ "n_images": 44,
+ "laser_label": "yes",
+ "tau_scan_m": 0.978,
+ "frame_check_median_m": 0.012033796457800864,
+ "frame_check": "PASS",
+ "laser_positives": 133035,
+ "laser_scope": 2398499
+}

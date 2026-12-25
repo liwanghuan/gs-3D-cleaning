@@ -1,0 +1,14 @@
+1,244,408 Gaussians, 36 views
+
+
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_terrains_extra.parquet (1,244,408 rows)
+                     count   mean    std        min     25%     50%    75%    max
+mean_depth       1.244e+06  2.507  2.391     0.7362   1.498   1.843  2.599  56.99
+max_parallax_deg 1.244e+06  67.62  41.51          0   28.95   56.39  108.7  179.9
+angular_spread   1.244e+06 0.1043   0.11 -1.166e-07 0.01581 0.04662 0.1786 0.9887
+contrib_F1       1.244e+06 0.2226 0.1496    0.06165  0.1236  0.1787 0.2649      1
+contrib_F2       1.244e+06  1.355 0.2589          1   1.155   1.301  1.507  5.522
+sh_rest_ratio    1.244e+06 0.3635 0.5225          0  0.1288  0.2252 0.4086  76.77
+unseen (NaN depth/spread/F1/F2): 884

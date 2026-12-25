@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_terrains.yaml
+  scan1.ply: 23,953,176 points
+  scan2.ply: 23,672,671 points
+wrote configs/align_eth3d_terrains.yaml
+PREPARED eth3d_terrains: 36 training images, 2 camera(s), largest principal-point offset from the image centre +1.65, -1.86 px at the training size; scan 47,625,847 points

@@ -1,0 +1,4 @@
+scene,group,n,tau_scan_m,n_not_inside_any_view,share_hole_majority,share_behind_majority,share_in_front_majority,share_at_surface_majority,share_no_laser_depth_in_any_view,median_behind_fraction
+Ignatius_gsmcmc,well_observed,109,0.417,0,0.009174311926605505,0.9908256880733946,0.0,0.0,0.009174311926605505,1.0
+Ignatius_gsmcmc,poorly_observed,99,0.417,11,0.7474747474747475,0.5858585858585859,0.0,0.0,0.41414141414141414,1.0
+Ignatius_gsmcmc,negatives,155049,0.417,0,0.0004256718843720372,0.04890067011073919,0.0,0.9433662906565021,6.449574005636928e-06,0.3235294117647059

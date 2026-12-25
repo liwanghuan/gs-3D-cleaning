@@ -1,0 +1,12 @@
+1,135,538 Gaussians, 20 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_terrace_extra.parquet (1,135,538 rows)
+                     count    mean     std        min      25%     50%     75%    max
+mean_depth       1.135e+06   8.042   6.183      1.941    4.813   6.142   8.892  50.55
+max_parallax_deg 1.136e+06   33.14   22.35          0    17.99   28.09    44.3  179.9
+angular_spread   1.135e+06 0.02785 0.04947 -1.156e-07 0.006509 0.01473 0.03712 0.9634
+contrib_F1       1.135e+06  0.2641  0.1098    0.08334   0.1942  0.2475  0.3042      1
+contrib_F2       1.135e+06   1.254  0.2078          1     1.12   1.199   1.317  4.768
+sh_rest_ratio    1.136e+06   0.389  0.7015          0   0.1109  0.2173  0.4235  124.5
+unseen (NaN depth/spread/F1/F2): 113

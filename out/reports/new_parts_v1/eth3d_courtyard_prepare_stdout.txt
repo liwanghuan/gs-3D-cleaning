@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_courtyard.yaml
+  scan2.ply: 18,837,107 points
+  scan1.ply: 18,958,883 points
+wrote configs/align_eth3d_courtyard.yaml
+PREPARED eth3d_courtyard: 33 training images, 4 camera(s), largest principal-point offset from the image centre +2.79, -0.31 px at the training size; scan 37,795,990 points

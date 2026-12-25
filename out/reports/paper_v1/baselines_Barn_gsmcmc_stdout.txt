@@ -1,0 +1,14 @@
+[Barn_gsmcmc] 1,000,000 Gaussians, 40 evidence views
+  splataudit pass 1: 5,991,734 edges, 78 s
+  splataudit pass 2: 77 s
+splataudit_confidence: 156 s; zero-confidence (d < 4) = 44.10%
+wrote out/features/Barn_gsmcmc_paper_baselines.parquet
+                       count    mean     std  ...     50%     75%    max
+splataudit_confidence  1e+06 0.07519  0.1555  ...       0 0.08654 0.9623
+splataudit_n_cover     1e+06   5.992   6.016  ...       4       8     62
+splataudit_n_mutual    1e+06   1.017   2.201  ...       0       1     41
+refine_view_weight     1e+06 0.05574 0.08444  ... 0.02367 0.06577   1.32
+knn_mean_k4            1e+06 0.03162    2.28  ... 0.01044 0.02202   1940
+knn_mean_k16           1e+06 0.05277   2.465  ... 0.01855 0.04113   2044
+
+[6 rows x 8 columns]

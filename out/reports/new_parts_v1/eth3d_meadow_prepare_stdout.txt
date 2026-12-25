@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_meadow.yaml
+  scan2.ply: 21,532,702 points
+  scan1.ply: 18,839,791 points
+wrote configs/align_eth3d_meadow.yaml
+PREPARED eth3d_meadow: 13 training images, 1 camera(s), largest principal-point offset from the image centre +2.72, -0.26 px at the training size; scan 40,372,493 points

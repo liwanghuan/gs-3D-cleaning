@@ -1,0 +1,45 @@
+[eth3d_playground] N = 3,414,598; unseen excluded = 558; median COLMAP spacing = 0.049979
+  [L1] N = 3,414,040, pos = 284,940; strata used 7/10; 8,164 blocks of side 0.9996
+    view_frac                pooled 0.7982 [0.7678, 0.8243]   within 0.8569 [0.8336, 0.8711]
+    isolation                pooled 0.7977 [0.7753, 0.8166]   within 0.6087 [0.5825, 0.6803]
+    contrib_ratio            pooled 0.2142 [0.1898, 0.2403]   within 0.2887 [0.2604, 0.3532]
+    anisotropy               pooled 0.3871 [0.3676, 0.4061]   within 0.2851 [0.2659, 0.3344]
+    max_parallax_deg         pooled 0.9111 [0.8882, 0.9261]   within 0.8112 [0.7764, 0.8351]
+    opacity                  pooled 0.4720 [0.4600, 0.4829]   within 0.4757 [0.4463, 0.4947]
+    volume                   pooled 0.6756 [0.6557, 0.6943]   within 0.7006 [0.6741, 0.7254]
+    scale_max                pooled 0.7135 [0.6914, 0.7333]   within 0.5700 [0.5490, 0.6215]
+    splataudit_confidence    pooled 0.5093 [0.4979, 0.5206]   within 0.4355 [0.4145, 0.4663]
+    refine_view_weight       pooled 0.6809 [0.6603, 0.6964]   within 0.4586 [0.4200, 0.4832]
+    tidi_isolation_k16       pooled 0.8273 [0.8044, 0.8460]   within 0.6233 [0.5966, 0.6954]
+    mean_depth               pooled 0.9128 [0.8916, 0.9304]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 3,310,209, pos = 303,100; strata used 5/5; 6,226 blocks of side 0.9996
+    view_frac                pooled 0.6730 [0.6299, 0.7173]   within 0.6796 [0.6306, 0.7224]
+    isolation                pooled 0.6521 [0.5989, 0.7136]   within 0.6828 [0.6585, 0.7156]
+    contrib_ratio            pooled 0.4859 [0.4069, 0.5491]   within 0.5385 [0.4802, 0.5845]
+    anisotropy               pooled 0.4518 [0.4251, 0.4743]   within 0.4125 [0.3767, 0.4473]
+    max_parallax_deg         pooled 0.5736 [0.4883, 0.6839]   within 0.5701 [0.5123, 0.6297]
+    opacity                  pooled 0.5114 [0.4983, 0.5256]   within 0.4977 [0.4799, 0.5126]
+    volume                   pooled 0.5794 [0.5454, 0.6187]   within 0.6231 [0.5848, 0.6601]
+    scale_max                pooled 0.5663 [0.5092, 0.6294]   within 0.5713 [0.5427, 0.6020]
+    splataudit_confidence    pooled 0.5231 [0.5116, 0.5331]   within 0.5012 [0.4823, 0.5169]
+    refine_view_weight       pooled 0.5476 [0.5019, 0.5890]   within 0.4585 [0.4372, 0.4830]
+    tidi_isolation_k16       pooled 0.6650 [0.6055, 0.7310]   within 0.7010 [0.6739, 0.7351]
+    mean_depth               pooled 0.5722 [0.4870, 0.6829]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8694 [0.8380, 0.9113]   within 0.9003 [0.8718, 0.9295]
+  L2_raw: first result of this scene, no earlier value to reproduce
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.070
+            isolation         -0.070          1.000
+        contrib_ratio          0.448         -0.018
+           anisotropy          0.259         -0.022
+     max_parallax_deg          0.540         -0.330
+              opacity          0.030          0.288
+               volume         -0.146          0.276
+            scale_max          0.052          0.412
+splataudit_confidence         -0.038         -0.290
+   refine_view_weight         -0.008          0.028
+   tidi_isolation_k16         -0.093          0.979
+           mean_depth         -0.092          0.462
+    dist_to_reference         -0.522          0.381
+wrote out/reports/paper_v1/eth3d_playground_*.csv

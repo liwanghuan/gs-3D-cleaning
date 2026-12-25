@@ -1,0 +1,35 @@
+[eth3d_terrains] scope N = 1,226,391; laser points 47,625,847; tau_scan 0.182 m = 0.182 model units
+[eth3d_terrains] scope N = 1,226,391; scan 47,625,847 points (47,625,847 in crop); tau_scan 0.182 m = 0.182 model units; nearest-point check PASS
+[eth3d_terrains] band_1_2: tau_scan 0.182 m
+  [band_1_2] N = 1,162,726, pos = 52,706; strata used 5/5; 12,683 blocks of side 0.1816
+    isolation                pooled 0.7251 [0.6972, 0.7532]   within 0.7497 [0.7203, 0.8010]
+    tidi_isolation_k16       pooled 0.7393 [0.7073, 0.7678]   within 0.7664 [0.7363, 0.8184]
+    volume                   pooled 0.6851 [0.6622, 0.7128]   within 0.6930 [0.6721, 0.7201]
+    view_frac                pooled 0.7387 [0.7018, 0.7730]   within 0.7179 [0.6655, 0.7530]
+    splataudit_confidence    pooled 0.5014 [0.4821, 0.5182]   within 0.5104 [0.4981, 0.5224]
+    refine_view_weight       pooled 0.5784 [0.5593, 0.5973]   within 0.5628 [0.5330, 0.5896]
+[eth3d_terrains] band_2_5: tau_scan 0.182 m
+  [band_2_5] N = 1,159,678, pos = 49,658; strata used 5/5; 14,278 blocks of side 0.1816
+    isolation                pooled 0.7520 [0.7121, 0.7891]   within 0.7883 [0.7651, 0.8192]
+    tidi_isolation_k16       pooled 0.7676 [0.7272, 0.8045]   within 0.8085 [0.7858, 0.8399]
+    volume                   pooled 0.7396 [0.7193, 0.7591]   within 0.7458 [0.7271, 0.7668]
+    view_frac                pooled 0.7234 [0.6875, 0.7575]   within 0.7166 [0.6806, 0.7403]
+    splataudit_confidence    pooled 0.4720 [0.4427, 0.4975]   within 0.4885 [0.4704, 0.5080]
+    refine_view_weight       pooled 0.6037 [0.5837, 0.6266]   within 0.6055 [0.5884, 0.6271]
+[eth3d_terrains] band_5_inf: tau_scan 0.182 m
+  [band_5_inf] N = 1,124,027, pos = 14,007; strata used 5/5; 11,404 blocks of side 0.1816
+    isolation                pooled 0.8193 [0.7575, 0.8727]   within 0.8361 [0.7984, 0.8853]   !! >0.98
+    tidi_isolation_k16       pooled 0.8465 [0.7855, 0.8990]   within 0.8522 [0.8158, 0.9007]   !! >0.98
+    volume                   pooled 0.8066 [0.7909, 0.8248]   within 0.8474 [0.8264, 0.8675]
+    view_frac                pooled 0.8600 [0.8282, 0.8844]   within 0.8172 [0.7736, 0.8466]
+    splataudit_confidence    pooled 0.4569 [0.4146, 0.4924]   within 0.4602 [0.4227, 0.5048]
+    refine_view_weight       pooled 0.7082 [0.6832, 0.7386]   within 0.5831 [0.5417, 0.6224]
+[eth3d_terrains] boundary: tau_scan 0.182 m
+  [boundary] N = 169,740, pos = 52,706; strata used 5/5; 9,310 blocks of side 0.1816
+    isolation                pooled 0.5847 [0.5383, 0.6323]   within 0.6420 [0.6154, 0.6714]
+    tidi_isolation_k16       pooled 0.5888 [0.5385, 0.6378]   within 0.6524 [0.6250, 0.6839]
+    volume                   pooled 0.6310 [0.6013, 0.6611]   within 0.6353 [0.6048, 0.6662]
+    view_frac                pooled 0.5963 [0.5447, 0.6447]   within 0.5670 [0.5360, 0.5937]
+    splataudit_confidence    pooled 0.4784 [0.4601, 0.4977]   within 0.4921 [0.4762, 0.5084]
+    refine_view_weight       pooled 0.5849 [0.5597, 0.6091]   within 0.5752 [0.5508, 0.5983]
+CHECKS_DONE eth3d_terrains

@@ -1,0 +1,247 @@
+[13:40:51] Caterpillar_gsmcmc prepare
+wrote configs/T1_Caterpillar_gsmcmc.yaml
+wrote configs/align_Caterpillar_gsmcmc.yaml
+PREPARED Caterpillar_gsmcmc: 1,000,000 Gaussians at step 30,000, cameras identical to the official run
+[13:40:51] Caterpillar_gsmcmc align
+Inria images: 383   T&T log poses: 383
+first/last Inria names: 000001.jpg / 000383.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 383; scale Inria->scan = 1.566770
+  centre error: RMS 0.00438  median 0.00350  max 0.01041  (trajectory diagonal 21.291)
+  orientation error (deg): median 0.0583  max 0.1365
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/caterpillar/Caterpillar.ply ...
+  scan points: 7,255,523 total, 7,255,523 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 73,072 of 187,804)
+  NN distance (m): p50 0.0117  p90 0.2675  p99 0.7328
+  within  1 x tau (0.005 m):  29.61%
+  within  2 x tau (0.010 m):  46.50%
+  within  5 x tau (0.025 m):  64.62%
+  within 10 x tau (0.050 m):  74.74%
+
+[2b] diagnostic rigid ICP (max corr 0.050 m, 50 iters) — NOT applied
+  rotation 0.0483 deg, shift at crop centre 0.0027 m
+  RMS over correspondences: 0.0160 -> 0.0160 m
+  NN distance after ICP (m): p50 0.0115  p90 0.2670  p99 0.7311
+
+wrote out/alignment/Caterpillar_gsmcmc_to_gt.txt
+[[  1.033722   0.047283  -1.176415   2.060492]
+ [  1.177039  -0.078324   1.031122  -0.52559 ]
+ [ -0.027692  -1.564096  -0.087198 157.594434]
+ [  0.         0.         0.         1.      ]]
+[13:41:04] Caterpillar_gsmcmc label
+transform against the official run Caterpillar: largest difference 0
+L1 tau 0.30391 x scale 1.566770 -> tau_scan 0.476 m; camera-centre RMS 0.00438 m, limit 0.04760 m
+  v1 rule, all 383 cameras: RMS 0.00438 m, limit 0.04760 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.00438 m -> PASS; excluded []
+wrote configs/L2_Caterpillar_gsmcmc.yaml
+[13:41:05] Caterpillar_gsmcmc features
+loaded 1,000,000 Gaussians
+40 of 335 training views (978x545 px), 187,804 reference points
+computing 3D covariances...
+median reference spacing = 0.01520 scene units; tau = 20.0 x spacing = 0.30391
+
+wrote out/features/Caterpillar_gsmcmc.parquet  (1,000,000 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                   count      mean       std        min       25%       50%       75%       max
+gaussian_id        1e+06     5e+05 2.887e+05          0   2.5e+05     5e+05   7.5e+05     1e+06
+x                  1e+06   -0.5609     32.92 -1.484e+04    -2.282   -0.2116     1.451 1.667e+04
+y                  1e+06   -0.4165     15.69      -9410   -0.2054    0.7247     1.041      5030
+z                  1e+06      1.14     18.79      -4132    -1.132    0.3855     1.874      7652
+opacity            1e+06    0.2306    0.2479  2.277e-07   0.06111    0.1391    0.2999         1
+scale_max          1e+06   0.07059    0.4679  1.995e-07  0.009877   0.01916   0.04519     92.81
+scale_min          1e+06  0.002729    0.0189  3.631e-09 8.252e-05 0.0004241  0.001499     4.599
+volume             1e+06  0.002513    0.5387  9.904e-23 2.709e-09 2.276e-08 2.085e-07     408.3
+anisotropy         1e+06 6.654e+05 1.344e+07      1.013     12.07     42.34     230.7 3.159e+09
+planarity          1e+06    0.3154    0.2542  3.411e-08    0.1074    0.2496    0.4728         1
+sh_dc_norm         1e+06     2.083     1.112   0.002434     1.196     2.008     2.843     14.64
+knn_mean           1e+06    0.2244      28.4  0.0002922   0.01309   0.02203   0.05887  1.62e+04
+knn_max            1e+06    0.2823     32.26  0.0004958   0.01769   0.02901   0.08169 1.762e+04
+isolation          1e+06     10.19      1289    0.01326    0.5941         1     2.672 7.353e+05
+view_count         1e+06     23.98     10.69          0        13        26        34        40
+view_frac          1e+06    0.5996    0.2672          0     0.325      0.65      0.85         1
+cov_sum            1e+06      5103 1.176e+05          0     41.61     118.6     323.7 1.555e+07
+cov_max            1e+06     759.1 1.447e+04          0     4.216      12.5     37.74  5.33e+05
+radius_max_px      1e+06     20.68       163          0     6.235     10.71     19.51 5.707e+04
+contrib_ratio      1e+06     2.637     1.455          0     1.552     2.286     3.245     29.17
+dist_to_reference  1e+06    0.3359     36.45  5.358e-05    0.0137   0.02791   0.07556 1.905e+04
+unsupported        1e+06   0.06839    0.2524          0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 1,000,000
+  PASS  scale_min > 0        violations: 0 / 1,000,000
+  PASS  scale_max > 0        violations: 0 / 1,000,000
+  PASS  view_frac in [0,1]   violations: 0 / 1,000,000
+  PASS  all values finite    violations: 0 / 1,000,000
+
+notable but in range:
+         189 / 1,000,000  (0.02%)  view_count == 0 (seen by no sampled view)
+           3 / 1,000,000  (0.00%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+      52,089 / 1,000,000  (5.21%)  scale_min < 1e-6 scene units
+      73,794 / 1,000,000  (7.38%)  anisotropy > 1e4
+
+unsupported (weak floater label): 68,386 of 1,000,000 = 6.84%
+[13:41:15] Caterpillar_gsmcmc extra
+1,000,000 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Caterpillar_gsmcmc_extra.parquet (1,000,000 rows)
+                     count   mean     std       min     25%   50%    75%      max
+mean_depth       9.998e+05  10.78   34.23      3.35   3.823 4.664  9.464 1.75e+04
+max_parallax_deg     1e+06  111.8   64.29         0   40.71 148.6  159.1      180
+angular_spread   9.998e+05  0.363  0.3103 -8.64e-08 0.02279 0.358 0.6502   0.9943
+contrib_F1       9.998e+05 0.1208 0.05531   0.02501 0.08334 0.112 0.1452        1
+contrib_F2       9.998e+05  1.509  0.3136         1   1.241 1.505  1.717    5.591
+sh_rest_ratio        1e+06      0       0         0       0     0      0        0
+unseen (NaN depth/spread/F1/F2): 189
+[13:41:41] Caterpillar_gsmcmc scan_label
+Gaussians N = 1,000,000; scan points inside crop = 7,255,523
+inside crop (labelled): 336,211 (33.62%); outside (label missing): 663,789
+tau = 0.476 m
+unsupported_scan = 1: 26,825 of 336,211 (7.98%)
+dist_to_scan_m, in crop: p5 0.0017  p25 0.0056  p50 0.0158  p75 0.0683  p95 0.5778  p99 0.7671
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    309386  26463
+1                         0    362
+agreement 92.13%; of L2 positives, L1 also flags 1.35%; of L1 positives, L2 also flags 100.00%
+
+wrote out/features/Caterpillar_gsmcmc_L2_label.parquet  sha256 af2e61efcb60ffbcb81639bb56b40caf1947b9d1fac32c4421f3ec9553dd74b1
+laser positives: 26,825 of 336,211 in the scope; at least 100 needed
+[13:41:50] Caterpillar_gsmcmc protocol_v1
+[Caterpillar_gsmcmc] N = 1,000,000; L1 unsupported = 68,386 (6.84%)
+
+[T3] init points 187,804; median init spacing 0.015195; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    285,626 (28.56%)  unsupported = 0 (0.00%)
+  far-init  N =    714,374 (71.44%)  unsupported = 68,386 (9.57%)
+
+scope: seen by >= 1 of 40 views = 999,811; excluded unseen = 189 (of which L1+ 189)
+
+[strata] 10 equal-count bins of mean camera depth; used 3 (min 1000 per class)
+ stratum  depth_lo   depth_hi     N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    3.3502     3.5722 99981     13  99968 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       2    3.5722     3.7299 99981     98  99883 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       3    3.7299     3.9168 99981    180  99801 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       4    3.9168     4.2322 99981    265  99716 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       5    4.2322     4.6641 99981    246  99735 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       6    4.6641     5.4899 99982    337  99645 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       7    5.4899     7.3375 99981    486  99495 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       8    7.3375    14.0331 99980   2898  97082  True         0.6273     0.6139     0.9032   0.3826            0.7316         0.5000      0.7347      0.4665
+       9   14.0331    30.3742 99981  16867  83114  True         0.6702     0.4227     0.8588   0.3731            0.6270         0.5000      0.5444      0.4126
+      10   30.3742 17503.3374 99982  46807  53175  True         0.6257     0.4999     0.7878   0.4278            0.6602         0.5000      0.5860      0.5044
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos  n_neg  n_pos_far  n_far  suspicious
+   contrib_ratio        high      0.1698            0.6411        0.2201            3                 0       0.6257       0.6702  68197 931614      68197 714185       False
+       view_frac         low      0.8899            0.5121        0.8453            3                 2       0.4227       0.6139  68197 931614      68197 714185       False
+       isolation        high      0.9718            0.8499        0.9595            3                 0       0.7878       0.9032  68197 931614      68197 714185       False
+         opacity         low      0.4132            0.3945        0.4068            3                 3       0.3731       0.4278  68197 931614      68197 714185       False
+max_parallax_deg         low      0.9482            0.6729        0.9260            3                 0       0.6270       0.7316  68197 931614      68197 714185       False
+   sh_rest_ratio        high      0.5000            0.5000        0.5000            3                 0       0.5000       0.5000  68197 931614      68197 714185       False
+      contrib_F1        high      0.7407            0.6217        0.6965            3                 0       0.5444       0.7347  68197 931614      68197 714185       False
+      contrib_F2        high      0.1007            0.4612        0.1347            3                 2       0.4126       0.5044  68197 931614      68197 714185       False
+sh_rest_ratio removed: the gsplat export has no f_rest
+[13:41:54] Caterpillar_gsmcmc baselines
+[Caterpillar_gsmcmc] 1,000,000 Gaussians, 40 evidence views
+  splataudit pass 1: 2,518,898 edges, 46 s
+  splataudit pass 2: 46 s
+splataudit_confidence: 92 s; zero-confidence (d < 4) = 76.87%
+wrote out/features/Caterpillar_gsmcmc_paper_baselines.parquet
+                       count    mean     std  ...     50%     75%       max
+splataudit_confidence  1e+06 0.03088   0.109  ...       0       0    0.9516
+splataudit_n_cover     1e+06   2.519   3.563  ...       1       3        72
+splataudit_n_mutual    1e+06   0.433   1.279  ...       0       0        60
+refine_view_weight     1e+06 0.04807 0.07093  ... 0.02077 0.06117     1.039
+knn_mean_k4            1e+06  0.1841   25.21  ... 0.01715 0.04248 1.507e+04
+knn_mean_k16           1e+06  0.2728   30.96  ... 0.02811 0.08043  1.72e+04
+
+[6 rows x 8 columns]
+[13:43:28] Caterpillar_gsmcmc paper_v1
+[Caterpillar_gsmcmc] N = 1,000,000; unseen excluded = 189; median COLMAP spacing = 0.015195
+  [L1] N = 999,811, pos = 68,197; strata used 3/10; 81,194 blocks of side 0.3039
+    view_frac                pooled 0.8899 [0.8828, 0.8959]   within 0.5121 [0.5041, 0.5195]
+    isolation                pooled 0.9718 [0.9701, 0.9736]   within 0.8499 [0.8406, 0.8579]
+    contrib_ratio            pooled 0.1698 [0.1629, 0.1771]   within 0.6411 [0.6326, 0.6484]
+    anisotropy               pooled 0.6707 [0.6672, 0.6748]   within 0.5764 [0.5691, 0.5834]
+    max_parallax_deg         pooled 0.9482 [0.9449, 0.9513]   within 0.6729 [0.6652, 0.6800]
+    opacity                  pooled 0.4132 [0.4090, 0.4173]   within 0.3945 [0.3886, 0.4003]
+    volume                   pooled 0.6770 [0.6724, 0.6818]   within 0.6175 [0.6102, 0.6250]
+    scale_max                pooled 0.9445 [0.9416, 0.9471]   within 0.7907 [0.7857, 0.7956]
+    splataudit_confidence    pooled 0.5187 [0.5144, 0.5233]   within 0.4821 [0.4785, 0.4863]
+    refine_view_weight       pooled 0.7818 [0.7760, 0.7863]   within 0.4918 [0.4849, 0.4989]
+    tidi_isolation_k16       pooled 0.9772 [0.9757, 0.9786]   within 0.8763 [0.8686, 0.8830]
+    mean_depth               pooled 0.9469 [0.9436, 0.9499]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 336,211, pos = 26,825; strata used 5/5; 824 blocks of side 0.3039
+    view_frac                pooled 0.6837 [0.5967, 0.7658]   within 0.5812 [0.5351, 0.6250]
+    isolation                pooled 0.6589 [0.6348, 0.6929]   within 0.6560 [0.6321, 0.7022]
+    contrib_ratio            pooled 0.3915 [0.3562, 0.4312]   within 0.3829 [0.3526, 0.4163]
+    anisotropy               pooled 0.4299 [0.4077, 0.4452]   within 0.4169 [0.3906, 0.4667]
+    max_parallax_deg         pooled 0.9090 [0.8717, 0.9356]   within 0.8921 [0.8571, 0.9206]
+    opacity                  pooled 0.4176 [0.4036, 0.4285]   within 0.4399 [0.4145, 0.4484]
+    volume                   pooled 0.5182 [0.4858, 0.5652]   within 0.5553 [0.5126, 0.6151]
+    scale_max                pooled 0.4487 [0.4192, 0.4822]   within 0.4777 [0.4528, 0.5407]
+    splataudit_confidence    pooled 0.5715 [0.5524, 0.5840]   within 0.5254 [0.4999, 0.5562]
+    refine_view_weight       pooled 0.4221 [0.3826, 0.4553]   within 0.4781 [0.4505, 0.4899]
+    tidi_isolation_k16       pooled 0.6715 [0.6468, 0.7061]   within 0.6767 [0.6512, 0.7317]
+    mean_depth               pooled 0.7199 [0.6352, 0.7994]   within nan [nan, nan]
+    dist_to_reference        pooled 0.5959 [0.5713, 0.6230]   within 0.6372 [0.5939, 0.6868]
+  L2_raw: first result of this scene, no earlier value to reproduce
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.742
+            isolation         -0.742          1.000
+        contrib_ratio          0.661         -0.556
+           anisotropy         -0.123          0.109
+     max_parallax_deg          0.939         -0.782
+              opacity         -0.048          0.037
+               volume         -0.235          0.412
+            scale_max         -0.490          0.671
+splataudit_confidence          0.220         -0.202
+   refine_view_weight          0.147         -0.260
+   tidi_isolation_k16         -0.759          0.991
+           mean_depth         -0.972          0.768
+    dist_to_reference         -0.661          0.859
+wrote out/reports/paper_v1/Caterpillar_gsmcmc_*.csv
+[13:45:12] Caterpillar_gsmcmc checks
+[Caterpillar_gsmcmc] scope N = 336,211; laser points 7,255,523; tau_scan 0.476 m = 0.3038 model units
+[Caterpillar_gsmcmc] scope N = 336,211; scan 7,255,523 points (7,255,523 in crop); tau_scan 0.476 m = 0.3038 model units; nearest-point check PASS
+[Caterpillar_gsmcmc] band_1_2: tau_scan 0.476 m
+  [band_1_2] N = 335,817, pos = 26,431; strata used 5/5; 710 blocks of side 0.3039
+    isolation                pooled 0.6540 [0.6318, 0.6834]   within 0.6507 [0.6278, 0.6839]
+    tidi_isolation_k16       pooled 0.6667 [0.6442, 0.6991]   within 0.6716 [0.6454, 0.7175]
+    volume                   pooled 0.5122 [0.4867, 0.5509]   within 0.5493 [0.5159, 0.5893]
+    view_frac                pooled 0.6842 [0.5915, 0.7606]   within 0.5838 [0.5349, 0.6246]
+    splataudit_confidence    pooled 0.5734 [0.5575, 0.5862]   within 0.5268 [0.5092, 0.5491]
+    refine_view_weight       pooled 0.4228 [0.3881, 0.4587]   within 0.4805 [0.4629, 0.4940]
+[Caterpillar_gsmcmc] band_2_5: tau_scan 0.476 m
+  [band_2_5] N = 309,726, pos = 340; strata used 2/5; 736 blocks of side 0.3039
+    isolation                pooled 0.9917 [0.9843, 0.9969]   within 0.9930 [0.9848, 0.9986]   !! >0.98
+    tidi_isolation_k16       pooled 0.9971 [0.9949, 0.9989]   within 0.9981 [0.9959, 0.9995]   !! >0.98
+    volume                   pooled 0.9184 [0.8951, 0.9401]   within 0.9250 [0.8943, 0.9494]
+    view_frac                pooled 0.6234 [0.5610, 0.6839]   within 0.4428 [0.3651, 0.5098]
+    splataudit_confidence    pooled 0.4392 [0.3832, 0.4908]   within 0.4216 [0.3722, 0.4740]
+    refine_view_weight       pooled 0.3647 [0.3151, 0.4247]   within 0.4791 [0.4246, 0.5419]
+[Caterpillar_gsmcmc] band_5_inf: tau_scan 0.476 m
+  [band_5_inf] N = 309,440, pos = 54; strata used 0/5; 657 blocks of side 0.3039
+    isolation                pooled 0.9894 [0.9757, 0.9998]   within nan [nan, nan]   !! >0.98
+    tidi_isolation_k16       pooled 0.9999 [0.9998, 1.0000]   within nan [nan, nan]   !! >0.98
+    volume                   pooled 0.9357 [0.8810, 0.9763]   within nan [nan, nan]
+    view_frac                pooled 0.8070 [0.7334, 0.9063]   within nan [nan, nan]
+    splataudit_confidence    pooled 0.4675 [0.3538, 0.6080]   within nan [nan, nan]
+    refine_view_weight       pooled 0.4450 [0.3128, 0.6232]   within nan [nan, nan]
+[Caterpillar_gsmcmc] boundary: tau_scan 0.476 m
+  [boundary] N = 43,093, pos = 26,431; strata used 5/5; 417 blocks of side 0.3039
+    isolation                pooled 0.4338 [0.3776, 0.4672]   within 0.4397 [0.3850, 0.4741]
+    tidi_isolation_k16       pooled 0.4269 [0.3637, 0.4647]   within 0.4358 [0.3748, 0.4742]
+    volume                   pooled 0.4628 [0.4039, 0.4978]   within 0.4815 [0.4350, 0.5247]
+    view_frac                pooled 0.6579 [0.5647, 0.7469]   within 0.6166 [0.5408, 0.7042]
+    splataudit_confidence    pooled 0.5254 [0.5058, 0.5477]   within 0.5142 [0.4950, 0.5342]
+    refine_view_weight       pooled 0.4518 [0.4114, 0.4997]   within 0.4849 [0.4663, 0.5072]
+CHECKS_DONE Caterpillar_gsmcmc
+PART_DONE Caterpillar_gsmcmc laser=1

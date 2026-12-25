@@ -1,0 +1,12 @@
+1,000,000 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Meetingroom_gsmcmc_extra.parquet (1,000,000 rows)
+                     count   mean    std      min   25%    50%    75%       max
+mean_depth       9.988e+05  6.904  37.21    2.861 4.127  5.274  6.459 1.904e+04
+max_parallax_deg     1e+06  119.1  45.24        0 85.67  128.6  158.4       180
+angular_spread   9.988e+05 0.3041 0.2385 -8.1e-08 0.109 0.2114 0.5378    0.9313
+contrib_F1       9.988e+05  0.219 0.1092  0.03226 0.144 0.1933 0.2646         1
+contrib_F2       9.988e+05  1.546 0.3316        1 1.315  1.477  1.706      7.11
+sh_rest_ratio        1e+06      0      0        0     0      0      0         0
+unseen (NaN depth/spread/F1/F2): 1,163

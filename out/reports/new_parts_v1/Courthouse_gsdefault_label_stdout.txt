@@ -1,0 +1,5 @@
+transform against the official run Courthouse: largest difference 0
+L1 tau 0.10921 x scale 9.512889 -> tau_scan 1.039 m; camera-centre RMS 0.05370 m, limit 0.10390 m
+  v1 rule, all 1106 cameras: RMS 7.07142 m, limit 0.10120 m -> FAIL
+  rule of 2026-12-20, 8 camera(s) with orientation error > 90 deg excluded: RMS 0.05370 m -> PASS; excluded ['000292.jpg', '000293.jpg', '000294.jpg', '000402.jpg', '000795.jpg', '000796.jpg', '000880.jpg', '000881.jpg']
+wrote configs/L2_Courthouse_gsdefault.yaml

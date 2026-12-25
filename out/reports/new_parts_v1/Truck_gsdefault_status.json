@@ -1,0 +1,16 @@
+{
+ "name": "Truck_gsdefault",
+ "heldout_30000": {
+  "psnr": 25.42021369934082,
+  "ssim": 0.8841033577919006,
+  "lpips": 0.08644130825996399
+ },
+ "part": "gsdefault",
+ "scene": "Truck",
+ "n_gaussians": 3510853,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.29,
+ "laser_positives": 4514,
+ "laser_scope": 741838
+}

@@ -1,0 +1,12 @@
+5,262,984 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_facade_extra.parquet (5,262,984 rows)
+                     count    mean     std        min       25%      50%     75%    max
+mean_depth       4.855e+06    15.9   8.958        0.2     11.96    15.52    18.5  253.7
+max_parallax_deg 5.263e+06   27.54   29.05          0      4.21    9.787   50.44  159.3
+angular_spread   4.855e+06 0.02546 0.03377 -1.442e-07 0.0008368 0.003806 0.04741 0.6116
+contrib_F1       4.855e+06  0.3128  0.2592    0.03846   0.08115   0.2844  0.5031      1
+contrib_F2       4.855e+06    1.19  0.2302          1     1.041    1.107   1.251  6.028
+sh_rest_ratio    5.263e+06  0.2709  0.4522          0    0.0899   0.1613  0.3044  137.2
+unseen (NaN depth/spread/F1/F2): 407,900

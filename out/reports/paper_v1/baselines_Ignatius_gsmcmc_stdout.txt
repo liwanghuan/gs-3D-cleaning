@@ -1,0 +1,14 @@
+[Ignatius_gsmcmc] 1,000,000 Gaussians, 40 evidence views
+  splataudit pass 1: 2,729,271 edges, 76 s
+  splataudit pass 2: 78 s
+splataudit_confidence: 154 s; zero-confidence (d < 4) = 73.62%
+wrote out/features/Ignatius_gsmcmc_paper_baselines.parquet
+                       count    mean     std  ...     50%     75%       max
+splataudit_confidence  1e+06 0.03102  0.1133  ...       0       0    0.9633
+splataudit_n_cover     1e+06   2.729   3.855  ...       2       4        91
+splataudit_n_mutual    1e+06  0.4175   1.354  ...       0       0        61
+refine_view_weight     1e+06 0.04057 0.06495  ... 0.01743 0.04746      1.13
+knn_mean_k4            1e+06   0.743   534.1  ... 0.02302 0.05686 5.322e+05
+knn_mean_k16           1e+06  0.8509   542.8  ... 0.04036  0.1176 5.405e+05
+
+[6 rows x 8 columns]

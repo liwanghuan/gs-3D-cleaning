@@ -1,0 +1,12 @@
+1,967,440 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Caterpillar_gsdefault_extra.parquet (1,967,440 rows)
+                     count   mean    std        min      25%    50%    75%    max
+mean_depth       1.939e+06  14.83  15.73       3.34    3.857  5.451   25.9  132.4
+max_parallax_deg 1.967e+06  90.97   73.7          0    9.701  119.8  161.5    180
+angular_spread   1.939e+06 0.3148 0.3287 -1.406e-07 0.001725 0.1839 0.6485 0.9934
+contrib_F1       1.939e+06 0.1485 0.1512    0.02504  0.08342 0.1182 0.1544      1
+contrib_F2       1.939e+06  1.454 0.3455          1     1.15  1.398  1.693  8.873
+sh_rest_ratio    1.967e+06      0      0          0        0      0      0      0
+unseen (NaN depth/spread/F1/F2): 28,247

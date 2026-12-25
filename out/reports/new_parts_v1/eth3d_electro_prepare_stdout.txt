@@ -1,0 +1,7 @@
+wrote configs/T1_eth3d_electro.yaml
+  scan1.ply: 16,376,560 points
+  scan2.ply: 16,015,524 points
+  scan3.ply: 14,753,539 points
+  scan4.ply: 14,195,083 points
+wrote configs/align_eth3d_electro.yaml
+PREPARED eth3d_electro: 39 training images, 6 camera(s), largest principal-point offset from the image centre +3.40, -0.76 px at the training size; scan 61,340,706 points

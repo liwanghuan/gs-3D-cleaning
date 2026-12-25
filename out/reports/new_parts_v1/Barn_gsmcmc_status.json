@@ -1,0 +1,16 @@
+{
+ "name": "Barn_gsmcmc",
+ "heldout_30000": {
+  "psnr": 29.41554069519043,
+  "ssim": 0.8967710137367249,
+  "lpips": 0.11447222530841827
+ },
+ "part": "gsmcmc",
+ "scene": "Barn",
+ "n_gaussians": 1000000,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.63,
+ "laser_positives": 3354,
+ "laser_scope": 452924
+}

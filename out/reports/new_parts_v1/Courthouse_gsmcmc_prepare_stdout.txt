@@ -1,0 +1,3 @@
+wrote configs/T1_Courthouse_gsmcmc.yaml
+wrote configs/align_Courthouse_gsmcmc.yaml
+PREPARED Courthouse_gsmcmc: 1,000,000 Gaussians at step 30,000, cameras identical to the official run

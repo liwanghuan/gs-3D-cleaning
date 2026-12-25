@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_facade",
+ "n_train": 66,
+ "n_test": 10,
+ "n_cameras": 5,
+ "principal_point_offset_px": [
+  2.154,
+  -0.843
+ ],
+ "scan_points": 44992503,
+ "part": "eth3d",
+ "scene": "facade",
+ "n_gaussians": 5262984,
+ "n_images": 76,
+ "laser_label": "yes",
+ "tau_scan_m": 1.353,
+ "frame_check_median_m": 0.032005318558385315,
+ "frame_check": "PASS",
+ "laser_positives": 964209,
+ "laser_scope": 5225124
+}

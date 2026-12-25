@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_terrace.yaml
+  scan1.ply: 23,128,134 points
+  scan2.ply: 17,387,457 points
+wrote configs/align_eth3d_terrace.yaml
+PREPARED eth3d_terrace: 20 training images, 4 camera(s), largest principal-point offset from the image centre +1.85, -1.26 px at the training size; scan 40,515,591 points

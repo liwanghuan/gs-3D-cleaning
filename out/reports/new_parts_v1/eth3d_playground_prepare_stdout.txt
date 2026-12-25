@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_playground.yaml
+  scan1.ply: 13,769,922 points
+  scan2.ply: 12,957,869 points
+wrote configs/align_eth3d_playground.yaml
+PREPARED eth3d_playground: 33 training images, 5 camera(s), largest principal-point offset from the image centre +1.11, +1.60 px at the training size; scan 26,727,791 points

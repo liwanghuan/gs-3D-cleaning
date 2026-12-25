@@ -1,0 +1,35 @@
+[Caterpillar_gsdefault] scope N = 629,624; laser points 7,255,523; tau_scan 0.476 m = 0.3038 model units
+[Caterpillar_gsdefault] scope N = 629,624; scan 7,255,523 points (7,255,523 in crop); tau_scan 0.476 m = 0.3038 model units; nearest-point check PASS
+[Caterpillar_gsdefault] band_1_2: tau_scan 0.476 m
+  [band_1_2] N = 627,217, pos = 27,645; strata used 5/5; 784 blocks of side 0.3039
+    isolation                pooled 0.7240 [0.6866, 0.7580]   within 0.7475 [0.7152, 0.7914]
+    tidi_isolation_k16       pooled 0.7372 [0.6990, 0.7713]   within 0.7616 [0.7290, 0.8021]
+    volume                   pooled 0.4864 [0.4416, 0.5365]   within 0.5204 [0.4843, 0.5825]
+    view_frac                pooled 0.7047 [0.5847, 0.7972]   within 0.5245 [0.4692, 0.5654]
+    splataudit_confidence    pooled 0.6609 [0.6391, 0.6790]   within 0.6569 [0.6364, 0.6762]
+    refine_view_weight       pooled 0.4011 [0.3629, 0.4394]   within 0.4482 [0.4238, 0.4834]
+[Caterpillar_gsdefault] band_2_5: tau_scan 0.476 m
+  [band_2_5] N = 601,664, pos = 2,092; strata used 1/5; 892 blocks of side 0.3039
+    isolation                pooled 0.9697 [0.9514, 0.9862]   within 0.9734 [0.9561, 0.9892]
+    tidi_isolation_k16       pooled 0.9792 [0.9655, 0.9908]   within 0.9832 [0.9707, 0.9937]   !! >0.98
+    volume                   pooled 0.9422 [0.9268, 0.9578]   within 0.9474 [0.9277, 0.9645]
+    view_frac                pooled 0.9847 [0.9764, 0.9901]   within 0.9886 [0.9822, 0.9946]   !! >0.98
+    splataudit_confidence    pooled 0.5784 [0.5375, 0.6288]   within 0.5645 [0.5196, 0.6171]
+    refine_view_weight       pooled 0.5344 [0.4827, 0.5820]   within 0.6577 [0.6127, 0.7008]
+[Caterpillar_gsdefault] band_5_inf: tau_scan 0.476 m
+  [band_5_inf] N = 599,887, pos = 315; strata used 1/5; 728 blocks of side 0.3039
+    isolation                pooled 0.9804 [0.9681, 0.9938]   within 0.9821 [0.9690, 0.9953]   !! >0.98
+    tidi_isolation_k16       pooled 0.9890 [0.9819, 0.9971]   within 0.9910 [0.9836, 0.9982]   !! >0.98
+    volume                   pooled 0.9783 [0.9677, 0.9861]   within 0.9835 [0.9736, 0.9916]   !! >0.98
+    view_frac                pooled 0.9941 [0.9838, 0.9991]   within 1.0000 [1.0000, 1.0000]   !! >0.98
+    splataudit_confidence    pooled 0.4515 [0.3473, 0.5827]   within 0.4325 [0.3264, 0.5694]
+    refine_view_weight       pooled 0.3654 [0.2316, 0.5079]   within 0.4459 [0.3048, 0.5902]
+[Caterpillar_gsdefault] boundary: tau_scan 0.476 m
+  [boundary] N = 44,561, pos = 27,645; strata used 5/5; 496 blocks of side 0.3039
+    isolation                pooled 0.4759 [0.4232, 0.5212]   within 0.4866 [0.4338, 0.5236]
+    tidi_isolation_k16       pooled 0.4754 [0.4196, 0.5231]   within 0.4884 [0.4313, 0.5286]
+    volume                   pooled 0.5104 [0.4508, 0.5566]   within 0.5212 [0.4718, 0.5638]
+    view_frac                pooled 0.6974 [0.5831, 0.8049]   within 0.6309 [0.5452, 0.7228]
+    splataudit_confidence    pooled 0.4997 [0.4760, 0.5275]   within 0.4875 [0.4658, 0.5083]
+    refine_view_weight       pooled 0.4109 [0.3695, 0.4605]   within 0.4720 [0.4360, 0.5159]
+CHECKS_DONE Caterpillar_gsdefault

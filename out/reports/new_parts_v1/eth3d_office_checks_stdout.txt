@@ -1,0 +1,43 @@
+~/gs_work_5090/mamba/envs/analysis/lib/python3.15/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+~/gs_work_5090/mamba/envs/analysis/lib/python3.15/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+~/gs_work_5090/mamba/envs/analysis/lib/python3.15/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+~/gs_work_5090/mamba/envs/analysis/lib/python3.15/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[eth3d_office] scope N = 479,779; laser points 48,593,213; tau_scan 0.371 m = 0.371 model units
+[eth3d_office] scope N = 479,779; scan 48,593,213 points (48,593,213 in crop); tau_scan 0.371 m = 0.371 model units; nearest-point check PASS
+[eth3d_office] band_1_2: tau_scan 0.371 m
+  [band_1_2] N = 346,828, pos = 60,175; strata used 5/5; 1,150 blocks of side 0.3712
+    isolation                pooled 0.4531 [0.3540, 0.5696]   within 0.6894 [0.6487, 0.7465]
+    tidi_isolation_k16       pooled 0.4526 [0.3506, 0.5715]   within 0.7041 [0.6604, 0.7628]
+    volume                   pooled 0.4804 [0.4005, 0.5507]   within 0.4915 [0.4299, 0.5843]
+    view_frac                pooled 0.6742 [0.5546, 0.7624]   within 0.5898 [0.5268, 0.6549]
+    splataudit_confidence    pooled 0.4502 [0.3705, 0.5509]   within 0.5554 [0.5188, 0.5891]
+    refine_view_weight       pooled 0.4707 [0.3840, 0.5384]   within 0.4310 [0.3891, 0.4692]
+[eth3d_office] band_2_5: tau_scan 0.371 m
+  [band_2_5] N = 419,604, pos = 132,951; strata used 4/5; 1,080 blocks of side 0.3712
+    isolation                pooled 0.2933 [0.2299, 0.4428]   within 0.6864 [0.6425, 0.7746]
+    tidi_isolation_k16       pooled 0.2797 [0.2148, 0.4348]   within 0.7019 [0.6507, 0.7917]
+    volume                   pooled 0.4850 [0.4394, 0.5548]   within 0.5550 [0.4854, 0.6682]
+    view_frac                pooled 0.6466 [0.5183, 0.7328]   within 0.5962 [0.4931, 0.6684]
+    splataudit_confidence    pooled 0.4285 [0.3706, 0.5170]   within 0.5810 [0.5517, 0.6087]
+    refine_view_weight       pooled 0.3946 [0.3487, 0.4587]   within 0.3718 [0.3197, 0.4309]
+[eth3d_office] band_5_inf: tau_scan 0.371 m
+  [band_5_inf] N = 286,653, pos = 0; strata used 0/5; 973 blocks of side 0.3712
+    isolation                pooled nan [nan, nan]   within nan [nan, nan]
+    tidi_isolation_k16       pooled nan [nan, nan]   within nan [nan, nan]
+    volume                   pooled nan [nan, nan]   within nan [nan, nan]
+    view_frac                pooled nan [nan, nan]   within nan [nan, nan]
+    splataudit_confidence    pooled nan [nan, nan]   within nan [nan, nan]
+    refine_view_weight       pooled nan [nan, nan]   within nan [nan, nan]
+[eth3d_office] boundary: tau_scan 0.371 m
+  [boundary] N = 100,473, pos = 60,175; strata used 5/5; 842 blocks of side 0.3712
+    isolation                pooled 0.4338 [0.3487, 0.5469]   within 0.5387 [0.4174, 0.6313]
+    tidi_isolation_k16       pooled 0.4265 [0.3406, 0.5438]   within 0.5320 [0.4075, 0.6287]
+    volume                   pooled 0.4523 [0.3977, 0.5120]   within 0.4032 [0.3444, 0.5046]
+    view_frac                pooled 0.4432 [0.2968, 0.5630]   within 0.3817 [0.2811, 0.5249]
+    splataudit_confidence    pooled 0.4742 [0.3993, 0.5699]   within 0.5767 [0.4490, 0.6352]
+    refine_view_weight       pooled 0.4817 [0.4070, 0.5480]   within 0.4054 [0.3566, 0.4738]
+CHECKS_DONE eth3d_office

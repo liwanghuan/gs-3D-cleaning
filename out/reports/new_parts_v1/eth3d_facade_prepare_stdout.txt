@@ -1,0 +1,6 @@
+wrote configs/T1_eth3d_facade.yaml
+  scan1.ply: 14,839,399 points
+  scan2.ply: 15,203,963 points
+  scan3.ply: 14,949,141 points
+wrote configs/align_eth3d_facade.yaml
+PREPARED eth3d_facade: 66 training images, 5 camera(s), largest principal-point offset from the image centre +2.15, -0.84 px at the training size; scan 44,992,503 points

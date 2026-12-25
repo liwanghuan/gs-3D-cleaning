@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_kicker.yaml
+  scan1.ply: 25,695,867 points
+  scan2.ply: 25,541,389 points
+wrote configs/align_eth3d_kicker.yaml
+PREPARED eth3d_kicker: 27 training images, 1 camera(s), largest principal-point offset from the image centre +2.49, -0.22 px at the training size; scan 51,237,256 points

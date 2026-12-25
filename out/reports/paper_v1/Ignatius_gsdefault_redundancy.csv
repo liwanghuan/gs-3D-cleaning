@@ -1,0 +1,14 @@
+scene,signal,rho_view_frac,rho_isolation
+Ignatius_gsdefault,view_frac,1.0,-0.24682871123175948
+Ignatius_gsdefault,isolation,-0.2468287112317595,1.0
+Ignatius_gsdefault,contrib_ratio,0.7759033885728486,-0.12063471764149739
+Ignatius_gsdefault,anisotropy,0.1625957588100941,0.019213458621257576
+Ignatius_gsdefault,max_parallax_deg,0.8868169255186973,-0.3651238034759494
+Ignatius_gsdefault,opacity,-0.008999703175379892,0.3833961642746322
+Ignatius_gsdefault,volume,-0.3445374452739574,0.3462557193275085
+Ignatius_gsdefault,scale_max,-0.3207054716852811,0.46766187051993996
+Ignatius_gsdefault,splataudit_confidence,-0.14175708570704487,-0.4995325819451715
+Ignatius_gsdefault,refine_view_weight,0.27789360103448374,0.06611106245653926
+Ignatius_gsdefault,tidi_isolation_k16,-0.3041383362880635,0.9766470268334044
+Ignatius_gsdefault,mean_depth,-0.6894666582167083,0.45753532077835435
+Ignatius_gsdefault,dist_to_reference,-0.7216731482503546,0.49980882394507825

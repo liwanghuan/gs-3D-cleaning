@@ -1,0 +1,14 @@
+scene,signal,rho_view_frac,rho_isolation
+eth3d_delivery_area,view_frac,1.0,0.1549378880340207
+eth3d_delivery_area,isolation,0.1549378880340207,1.0
+eth3d_delivery_area,contrib_ratio,0.49804412029224393,0.1946046456809628
+eth3d_delivery_area,anisotropy,0.33871186571837497,-0.01957326881133706
+eth3d_delivery_area,max_parallax_deg,0.571926539363906,-0.08429061376050759
+eth3d_delivery_area,opacity,0.060981679390757826,0.2399183084937923
+eth3d_delivery_area,volume,-0.18574983344489585,0.24723955789504418
+eth3d_delivery_area,scale_max,0.1787112391287121,0.33451860775606607
+eth3d_delivery_area,splataudit_confidence,-0.25916836950567484,-0.37479069321522623
+eth3d_delivery_area,refine_view_weight,-0.12222930208968537,0.17082986470301914
+eth3d_delivery_area,tidi_isolation_k16,0.15433280465164534,0.9861168522288406
+eth3d_delivery_area,mean_depth,0.49321481630518105,0.34865070942149234
+eth3d_delivery_area,dist_to_reference,-0.39050747615878123,0.3024367233674934

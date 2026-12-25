@@ -1,0 +1,35 @@
+[Ignatius_sub40] scope N = 142,845; laser points 5,016,769; tau_scan 0.417 m = 0.4738 model units
+[Ignatius_sub40] scope N = 142,845; scan 5,016,769 points (4,957,123 in crop); tau_scan 0.417 m = 0.4738 model units; nearest-point check PASS
+[Ignatius_sub40] band_1_2: tau_scan 0.417 m
+  [band_1_2] N = 142,835, pos = 159; strata used 0/5; 33 blocks of side 1.019
+    isolation                pooled 0.9644 [0.9293, 0.9996]   within nan [nan, nan]
+    tidi_isolation_k16       pooled 0.9767 [0.9534, 0.9997]   within nan [nan, nan]
+    volume                   pooled 0.5373 [0.4418, 0.7157]   within nan [nan, nan]
+    view_frac                pooled 0.9337 [0.7956, 0.9753]   within nan [nan, nan]
+    splataudit_confidence    pooled 0.5466 [0.5374, 0.5556]   within nan [nan, nan]
+    refine_view_weight       pooled 0.6763 [0.5861, 0.7684]   within nan [nan, nan]
+[Ignatius_sub40] band_2_5: tau_scan 0.417 m
+  [band_2_5] N = 142,686, pos = 10; strata used 0/5; 28 blocks of side 1.019
+    isolation                pooled 0.9997 [0.9995, 1.0000]   within nan [nan, nan]   !! >0.98
+    tidi_isolation_k16       pooled 0.9998 [0.9997, 1.0000]   within nan [nan, nan]   !! >0.98
+    volume                   pooled 0.8499 [0.8201, 1.0000]   within nan [nan, nan]
+    view_frac                pooled 0.9981 [0.9938, 1.0000]   within nan [nan, nan]   !! >0.98
+    splataudit_confidence    pooled 0.5466 [0.5363, 0.5555]   within nan [nan, nan]
+    refine_view_weight       pooled 0.8726 [0.8515, 0.9512]   within nan [nan, nan]
+[Ignatius_sub40] band_5_inf: tau_scan 0.417 m
+  [band_5_inf] N = 142,676, pos = 0; strata used 0/5; 26 blocks of side 1.019
+    isolation                pooled nan [nan, nan]   within nan [nan, nan]
+    tidi_isolation_k16       pooled nan [nan, nan]   within nan [nan, nan]
+    volume                   pooled nan [nan, nan]   within nan [nan, nan]
+    view_frac                pooled nan [nan, nan]   within nan [nan, nan]
+    splataudit_confidence    pooled nan [nan, nan]   within nan [nan, nan]
+    refine_view_weight       pooled nan [nan, nan]   within nan [nan, nan]
+[Ignatius_sub40] boundary: tau_scan 0.417 m
+  [boundary] N = 461, pos = 159; strata used 0/5; 32 blocks of side 1.019
+    isolation                pooled 0.4637 [0.3021, 0.8552]   within nan [nan, nan]
+    tidi_isolation_k16       pooled 0.4784 [0.3114, 0.8822]   within nan [nan, nan]
+    volume                   pooled 0.3065 [0.2066, 0.4610]   within nan [nan, nan]
+    view_frac                pooled 0.8999 [0.7405, 0.9513]   within nan [nan, nan]
+    splataudit_confidence    pooled 0.5182 [0.5000, 0.5338]   within nan [nan, nan]
+    refine_view_weight       pooled 0.4920 [0.3316, 0.6217]   within nan [nan, nan]
+CHECKS_DONE Ignatius_sub40

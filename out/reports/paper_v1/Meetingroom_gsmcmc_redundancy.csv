@@ -1,0 +1,14 @@
+scene,signal,rho_view_frac,rho_isolation
+Meetingroom_gsmcmc,view_frac,1.0,-0.41985016779647577
+Meetingroom_gsmcmc,isolation,-0.41985016779647577,1.0
+Meetingroom_gsmcmc,contrib_ratio,0.4383248384840145,-0.1051743870709553
+Meetingroom_gsmcmc,anisotropy,-0.006386458999585907,0.028180968248530336
+Meetingroom_gsmcmc,max_parallax_deg,0.67340448149076,-0.5809880025475331
+Meetingroom_gsmcmc,opacity,0.025177238908266553,0.08466880925983722
+Meetingroom_gsmcmc,volume,-0.13838232226647243,0.437970653565861
+Meetingroom_gsmcmc,scale_max,-0.23801191882735478,0.6729511171750359
+Meetingroom_gsmcmc,splataudit_confidence,0.09689326975892601,-0.20065116499120483
+Meetingroom_gsmcmc,refine_view_weight,0.1174761961865715,-0.09046198332193346
+Meetingroom_gsmcmc,tidi_isolation_k16,-0.4470130907258964,0.9848667964788268
+Meetingroom_gsmcmc,mean_depth,-0.612802450965734,0.5285910038788206
+Meetingroom_gsmcmc,dist_to_reference,-0.3110697022545274,0.7622936827550403

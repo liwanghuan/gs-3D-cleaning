@@ -1,0 +1,3 @@
+wrote configs/T1_Meetingroom_gsdefault.yaml
+wrote configs/align_Meetingroom_gsdefault.yaml
+PREPARED Meetingroom_gsdefault: 2,039,258 Gaussians at step 30,000, cameras identical to the official run

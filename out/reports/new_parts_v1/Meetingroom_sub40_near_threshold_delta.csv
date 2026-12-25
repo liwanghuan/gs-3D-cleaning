@@ -1,0 +1,33 @@
+scene,subset,kind,a,b,delta,ci_lo,ci_hi,verdict
+Meetingroom_sub40,band_1_2,within_depth,isolation,splataudit_confidence,0.25139092302958455,0.22934187942157908,0.2773561602484909,a beats b
+Meetingroom_sub40,band_1_2,pooled,isolation,splataudit_confidence,0.22171226819471468,0.1960365095366944,0.24665312836301448,a beats b
+Meetingroom_sub40,band_1_2,within_depth,isolation,refine_view_weight,0.27825752035209916,0.2505054298599931,0.3169740574148487,a beats b
+Meetingroom_sub40,band_1_2,pooled,isolation,refine_view_weight,0.24323140826465406,0.21246113451440246,0.2767351099696184,a beats b
+Meetingroom_sub40,band_1_2,within_depth,tidi_isolation_k16,splataudit_confidence,0.27065503723970274,0.24929906031238402,0.2969519865696854,a beats b
+Meetingroom_sub40,band_1_2,pooled,tidi_isolation_k16,splataudit_confidence,0.24007581474020145,0.21332243169673362,0.2652480548610797,a beats b
+Meetingroom_sub40,band_1_2,within_depth,tidi_isolation_k16,refine_view_weight,0.29752163456221736,0.269721242082767,0.3360857849374861,a beats b
+Meetingroom_sub40,band_1_2,pooled,tidi_isolation_k16,refine_view_weight,0.26159495481014083,0.22974504070404064,0.2954556532499066,a beats b
+Meetingroom_sub40,band_2_5,within_depth,isolation,splataudit_confidence,0.10082996334159022,0.04847252341277766,0.16219066159720116,a beats b
+Meetingroom_sub40,band_2_5,pooled,isolation,splataudit_confidence,0.08384746695956202,0.015487997074583407,0.1611648798240365,a beats b
+Meetingroom_sub40,band_2_5,within_depth,isolation,refine_view_weight,0.06778381211179507,-0.0054912421442715915,0.17955097749069188,no difference
+Meetingroom_sub40,band_2_5,pooled,isolation,refine_view_weight,0.041743815393160744,-0.07445481785781984,0.19115122065979573,no difference
+Meetingroom_sub40,band_2_5,within_depth,tidi_isolation_k16,splataudit_confidence,0.12204479960511883,0.07279139293362315,0.18423442974272558,a beats b
+Meetingroom_sub40,band_2_5,pooled,tidi_isolation_k16,splataudit_confidence,0.10680471380284062,0.03636239247225245,0.18503648438090978,a beats b
+Meetingroom_sub40,band_2_5,within_depth,tidi_isolation_k16,refine_view_weight,0.08899864837532367,0.015814022139173333,0.20380120176481284,a beats b
+Meetingroom_sub40,band_2_5,pooled,tidi_isolation_k16,refine_view_weight,0.06470106223643934,-0.05386197326476149,0.2110942964364533,no difference
+Meetingroom_sub40,band_5_inf,within_depth,isolation,splataudit_confidence,0.30833501911505035,0.2754528444776074,0.341702481831755,a beats b
+Meetingroom_sub40,band_5_inf,pooled,isolation,splataudit_confidence,0.3411455082364063,0.32224731810309754,0.36539283538623957,a beats b
+Meetingroom_sub40,band_5_inf,within_depth,isolation,refine_view_weight,0.7022446040698771,0.6186338945529852,0.7759290547529782,a beats b
+Meetingroom_sub40,band_5_inf,pooled,isolation,refine_view_weight,0.5964501249349673,0.515808102357536,0.679198775035136,a beats b
+Meetingroom_sub40,band_5_inf,within_depth,tidi_isolation_k16,splataudit_confidence,0.3282122713479968,0.2993030984061758,0.3557105181610867,a beats b
+Meetingroom_sub40,band_5_inf,pooled,tidi_isolation_k16,splataudit_confidence,0.3541912770045915,0.33772835809595325,0.3766702015732402,a beats b
+Meetingroom_sub40,band_5_inf,within_depth,tidi_isolation_k16,refine_view_weight,0.7221218563028236,0.6465799330294731,0.7920659609077683,a beats b
+Meetingroom_sub40,band_5_inf,pooled,tidi_isolation_k16,refine_view_weight,0.6094958937031525,0.5252769675389923,0.6911946942413844,a beats b
+Meetingroom_sub40,boundary,within_depth,isolation,splataudit_confidence,0.04701994195337422,0.009987210098114008,0.08279777804523755,a beats b
+Meetingroom_sub40,boundary,pooled,isolation,splataudit_confidence,0.02683232879042019,-0.005471824572540473,0.060439144729608,no difference
+Meetingroom_sub40,boundary,within_depth,isolation,refine_view_weight,0.021068291075273193,-0.022699678166838887,0.06987989378872539,no difference
+Meetingroom_sub40,boundary,pooled,isolation,refine_view_weight,-0.0034278414669285384,-0.044634703876547416,0.0406278447027897,no difference
+Meetingroom_sub40,boundary,within_depth,tidi_isolation_k16,splataudit_confidence,0.05442300341560957,0.015195099638646856,0.09346009857076078,a beats b
+Meetingroom_sub40,boundary,pooled,tidi_isolation_k16,splataudit_confidence,0.0332197011467219,-0.0018646544894801887,0.06779763787385894,no difference
+Meetingroom_sub40,boundary,within_depth,tidi_isolation_k16,refine_view_weight,0.028471352537508543,-0.016210479425638174,0.0773766981511793,no difference
+Meetingroom_sub40,boundary,pooled,tidi_isolation_k16,refine_view_weight,0.002959530889373174,-0.03888107378457306,0.047823805277710435,no difference

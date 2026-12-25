@@ -1,0 +1,45 @@
+loaded 1,000,000 Gaussians
+40 of 230 training views (976x545 px), 155,306 reference points
+computing 3D covariances...
+median reference spacing = 0.02368 scene units; tau = 20.0 x spacing = 0.47364
+
+wrote out/features/Ignatius_gsmcmc.parquet  (1,000,000 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                   count      mean       std        min       25%       50%       75%       max
+gaussian_id        1e+06     5e+05 2.887e+05          0   2.5e+05     5e+05   7.5e+05     1e+06
+x                  1e+06   -0.8596     207.8      -6379    -2.065    0.5676     3.163 2.063e+05
+y                  1e+06   -0.1521     142.1 -1.408e+05   -0.2161     1.334     1.643      4273
+z                  1e+06     1.348     487.2 -4.847e+05   -0.7269     1.022     4.001 3.866e+04
+opacity            1e+06    0.2265    0.2514  3.786e-07   0.06137    0.1328    0.2802         1
+scale_max          1e+06   0.09642    0.7608  6.145e-08   0.01237   0.02424   0.06221       192
+scale_min          1e+06  0.003604    0.0163  4.945e-09 5.882e-05 0.0003744  0.001867     1.933
+volume             1e+06  0.001171    0.2759  6.108e-23 2.247e-09 3.221e-08 5.115e-07       239
+anisotropy         1e+06 1.075e+06 4.075e+07      1.002     13.94     58.08     353.2 1.787e+10
+planarity          1e+06     0.304     0.257   5.23e-08   0.09035    0.2367    0.4638         1
+sh_dc_norm         1e+06     2.024     1.088   0.009143     1.137     1.913     2.782     12.29
+knn_mean           1e+06    0.7912     539.5  0.0008514   0.01688   0.03062   0.08171 5.374e+05
+knn_max            1e+06    0.8605     545.6    0.00158   0.02278   0.04147    0.1178 5.432e+05
+isolation          1e+06     25.84 1.762e+04     0.0278    0.5512         1     2.668 1.755e+07
+view_count         1e+06     18.76     9.738          0        11        16        26        40
+view_frac          1e+06     0.469    0.2435          0     0.275       0.4      0.65         1
+cov_sum            1e+06      3239 9.913e+04          0     30.95     87.94       238 1.757e+07
+cov_max            1e+06     444.9  1.04e+04          0     3.207     9.656     29.51 5.319e+05
+radius_max_px      1e+06     18.62     377.4          0     5.331     9.058     16.26 1.113e+05
+contrib_ratio      1e+06      2.08     1.141          0     1.374     1.706     2.411     34.58
+dist_to_reference  1e+06    0.9264       548  9.902e-05   0.01933   0.04161    0.1079 5.452e+05
+unsupported        1e+06    0.0587    0.2351          0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 1,000,000
+  PASS  scale_min > 0        violations: 0 / 1,000,000
+  PASS  scale_max > 0        violations: 0 / 1,000,000
+  PASS  view_frac in [0,1]   violations: 0 / 1,000,000
+  PASS  all values finite    violations: 0 / 1,000,000
+
+notable but in range:
+         866 / 1,000,000  (0.09%)  view_count == 0 (seen by no sampled view)
+          13 / 1,000,000  (0.00%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+      64,452 / 1,000,000  (6.45%)  scale_min < 1e-6 scene units
+      90,287 / 1,000,000  (9.03%)  anisotropy > 1e4
+
+unsupported (weak floater label): 58,699 of 1,000,000 = 5.87%

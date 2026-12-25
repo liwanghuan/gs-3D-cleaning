@@ -1,0 +1,46 @@
+[eth3d_pipes] N = 467,337; unseen excluded = 225; median COLMAP spacing = 0.01945
+  [L1] N = 467,112, pos = 137,109; strata used 10/10; 3,190 blocks of side 0.389
+    view_frac                pooled 0.8371 [0.8014, 0.8715]   within 0.7928 [0.7535, 0.8235]
+    isolation                pooled 0.5947 [0.5531, 0.6376]   within 0.6171 [0.5845, 0.6508]
+    contrib_ratio            pooled 0.3990 [0.3591, 0.4352]   within 0.4312 [0.3900, 0.4806]
+    anisotropy               pooled 0.3995 [0.3767, 0.4227]   within 0.4148 [0.3906, 0.4388]
+    max_parallax_deg         pooled 0.6237 [0.5735, 0.6818]   within 0.6628 [0.6191, 0.7054]
+    opacity                  pooled 0.4409 [0.4220, 0.4621]   within 0.4445 [0.4258, 0.4683]
+    volume                   pooled 0.6141 [0.5901, 0.6363]   within 0.6075 [0.5854, 0.6329]
+    scale_max                pooled 0.5428 [0.5131, 0.5713]   within 0.5654 [0.5391, 0.5916]
+    splataudit_confidence    pooled 0.4950 [0.4855, 0.5022]   within 0.4984 [0.4919, 0.5046]
+    refine_view_weight       pooled 0.4467 [0.4170, 0.4763]   within 0.4614 [0.4415, 0.4820]
+    tidi_isolation_k16       pooled 0.6029 [0.5581, 0.6484]   within 0.6290 [0.5955, 0.6619]
+    mean_depth               pooled 0.4729 [0.4132, 0.5557]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 445,041, pos = 74,027; strata used 5/5; 2,010 blocks of side 0.389
+    view_frac                pooled 0.5711 [0.5120, 0.6430]   within 0.6101 [0.5492, 0.6647]
+    isolation                pooled 0.5274 [0.4830, 0.5793]   within 0.6970 [0.6582, 0.7438]
+    contrib_ratio            pooled 0.7497 [0.7074, 0.7890]   within 0.7022 [0.6517, 0.7487]
+    anisotropy               pooled 0.4998 [0.4521, 0.5316]   within 0.4495 [0.4161, 0.4821]
+    max_parallax_deg         pooled 0.2227 [0.1708, 0.2779]   within 0.4085 [0.3552, 0.4598]
+    opacity                  pooled 0.5318 [0.5091, 0.5582]   within 0.5037 [0.4785, 0.5272]
+    volume                   pooled 0.5459 [0.5142, 0.5881]   within 0.6217 [0.5962, 0.6561]
+    scale_max                pooled 0.4746 [0.4357, 0.5132]   within 0.5887 [0.5576, 0.6286]
+    splataudit_confidence    pooled 0.5135 [0.5041, 0.5193]   within 0.5150 [0.5049, 0.5266]
+    refine_view_weight       pooled 0.3907 [0.3559, 0.4321]   within 0.4655 [0.4372, 0.4894]
+    tidi_isolation_k16       pooled 0.5247 [0.4787, 0.5795]   within 0.7067 [0.6654, 0.7554]
+    mean_depth               pooled 0.1677 [0.1278, 0.2198]   within nan [nan, nan]
+    dist_to_reference        pooled 0.7943 [0.7369, 0.8457]   within 0.8154 [0.7668, 0.8617]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.048
+            isolation         -0.048          1.000
+        contrib_ratio          0.473          0.168
+           anisotropy          0.228         -0.211
+     max_parallax_deg          0.525         -0.186
+              opacity         -0.145          0.325
+               volume         -0.136          0.522
+            scale_max          0.077          0.585
+splataudit_confidence         -0.093         -0.171
+   refine_view_weight         -0.184          0.120
+   tidi_isolation_k16         -0.070          0.989
+           mean_depth         -0.041          0.374
+    dist_to_reference         -0.671          0.267
+wrote out/reports/paper_v1/eth3d_pipes_*.csv

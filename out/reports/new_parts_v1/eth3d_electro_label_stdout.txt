@@ -1,0 +1,2 @@
+tau_scan 1.549 m; sparse points to scan (m), N = 20,268: p25 0.0079  p50 0.1537  p75 2.7783  p90 7.7188; limit for the median 0.1549 -> PASS
+wrote configs/L2_eth3d_electro.yaml

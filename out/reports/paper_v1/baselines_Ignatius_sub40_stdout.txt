@@ -1,0 +1,14 @@
+[Ignatius_sub40] 2,204,694 Gaussians, 40 evidence views
+  splataudit pass 1: 6,164,213 edges, 93 s
+  splataudit pass 2: 77 s
+splataudit_confidence: 171 s; zero-confidence (d < 4) = 79.05%
+wrote out/features/Ignatius_sub40_paper_baselines.parquet
+                          count    mean    std  ...     50%     75%    max
+splataudit_confidence 2.205e+06 0.04598 0.1527  ...       0       0 0.9716
+splataudit_n_cover    2.205e+06   2.796  5.755  ...       1       3    153
+splataudit_n_mutual   2.205e+06  0.8044  3.573  ...       0       0    139
+refine_view_weight    2.205e+06 0.06075 0.1119  ... 0.01063 0.06794  1.322
+knn_mean_k4           2.205e+06 0.05452 0.1024  ... 0.02176 0.05708  43.73
+knn_mean_k16          2.205e+06 0.09938 0.1627  ... 0.04256   0.112  44.26
+
+[6 rows x 8 columns]

@@ -1,0 +1,46 @@
+[Caterpillar_gsdefault] N = 1,967,440; unseen excluded = 28,247; median COLMAP spacing = 0.015195
+  [L1] N = 1,939,193, pos = 361,685; strata used 7/10; 158,295 blocks of side 0.3039
+    view_frac                pooled 0.8712 [0.8623, 0.8801]   within 0.6938 [0.6777, 0.7086]
+    isolation                pooled 0.8699 [0.8634, 0.8759]   within 0.7926 [0.7771, 0.8091]
+    contrib_ratio            pooled 0.1555 [0.1470, 0.1641]   within 0.4357 [0.4165, 0.4648]
+    anisotropy               pooled 0.4409 [0.4361, 0.4465]   within 0.5447 [0.5352, 0.5574]
+    max_parallax_deg         pooled 0.9335 [0.9294, 0.9379]   within 0.7204 [0.6998, 0.7364]
+    opacity                  pooled 0.3747 [0.3701, 0.3799]   within 0.4119 [0.3968, 0.4281]
+    volume                   pooled 0.7877 [0.7803, 0.7941]   within 0.7238 [0.7093, 0.7361]
+    scale_max                pooled 0.8186 [0.8121, 0.8252]   within 0.7545 [0.7437, 0.7639]
+    splataudit_confidence    pooled 0.5538 [0.5469, 0.5606]   within 0.5306 [0.5207, 0.5416]
+    refine_view_weight       pooled 0.6788 [0.6717, 0.6854]   within 0.4926 [0.4772, 0.5082]
+    tidi_isolation_k16       pooled 0.8945 [0.8887, 0.8999]   within 0.8116 [0.7955, 0.8265]
+    mean_depth               pooled 0.9237 [0.9189, 0.9288]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 629,624, pos = 30,052; strata used 5/5; 1,017 blocks of side 0.3039
+    view_frac                pooled 0.7273 [0.6401, 0.8154]   within 0.5302 [0.4833, 0.5736]
+    isolation                pooled 0.7438 [0.7056, 0.7771]   within 0.7580 [0.7256, 0.7964]
+    contrib_ratio            pooled 0.3967 [0.3627, 0.4332]   within 0.4022 [0.3655, 0.4601]
+    anisotropy               pooled 0.4623 [0.4418, 0.4833]   within 0.4585 [0.4334, 0.5120]
+    max_parallax_deg         pooled 0.9413 [0.9203, 0.9611]   within 0.9220 [0.8997, 0.9448]   !! >0.98
+    opacity                  pooled 0.4121 [0.3829, 0.4443]   within 0.4023 [0.3774, 0.4380]
+    volume                   pooled 0.5233 [0.4804, 0.5697]   within 0.5385 [0.4983, 0.5935]
+    scale_max                pooled 0.4705 [0.4212, 0.5158]   within 0.4777 [0.4455, 0.5499]
+    splataudit_confidence    pooled 0.6530 [0.6286, 0.6721]   within 0.6542 [0.6334, 0.6784]
+    refine_view_weight       pooled 0.4100 [0.3726, 0.4443]   within 0.4539 [0.4272, 0.4866]
+    tidi_isolation_k16       pooled 0.7567 [0.7169, 0.7901]   within 0.7719 [0.7405, 0.8089]
+    mean_depth               pooled 0.7775 [0.7006, 0.8568]   within nan [nan, nan]
+    dist_to_reference        pooled 0.5976 [0.5649, 0.6314]   within 0.6219 [0.5848, 0.6789]
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/max_parallax_deg -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.549
+            isolation         -0.549          1.000
+        contrib_ratio          0.765         -0.380
+           anisotropy          0.140         -0.116
+     max_parallax_deg          0.916         -0.633
+              opacity         -0.063          0.382
+               volume         -0.504          0.562
+            scale_max         -0.510          0.575
+splataudit_confidence         -0.014         -0.412
+   refine_view_weight          0.265          0.036
+   tidi_isolation_k16         -0.601          0.985
+           mean_depth         -0.916          0.631
+    dist_to_reference         -0.759          0.678
+wrote out/reports/paper_v1/Caterpillar_gsdefault_*.csv

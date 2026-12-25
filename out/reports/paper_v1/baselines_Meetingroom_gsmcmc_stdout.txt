@@ -1,0 +1,14 @@
+[Meetingroom_gsmcmc] 1,000,000 Gaussians, 40 evidence views
+  splataudit pass 1: 8,563,057 edges, 80 s
+  splataudit pass 2: 73 s
+splataudit_confidence: 155 s; zero-confidence (d < 4) = 36.83%
+wrote out/features/Meetingroom_gsmcmc_paper_baselines.parquet
+                       count    mean    std  ...     50%     75%       max
+splataudit_confidence  1e+06  0.1084  0.188  ...       0  0.1546    0.9655
+splataudit_n_cover     1e+06   8.563  8.975  ...       6      12        99
+splataudit_n_mutual    1e+06   1.859  3.793  ...       0       2        96
+refine_view_weight     1e+06 0.04305 0.0792  ... 0.01651 0.04345     1.341
+knn_mean_k4            1e+06  0.3052  49.33  ... 0.01277   0.025   4.2e+04
+knn_mean_k16           1e+06   0.421  52.27  ... 0.02389 0.04374 4.267e+04
+
+[6 rows x 8 columns]

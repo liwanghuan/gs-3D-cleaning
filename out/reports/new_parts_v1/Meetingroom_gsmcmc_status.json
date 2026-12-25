@@ -1,0 +1,16 @@
+{
+ "name": "Meetingroom_gsmcmc",
+ "heldout_30000": {
+  "psnr": 26.746776580810547,
+  "ssim": 0.9030726552009583,
+  "lpips": 0.11203619092702866
+ },
+ "part": "gsmcmc",
+ "scene": "Meetingroom",
+ "n_gaussians": 1000000,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.553,
+ "laser_positives": 3743,
+ "laser_scope": 902018
+}

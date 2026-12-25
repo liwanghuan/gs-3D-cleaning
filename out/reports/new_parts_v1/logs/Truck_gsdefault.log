@@ -1,0 +1,248 @@
+[13:25:22] Truck_gsdefault prepare
+wrote configs/T1_Truck_gsdefault.yaml
+wrote configs/align_Truck_gsdefault.yaml
+PREPARED Truck_gsdefault: 3,510,853 Gaussians at step 30,000, cameras identical to the official run
+[13:25:23] Truck_gsdefault align
+Inria images: 251   T&T log poses: 251
+first/last Inria names: 000001.jpg / 000251.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 251; scale Inria->scan = 1.280940
+  centre error: RMS 0.00368  median 0.00286  max 0.01631  (trajectory diagonal 15.759)
+  orientation error (deg): median 0.0856  max 0.3389
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/truck/Truck.ply ...
+  scan points: 8,071,886 total, 7,143,563 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 75,501 of 136,040)
+  NN distance (m): p50 0.0056  p90 0.0249  p99 0.2216
+  within  1 x tau (0.005 m):  45.78%
+  within  2 x tau (0.010 m):  70.22%
+  within  5 x tau (0.025 m):  90.02%
+  within 10 x tau (0.050 m):  94.81%
+
+[2b] diagnostic rigid ICP (max corr 0.050 m, 50 iters) — NOT applied
+  rotation 0.0597 deg, shift at crop centre 0.0101 m
+  RMS over correspondences: 0.0114 -> 0.0104 m
+  NN distance after ICP (m): p50 0.0042  p90 0.0237  p99 0.2218
+
+wrote out/alignment/Truck_gsdefault_to_gt.txt
+[[ 0.57519  -0.153041  1.134258 -2.417054]
+ [-1.142253 -0.156897  0.558075  1.599346]
+ [ 0.072255 -1.26205  -0.206924 -7.155831]
+ [ 0.        0.        0.        1.      ]]
+[13:25:33] Truck_gsdefault label
+transform against the official run Truck_run1: largest difference 0
+L1 tau 0.22614 x scale 1.280940 -> tau_scan 0.29 m; camera-centre RMS 0.00368 m, limit 0.02900 m
+  v1 rule, all 251 cameras: RMS 0.00368 m, limit 0.02900 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.00368 m -> PASS; excluded []
+wrote configs/L2_Truck_gsdefault.yaml
+[13:25:34] Truck_gsdefault features
+loaded 3,510,853 Gaussians
+40 of 219 training views (978x546 px), 136,040 reference points
+computing 3D covariances...
+median reference spacing = 0.01131 scene units; tau = 20.0 x spacing = 0.22614
+
+wrote out/features/Truck_gsdefault.parquet  (3,510,853 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                      count      mean       std       min       25%       50%       75%       max
+gaussian_id       3.511e+06 1.755e+06 1.013e+06         0 8.777e+05 1.755e+06 2.633e+06 3.511e+06
+x                 3.511e+06    -2.263     13.66    -82.92    -7.916   -0.2058      6.28     52.84
+y                 3.511e+06    -2.536     3.886    -29.42    -5.246    -1.384    0.5006     30.71
+z                 3.511e+06    -1.229     16.14      -112    -4.354    0.8092     6.864     68.12
+opacity           3.511e+06    0.4123     0.448  0.000593   0.01129    0.1103    0.9995         1
+scale_max         3.511e+06   0.03648   0.06279 4.744e-07   0.01183   0.02314   0.03945     23.72
+scale_min         3.511e+06  0.002939  0.008851 6.018e-12 0.0001369 0.0006187   0.00234    0.8383
+volume            3.511e+06 4.911e-05  0.004164 5.265e-21 1.994e-09 3.642e-08 5.472e-07     5.828
+anisotropy        3.511e+06 2.724e+04 5.807e+06         1     8.929     29.67     133.8 2.815e+09
+planarity         3.511e+06    0.2923    0.2824 2.265e-08   0.05198    0.1942    0.4767         1
+sh_dc_norm        3.511e+06     1.918      1.08  0.004413      1.06     1.821     2.701     18.21
+knn_mean          3.511e+06   0.03603   0.07441 5.834e-07  0.005975   0.01267   0.03364     27.28
+knn_max           3.511e+06   0.04984    0.1023 3.713e-06   0.00827   0.01761   0.04783      31.3
+isolation         3.511e+06     2.843     5.871 4.603e-05    0.4715         1     2.654      2152
+view_count        3.511e+06     14.16     11.51         0         6        10        20        40
+view_frac         3.511e+06    0.3539    0.2879         0      0.15      0.25       0.5         1
+cov_sum           3.511e+06     809.2 2.429e+04         0     1.992     25.64     163.1 8.186e+06
+cov_max           3.511e+06     147.9      4768         0    0.2833     4.466     23.07  5.34e+05
+radius_max_px     3.511e+06     9.093     35.65         0     2.519     4.378     9.076 2.261e+04
+contrib_ratio     3.511e+06      1.72     1.251         0      1.07     1.207     1.797     28.64
+dist_to_reference 3.511e+06    0.3443    0.6747 3.701e-05   0.03493    0.1494    0.3748     21.37
+unsupported       3.511e+06    0.3864    0.4869         0         0         0         1         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 3,510,853
+  PASS  scale_min > 0        violations: 0 / 3,510,853
+  PASS  scale_max > 0        violations: 0 / 3,510,853
+  PASS  view_frac in [0,1]   violations: 0 / 3,510,853
+  PASS  all values finite    violations: 0 / 3,510,853
+
+notable but in range:
+       9,158 / 3,510,853  (0.26%)  view_count == 0 (seen by no sampled view)
+     346,881 / 3,510,853  (9.88%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+      37,657 / 3,510,853  (1.07%)  scale_min < 1e-6 scene units
+      75,855 / 3,510,853  (2.16%)  anisotropy > 1e4
+
+unsupported (weak floater label): 1,356,625 of 3,510,853 = 38.64%
+[13:25:57] Truck_gsdefault extra
+3,510,853 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Truck_gsdefault_extra.parquet (3,510,853 rows)
+                     count   mean    std        min      25%      50%    75%    max
+mean_depth       3.502e+06  16.73  13.44       3.01    5.318    12.83  22.65  102.1
+max_parallax_deg 3.511e+06  53.71  63.46          0    9.067    19.93  127.3    180
+angular_spread   3.502e+06 0.1586 0.2717 -1.213e-07 0.001523 0.006236 0.2065 0.9756
+contrib_F1       3.502e+06 0.1981 0.1888    0.02502  0.09627   0.1367 0.2151      1
+contrib_F2       3.502e+06  1.314 0.3234          1    1.098    1.182  1.429  5.366
+sh_rest_ratio    3.511e+06      0      0          0        0        0      0      0
+unseen (NaN depth/spread/F1/F2): 9,158
+[13:27:01] Truck_gsdefault scan_label
+Gaussians N = 3,510,853; scan points inside crop = 7,143,563
+inside crop (labelled): 741,838 (21.13%); outside (label missing): 2,769,015
+tau = 0.29 m
+unsupported_scan = 1: 4,514 of 741,838 (0.61%)
+dist_to_scan_m, in crop: p5 0.0013  p25 0.0038  p50 0.0094  p75 0.0217  p95 0.0595  p99 0.1548
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0     1
+L1 unsupported                   
+0                    737275  3679
+1                        49   835
+agreement 99.50%; of L2 positives, L1 also flags 18.50%; of L1 positives, L2 also flags 94.46%
+
+wrote out/features/Truck_gsdefault_L2_label.parquet  sha256 cfe6111a09aabf8a176988ac4293abcd4dad0e2c81335a96cc90c387b0cc4ba1
+laser positives: 4,514 of 741,838 in the scope; at least 100 needed
+[13:27:07] Truck_gsdefault protocol_v1
+[Truck_gsdefault] N = 3,510,853; L1 unsupported = 1,356,625 (38.64%)
+
+[T3] init points 136,040; median init spacing 0.011307; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    344,965 ( 9.83%)  unsupported = 0 (0.00%)
+  far-init  N =  3,165,888 (90.17%)  unsupported = 1,356,625 (42.85%)
+
+scope: seen by >= 1 of 40 views = 3,501,695; excluded unseen = 9,158 (of which L1+ 9,158)
+
+[strata] 10 equal-count bins of mean camera depth; used 8 (min 1000 per class)
+ stratum  depth_lo  depth_hi      N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    3.0101    3.8217 350170    157 350013 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       2    3.8217    4.3258 350169    669 349500 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       3    4.3258    8.4182 350170  33318 316852  True         0.1763     0.8675     0.5964   0.3649            0.8402         0.5000      0.7555      0.2387
+       4    8.4182   11.2715 350169  93872 256297  True         0.3193     0.7811     0.5454   0.4359            0.6773         0.5000      0.7643      0.4587
+       5   11.2715   12.8250 350169 170138 180031  True         0.3890     0.7074     0.5314   0.4725            0.6929         0.5000      0.6983      0.4442
+       6   12.8250   17.4688 350170 159340 190830  True         0.3844     0.7019     0.5703   0.4157            0.6400         0.5000      0.7139      0.3848
+       7   17.4688   20.6493 350169 123022 227147  True         0.4778     0.6463     0.6084   0.4081            0.6099         0.5000      0.6600      0.4475
+       8   20.6493   24.1590 350170 189240 160930  True         0.4859     0.5767     0.6001   0.4463            0.5731         0.5000      0.5913      0.4173
+       9   24.1590   32.8464 350169 253837  96332  True         0.5306     0.5544     0.6170   0.4181            0.6079         0.5000      0.5730      0.4700
+      10   32.8464  102.1147 350170 323874  26296  True         0.4555     0.5717     0.6162   0.4223            0.7006         0.5000      0.5787      0.4304
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max   n_pos   n_neg  n_pos_far   n_far  suspicious
+   contrib_ratio        high      0.2125            0.4023        0.2467            8                 7       0.1763       0.5306 1347467 2154228    1347467 3156730       False
+       view_frac         low      0.8296            0.6759        0.7982            8                 0       0.5544       0.8675 1347467 2154228    1347467 3156730       False
+       isolation        high      0.7176            0.5856        0.6865            8                 0       0.5314       0.6170 1347467 2154228    1347467 3156730       False
+         opacity         low      0.4281            0.4230        0.4301            8                 8       0.3649       0.4725 1347467 2154228    1347467 3156730       False
+max_parallax_deg         low      0.8599            0.6677        0.8337            8                 0       0.5731       0.8402 1347467 2154228    1347467 3156730       False
+   sh_rest_ratio        high      0.5000            0.5000        0.5000            8                 0       0.5000       0.5000 1347467 2154228    1347467 3156730       False
+      contrib_F1        high      0.7577            0.6669        0.7305            8                 0       0.5730       0.7643 1347467 2154228    1347467 3156730       False
+      contrib_F2        high      0.2175            0.4114        0.2567            8                 8       0.2387       0.4700 1347467 2154228    1347467 3156730       False
+sh_rest_ratio removed: the gsplat export has no f_rest
+[13:27:19] Truck_gsdefault baselines
+[Truck_gsdefault] 3,510,853 Gaussians, 40 evidence views
+  splataudit pass 1: 48,167,025 edges, 218 s
+  splataudit pass 2: 217 s
+splataudit_confidence: 437 s; zero-confidence (d < 4) = 36.83%
+wrote out/features/Truck_gsdefault_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 3.511e+06  0.1487  0.2449  ...        0  0.2115 0.9917
+splataudit_n_cover    3.511e+06   13.72   26.27  ...        6      14    526
+splataudit_n_mutual   3.511e+06   5.732   18.84  ...        0       3    451
+refine_view_weight    3.511e+06 0.05308  0.1062  ... 0.006021 0.04981  1.397
+knn_mean_k4           3.511e+06  0.0273 0.05801  ... 0.009281 0.02423  23.33
+knn_mean_k16          3.511e+06 0.04922 0.09555  ...  0.01814   0.049  29.32
+
+[6 rows x 8 columns]
+[13:34:44] Truck_gsdefault paper_v1
+[Truck_gsdefault] N = 3,510,853; unseen excluded = 9,158; median COLMAP spacing = 0.011307
+  [L1] N = 3,501,695, pos = 1,347,467; strata used 8/10; 233,231 blocks of side 0.2261
+    view_frac                pooled 0.8296 [0.8227, 0.8382]   within 0.6759 [0.6684, 0.6834]
+    isolation                pooled 0.7176 [0.7107, 0.7245]   within 0.5856 [0.5793, 0.5915]
+    contrib_ratio            pooled 0.2125 [0.2032, 0.2193]   within 0.4023 [0.3948, 0.4099]
+    anisotropy               pooled 0.5140 [0.5080, 0.5204]   within 0.5488 [0.5419, 0.5549]
+    max_parallax_deg         pooled 0.8599 [0.8534, 0.8667]   within 0.6677 [0.6580, 0.6775]
+    opacity                  pooled 0.4281 [0.4244, 0.4320]   within 0.4230 [0.4168, 0.4296]
+    volume                   pooled 0.5788 [0.5716, 0.5860]   within 0.4759 [0.4682, 0.4826]
+    scale_max                pooled 0.6441 [0.6372, 0.6520]   within 0.5372 [0.5313, 0.5433]
+    splataudit_confidence    pooled 0.5677 [0.5633, 0.5721]   within 0.5617 [0.5565, 0.5670]
+    refine_view_weight       pooled 0.6001 [0.5939, 0.6069]   within 0.4608 [0.4539, 0.4672]
+    tidi_isolation_k16       pooled 0.7437 [0.7368, 0.7508]   within 0.5996 [0.5931, 0.6058]
+    mean_depth               pooled 0.8373 [0.8309, 0.8453]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 741,748, pos = 4,424; strata used 5/5; 1,742 blocks of side 0.2261
+    view_frac                pooled 0.8249 [0.6967, 0.8942]   within 0.5243 [0.4630, 0.5866]   !! >0.98
+    isolation                pooled 0.5520 [0.4489, 0.7221]   within 0.8408 [0.8053, 0.8868]   !! >0.98
+    contrib_ratio            pooled 0.2116 [0.1467, 0.3448]   within 0.5337 [0.4860, 0.5881]
+    anisotropy               pooled 0.5360 [0.4735, 0.6048]   within 0.5467 [0.4999, 0.5874]
+    max_parallax_deg         pooled 0.8529 [0.7236, 0.9159]   within 0.6853 [0.6402, 0.7303]   !! >0.98
+    opacity                  pooled 0.5883 [0.5073, 0.6368]   within 0.4238 [0.3780, 0.4603]
+    volume                   pooled 0.5609 [0.4994, 0.6568]   within 0.7546 [0.7056, 0.8099]
+    scale_max                pooled 0.5991 [0.5099, 0.7556]   within 0.8436 [0.8218, 0.8779]
+    splataudit_confidence    pooled 0.4880 [0.4397, 0.5594]   within 0.5626 [0.5353, 0.5920]
+    refine_view_weight       pooled 0.6053 [0.5497, 0.6375]   within 0.5212 [0.4811, 0.5544]
+    tidi_isolation_k16       pooled 0.5734 [0.4678, 0.7523]   within 0.8574 [0.8223, 0.9021]   !! >0.98
+    mean_depth               pooled 0.8227 [0.6758, 0.8974]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8800 [0.8175, 0.9467]   within 0.9492 [0.9326, 0.9706]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/view_frac, L2_raw/isolation, L2_raw/max_parallax_deg, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.346
+            isolation         -0.346          1.000
+        contrib_ratio          0.790         -0.234
+           anisotropy          0.112         -0.037
+     max_parallax_deg          0.884         -0.440
+              opacity         -0.042          0.325
+               volume         -0.279          0.336
+            scale_max         -0.267          0.420
+splataudit_confidence         -0.029         -0.439
+   refine_view_weight          0.266          0.068
+   tidi_isolation_k16         -0.401          0.979
+           mean_depth         -0.747          0.494
+    dist_to_reference         -0.734          0.489
+wrote out/reports/paper_v1/Truck_gsdefault_*.csv
+[13:41:57] Truck_gsdefault checks
+[Truck_gsdefault] scope N = 741,748; laser points 8,071,886; tau_scan 0.29 m = 0.2264 model units
+[Truck_gsdefault] scope N = 741,748; scan 8,071,886 points (7,143,563 in crop); tau_scan 0.29 m = 0.2264 model units; nearest-point check PASS
+[Truck_gsdefault] band_1_2: tau_scan 0.29 m
+  [band_1_2] N = 738,334, pos = 1,010; strata used 4/5; 1,562 blocks of side 0.2261
+    isolation                pooled 0.9046 [0.8230, 0.9702]   within 0.9513 [0.9162, 0.9842]   !! >0.98
+    tidi_isolation_k16       pooled 0.9180 [0.8467, 0.9791]   within 0.9616 [0.9275, 0.9896]   !! >0.98
+    volume                   pooled 0.7306 [0.6237, 0.8384]   within 0.8103 [0.7364, 0.8793]
+    view_frac                pooled 0.3240 [0.2444, 0.3819]   within 0.3387 [0.2670, 0.3977]
+    splataudit_confidence    pooled 0.6493 [0.6228, 0.6688]   within 0.5913 [0.5674, 0.6181]
+    refine_view_weight       pooled 0.5352 [0.4600, 0.5972]   within 0.4416 [0.3948, 0.4856]
+[Truck_gsdefault] band_2_5: tau_scan 0.29 m
+  [band_2_5] N = 738,481, pos = 1,157; strata used 1/5; 1,532 blocks of side 0.2261
+    isolation                pooled 0.3415 [0.2756, 0.5554]   within 0.3046 [0.2407, 0.4151]
+    tidi_isolation_k16       pooled 0.3385 [0.2682, 0.5567]   within 0.3037 [0.2307, 0.4216]
+    volume                   pooled 0.5287 [0.4703, 0.6681]   within 0.4819 [0.3841, 0.5610]
+    view_frac                pooled 0.9234 [0.7355, 0.9636]   within 0.9825 [0.9144, 0.9930]   !! >0.98
+    splataudit_confidence    pooled 0.3924 [0.3377, 0.5096]   within 0.4079 [0.3500, 0.5419]
+    refine_view_weight       pooled 0.6167 [0.5107, 0.6502]   within 0.7556 [0.6909, 0.7874]
+[Truck_gsdefault] band_5_inf: tau_scan 0.29 m
+  [band_5_inf] N = 739,581, pos = 2,257; strata used 1/5; 1,517 blocks of side 0.2261
+    isolation                pooled 0.5021 [0.4281, 0.6422]   within 0.5188 [0.4473, 0.6608]
+    tidi_isolation_k16       pooled 0.5396 [0.4602, 0.6908]   within 0.5591 [0.4801, 0.7118]
+    volume                   pooled 0.5014 [0.4259, 0.6221]   within 0.4749 [0.3968, 0.5846]
+    view_frac                pooled 0.9985 [0.9955, 0.9998]   within 0.9995 [0.9978, 1.0000]   !! >0.98
+    splataudit_confidence    pooled 0.4647 [0.4011, 0.5500]   within 0.4981 [0.4334, 0.5909]
+    refine_view_weight       pooled 0.6309 [0.5712, 0.6772]   within 0.7513 [0.6991, 0.7882]
+[Truck_gsdefault] boundary: tau_scan 0.29 m
+  [boundary] N = 4,739, pos = 1,010; strata used 4/5; 840 blocks of side 0.2261
+    isolation                pooled 0.5829 [0.4678, 0.7060]   within 0.6511 [0.5826, 0.7262]
+    tidi_isolation_k16       pooled 0.5950 [0.4785, 0.7169]   within 0.6699 [0.5963, 0.7450]
+    volume                   pooled 0.4705 [0.3884, 0.5805]   within 0.5149 [0.4585, 0.5848]
+    view_frac                pooled 0.3645 [0.2760, 0.4852]   within 0.3994 [0.3247, 0.4854]
+    splataudit_confidence    pooled 0.5691 [0.5335, 0.5975]   within 0.5350 [0.5081, 0.5576]
+    refine_view_weight       pooled 0.5676 [0.5011, 0.6327]   within 0.5288 [0.4753, 0.5857]
+CHECKS_DONE Truck_gsdefault
+PART_DONE Truck_gsdefault laser=1

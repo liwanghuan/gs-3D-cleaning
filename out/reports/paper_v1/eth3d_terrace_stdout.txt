@@ -1,0 +1,46 @@
+[eth3d_terrace] N = 1,135,538; unseen excluded = 113; median COLMAP spacing = 0.0664
+  [L1] N = 1,135,425, pos = 29,538; strata used 7/10; 2,193 blocks of side 1.328
+    view_frac                pooled 0.5924 [0.4969, 0.6587]   within 0.6631 [0.5959, 0.7193]
+    isolation                pooled 0.7425 [0.6776, 0.8158]   within 0.7156 [0.6715, 0.7815]
+    contrib_ratio            pooled 0.4299 [0.3666, 0.5067]   within 0.5063 [0.4561, 0.5915]
+    anisotropy               pooled 0.5475 [0.4975, 0.5879]   within 0.4950 [0.4502, 0.5465]
+    max_parallax_deg         pooled 0.7156 [0.6417, 0.7996]   within 0.6198 [0.5457, 0.6910]
+    opacity                  pooled 0.4636 [0.4385, 0.4962]   within 0.4688 [0.4373, 0.4939]
+    volume                   pooled 0.5693 [0.5096, 0.6339]   within 0.6100 [0.5724, 0.6700]
+    scale_max                pooled 0.6342 [0.5770, 0.7073]   within 0.6013 [0.5798, 0.6566]
+    splataudit_confidence    pooled 0.5166 [0.5101, 0.5228]   within 0.5107 [0.5055, 0.5160]
+    refine_view_weight       pooled 0.5919 [0.5502, 0.6494]   within 0.4919 [0.4574, 0.5248]
+    tidi_isolation_k16       pooled 0.7569 [0.6897, 0.8332]   within 0.7343 [0.6899, 0.8040]
+    mean_depth               pooled 0.7072 [0.6368, 0.7938]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 1,127,781, pos = 46,848; strata used 5/5; 2,084 blocks of side 1.328
+    view_frac                pooled 0.3361 [0.2780, 0.4200]   within 0.4011 [0.3419, 0.4695]
+    isolation                pooled 0.6368 [0.5512, 0.7407]   within 0.7100 [0.6684, 0.7838]
+    contrib_ratio            pooled 0.7812 [0.7091, 0.8217]   within 0.7381 [0.6975, 0.7745]
+    anisotropy               pooled 0.6026 [0.5474, 0.6528]   within 0.5802 [0.5288, 0.6134]
+    max_parallax_deg         pooled 0.3423 [0.2723, 0.4516]   within 0.4164 [0.3607, 0.4831]
+    opacity                  pooled 0.5444 [0.5108, 0.5743]   within 0.5201 [0.4975, 0.5425]
+    volume                   pooled 0.5476 [0.4860, 0.6230]   within 0.5863 [0.5491, 0.6404]
+    scale_max                pooled 0.5593 [0.5044, 0.6402]   within 0.6270 [0.5951, 0.6689]
+    splataudit_confidence    pooled 0.5193 [0.5138, 0.5248]   within 0.5186 [0.5124, 0.5240]
+    refine_view_weight       pooled 0.4731 [0.4362, 0.5199]   within 0.5141 [0.4868, 0.5434]
+    tidi_isolation_k16       pooled 0.6412 [0.5503, 0.7502]   within 0.7221 [0.6803, 0.7974]
+    mean_depth               pooled 0.3768 [0.2903, 0.4910]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9104 [0.8851, 0.9422]   within 0.9490 [0.9331, 0.9618]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000          0.065
+            isolation          0.065          1.000
+        contrib_ratio          0.322          0.131
+           anisotropy          0.162         -0.075
+     max_parallax_deg          0.419         -0.298
+              opacity         -0.009          0.350
+               volume         -0.031          0.329
+            scale_max          0.195          0.418
+splataudit_confidence         -0.048         -0.186
+   refine_view_weight         -0.208          0.109
+   tidi_isolation_k16          0.054          0.985
+           mean_depth          0.123          0.343
+    dist_to_reference         -0.099          0.343
+wrote out/reports/paper_v1/eth3d_terrace_*.csv

@@ -1,0 +1,16 @@
+{
+ "name": "Caterpillar_gsmcmc",
+ "heldout_30000": {
+  "psnr": 24.435714721679688,
+  "ssim": 0.8399347066879272,
+  "lpips": 0.14633406698703766
+ },
+ "part": "gsmcmc",
+ "scene": "Caterpillar",
+ "n_gaussians": 1000000,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.476,
+ "laser_positives": 26825,
+ "laser_scope": 336211
+}

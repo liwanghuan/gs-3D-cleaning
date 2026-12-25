@@ -1,0 +1,29 @@
+scene,subset,kind,a,b,delta,ci_lo,ci_hi,verdict
+Caterpillar_gsmcmc,band_1_2,within_depth,isolation,splataudit_confidence,0.12394065680535982,0.09461982953813827,0.16204299388469992,a beats b
+Caterpillar_gsmcmc,band_1_2,pooled,isolation,splataudit_confidence,0.08054480248879226,0.05451874556519772,0.12293872930266653,a beats b
+Caterpillar_gsmcmc,band_1_2,within_depth,isolation,refine_view_weight,0.1702080232608375,0.14382000166582948,0.21629631606659738,a beats b
+Caterpillar_gsmcmc,band_1_2,pooled,isolation,refine_view_weight,0.23123049597048717,0.1792777510843555,0.28193472975759615,a beats b
+Caterpillar_gsmcmc,band_1_2,within_depth,tidi_isolation_k16,splataudit_confidence,0.14484377023130768,0.11134466722930488,0.18963152552203955,a beats b
+Caterpillar_gsmcmc,band_1_2,pooled,tidi_isolation_k16,splataudit_confidence,0.09323393539770009,0.06624281837424496,0.13687887004723276,a beats b
+Caterpillar_gsmcmc,band_1_2,within_depth,tidi_isolation_k16,refine_view_weight,0.19111113668678537,0.15942729405209768,0.24650233750913086,a beats b
+Caterpillar_gsmcmc,band_1_2,pooled,tidi_isolation_k16,refine_view_weight,0.243919628879395,0.19288595931432836,0.29622973830057314,a beats b
+Caterpillar_gsmcmc,band_2_5,within_depth,isolation,splataudit_confidence,0.5714209410606562,0.5185277574819074,0.6226810049264362,a beats b
+Caterpillar_gsmcmc,band_2_5,pooled,isolation,splataudit_confidence,0.5525506686678473,0.5017068884739174,0.603226186635213,a beats b
+Caterpillar_gsmcmc,band_2_5,within_depth,isolation,refine_view_weight,0.5139078669499749,0.4564938556870044,0.5637331756664533,a beats b
+Caterpillar_gsmcmc,band_2_5,pooled,isolation,refine_view_weight,0.6270324601174014,0.5709731202522396,0.6708506232936777,a beats b
+Caterpillar_gsmcmc,band_2_5,within_depth,tidi_isolation_k16,splataudit_confidence,0.5765171475948049,0.5239434975834396,0.6257046041306493,a beats b
+Caterpillar_gsmcmc,band_2_5,pooled,tidi_isolation_k16,splataudit_confidence,0.5579241959691701,0.50678707523622,0.6128246846567533,a beats b
+Caterpillar_gsmcmc,band_2_5,within_depth,tidi_isolation_k16,refine_view_weight,0.5190040734841236,0.45732563395826425,0.5713494751327821,a beats b
+Caterpillar_gsmcmc,band_2_5,pooled,tidi_isolation_k16,refine_view_weight,0.6324059874187242,0.5743382772651385,0.6792988530242878,a beats b
+Caterpillar_gsmcmc,band_5_inf,pooled,isolation,splataudit_confidence,0.5219826078462216,0.3917523110404544,0.6227356520595058,a beats b
+Caterpillar_gsmcmc,band_5_inf,pooled,isolation,refine_view_weight,0.5444403503139192,0.36736709819228663,0.6785546185146374,a beats b
+Caterpillar_gsmcmc,band_5_inf,pooled,tidi_isolation_k16,splataudit_confidence,0.5324498151775404,0.3920093315687358,0.6460475520447394,a beats b
+Caterpillar_gsmcmc,band_5_inf,pooled,tidi_isolation_k16,refine_view_weight,0.554907557645238,0.3767039624802352,0.6871301325574005,a beats b
+Caterpillar_gsmcmc,boundary,within_depth,isolation,splataudit_confidence,-0.07449694633201637,-0.13983771032567321,-0.025454230388062528,b beats a
+Caterpillar_gsmcmc,boundary,pooled,isolation,splataudit_confidence,-0.09163157678399131,-0.16524023726838463,-0.046769242830747994,b beats a
+Caterpillar_gsmcmc,boundary,within_depth,isolation,refine_view_weight,-0.045226097372976504,-0.11178698598405865,-0.004002002766699897,b beats a
+Caterpillar_gsmcmc,boundary,pooled,isolation,refine_view_weight,-0.01799980518324029,-0.09867842086675084,0.042451258605893084,no difference
+Caterpillar_gsmcmc,boundary,within_depth,tidi_isolation_k16,splataudit_confidence,-0.07839853148998743,-0.14948644416055182,-0.023017087178653948,b beats a
+Caterpillar_gsmcmc,boundary,pooled,tidi_isolation_k16,splataudit_confidence,-0.09852203094941575,-0.17932952043280145,-0.051531667868372044,b beats a
+Caterpillar_gsmcmc,boundary,within_depth,tidi_isolation_k16,refine_view_weight,-0.04912768253094757,-0.11829788618346702,-0.00657562409704517,b beats a
+Caterpillar_gsmcmc,boundary,pooled,tidi_isolation_k16,refine_view_weight,-0.024890259348664734,-0.10801321602961365,0.03742575116233212,no difference

@@ -1,0 +1,4 @@
+scene,group,n,n_with_valid_view,share_no_valid_view,median_valid_views,share_behind_majority,share_in_front_majority,share_at_surface_majority,share_hole_majority,method_control
+Ignatius_gsdefault,well_observed,18,18,0.0,14.5,0.16666666666666666,0.0,0.0,0.7777777777777778,pass
+Ignatius_gsdefault,poorly_observed,4620,609,0.8681818181818182,1.0,0.0016420361247947454,0.0,0.0,0.9983579638752053,pass
+Ignatius_gsdefault,negatives,288801,288801,0.0,25.0,7.963961343624157e-05,0.0,0.9967486262166683,0.0027873864702684546,pass

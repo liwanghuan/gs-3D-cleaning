@@ -1,0 +1,3 @@
+wrote configs/T1_Truck_gsdefault.yaml
+wrote configs/align_Truck_gsdefault.yaml
+PREPARED Truck_gsdefault: 3,510,853 Gaussians at step 30,000, cameras identical to the official run

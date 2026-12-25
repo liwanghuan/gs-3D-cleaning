@@ -1,0 +1,5 @@
+transform against the official run Ignatius: largest difference 1e-14
+L1 tau 0.47364 x scale 0.880065 -> tau_scan 0.417 m; camera-centre RMS 0.00295 m, limit 0.04170 m
+  v1 rule, all 263 cameras: RMS 0.00295 m, limit 0.04170 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.00295 m -> PASS; excluded []
+wrote configs/L2_Ignatius_gsmcmc.yaml

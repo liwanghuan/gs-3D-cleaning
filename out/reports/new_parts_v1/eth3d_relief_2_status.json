@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_relief_2",
+ "n_train": 27,
+ "n_test": 4,
+ "n_cameras": 1,
+ "principal_point_offset_px": [
+  2.35,
+  -0.782
+ ],
+ "scan_points": 53972330,
+ "part": "eth3d",
+ "scene": "relief_2",
+ "n_gaussians": 833081,
+ "n_images": 31,
+ "laser_label": "yes",
+ "tau_scan_m": 0.377,
+ "frame_check_median_m": 0.0034179893484060087,
+ "frame_check": "PASS",
+ "laser_positives": 63863,
+ "laser_scope": 825103
+}

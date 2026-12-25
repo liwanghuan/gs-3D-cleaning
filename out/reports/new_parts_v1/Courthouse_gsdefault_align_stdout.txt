@@ -1,0 +1,35 @@
+Inria images: 1106   T&T log poses: 1106
+first/last Inria names: 000001.jpg / 001106.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 1106; scale Inria->scan = 9.265128
+  centre error: RMS 7.07142  median 0.84984  max 89.16178  (trajectory diagonal 135.412)
+  orientation error (deg): median 0.0985  max 179.8679
+
+  cameras with orientation error > 90 deg: 8  ['000292.jpg', '000293.jpg', '000294.jpg', '000402.jpg', '000795.jpg', '000796.jpg', '000880.jpg', '000881.jpg']
+
+[1 after exclusion] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 1098; scale Inria->scan = 9.512889
+  centre error: RMS 0.05370  median 0.03558  max 0.16443  (trajectory diagonal 135.412)
+  orientation error (deg): median 0.0964  max 0.2351
+
+loading laser scan data/tnt/courthouse/Courthouse.ply ...
+  scan points: 59,142,190 total, 59,140,796 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 298,469 of 495,357)
+  NN distance (m): p50 0.0469  p90 0.4789  p99 3.7096
+  within  1 x tau (0.025 m):  30.65%
+  within  2 x tau (0.050 m):  51.94%
+  within  5 x tau (0.125 m):  74.76%
+  within 10 x tau (0.250 m):  84.38%
+
+[2b] diagnostic rigid ICP (max corr 0.250 m, 50 iters) — NOT applied
+  rotation 0.0629 deg, shift at crop centre 0.0320 m
+  RMS over correspondences: 0.0765 -> 0.0742 m
+  NN distance after ICP (m): p50 0.0424  p90 0.4769  p99 3.7225
+
+wrote out/alignment/Courthouse_gsdefault_to_gt.txt
+[[ -7.96284   -1.452587  -4.997823  32.97368 ]
+ [  5.204187  -2.342367  -7.610836 -21.35477 ]
+ [ -0.068469  -9.104854   2.755359 -24.334546]
+ [  0.         0.         0.         1.      ]]

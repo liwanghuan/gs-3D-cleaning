@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_pipes",
+ "n_train": 12,
+ "n_test": 2,
+ "n_cameras": 1,
+ "principal_point_offset_px": [
+  1.445,
+  -2.001
+ ],
+ "scan_points": 24253058,
+ "part": "eth3d",
+ "scene": "pipes",
+ "n_gaussians": 467337,
+ "n_images": 14,
+ "laser_label": "yes",
+ "tau_scan_m": 0.389,
+ "frame_check_median_m": 0.005827900874273956,
+ "frame_check": "PASS",
+ "laser_positives": 74034,
+ "laser_scope": 445220
+}

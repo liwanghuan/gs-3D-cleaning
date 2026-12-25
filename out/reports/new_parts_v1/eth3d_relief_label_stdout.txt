@@ -1,0 +1,2 @@
+tau_scan 0.297 m; sparse points to scan (m), N = 26,516: p25 0.0014  p50 0.0031  p75 0.0079  p90 0.0242; limit for the median 0.0297 -> PASS
+wrote configs/L2_eth3d_relief.yaml

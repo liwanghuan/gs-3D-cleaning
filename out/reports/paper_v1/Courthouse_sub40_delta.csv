@@ -1,0 +1,221 @@
+scene,label,kind,a,b,delta,ci_lo,ci_hi,verdict
+Courthouse_sub40,L1,within_depth,view_frac,isolation,0.2409155724046963,0.1789410149091467,0.2804861225382315,a beats b
+Courthouse_sub40,L1,pooled,view_frac,isolation,0.2277733745244246,0.19721531977562815,0.2571364315805092,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,contrib_ratio,0.35194597054991256,0.31463373043033144,0.38006968030508365,a beats b
+Courthouse_sub40,L1,pooled,view_frac,contrib_ratio,0.49517136726583877,0.46745948004501753,0.5248841216127251,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,anisotropy,0.3428424573885114,0.31091330624263724,0.3776904793370873,a beats b
+Courthouse_sub40,L1,pooled,view_frac,anisotropy,0.4513275374035716,0.41802587143024644,0.4784730805169367,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,max_parallax_deg,0.27648511340411686,0.22776476287186137,0.31860899544886034,a beats b
+Courthouse_sub40,L1,pooled,view_frac,max_parallax_deg,0.20382993855768694,0.16854682676081556,0.2396138910825288,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,opacity,0.3365765671532691,0.3023288432716621,0.38361825631914,a beats b
+Courthouse_sub40,L1,pooled,view_frac,opacity,0.43603125370353785,0.41269688734239574,0.4571550388649798,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,volume,0.23797751077781504,0.19916542381052751,0.26447671990950844,a beats b
+Courthouse_sub40,L1,pooled,view_frac,volume,0.25659865449819297,0.23170907959638318,0.2792916421764677,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,scale_max,0.24549691504926507,0.20425569086760734,0.27734615582097993,a beats b
+Courthouse_sub40,L1,pooled,view_frac,scale_max,0.30207186310411216,0.262975634349227,0.3327188834181436,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,splataudit_confidence,0.33598309997717185,0.30617870124428176,0.35640627291828264,a beats b
+Courthouse_sub40,L1,pooled,view_frac,splataudit_confidence,0.3870728053506183,0.3665652890600111,0.40622895579556867,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,refine_view_weight,0.39765713788803403,0.3628525802154445,0.4453893379778695,a beats b
+Courthouse_sub40,L1,pooled,view_frac,refine_view_weight,0.46979772150620996,0.4401109615988109,0.4935027625268718,a beats b
+Courthouse_sub40,L1,within_depth,view_frac,tidi_isolation_k16,0.226309739159411,0.16052577262786152,0.2678028038657718,a beats b
+Courthouse_sub40,L1,pooled,view_frac,tidi_isolation_k16,0.20631643047074077,0.17490617103075953,0.23618556797193468,a beats b
+Courthouse_sub40,L1,within_depth,isolation,contrib_ratio,0.11103039814521626,0.06430238530654514,0.18053422181867151,a beats b
+Courthouse_sub40,L1,pooled,isolation,contrib_ratio,0.2673979927414142,0.22343056696220584,0.3102736970326224,a beats b
+Courthouse_sub40,L1,within_depth,isolation,anisotropy,0.10192688498381508,0.05333620103692916,0.19442256634902041,a beats b
+Courthouse_sub40,L1,pooled,isolation,anisotropy,0.22355416287914703,0.19793424069336285,0.25216873503286485,a beats b
+Courthouse_sub40,L1,within_depth,isolation,max_parallax_deg,0.03556954099942056,-0.02332073722122612,0.12217604143972303,no difference
+Courthouse_sub40,L1,pooled,isolation,max_parallax_deg,-0.023943435966737647,-0.059992121435820805,0.0005620256180512204,no difference
+Courthouse_sub40,L1,within_depth,isolation,opacity,0.09566099474857281,0.03520856793591461,0.20173905752130933,a beats b
+Courthouse_sub40,L1,pooled,isolation,opacity,0.20825787917911326,0.17819990256042886,0.24590869411413374,a beats b
+Courthouse_sub40,L1,within_depth,isolation,volume,-0.002938061626881261,-0.030563076956094,0.04282911334245743,no difference
+Courthouse_sub40,L1,pooled,isolation,volume,0.02882527997376838,0.008289957813456856,0.0517864920734762,a beats b
+Courthouse_sub40,L1,within_depth,isolation,scale_max,0.0045813426445687755,-0.03601579614525189,0.06435865526142792,no difference
+Courthouse_sub40,L1,pooled,isolation,scale_max,0.07429848857968757,0.05406420834908686,0.09578141619385105,a beats b
+Courthouse_sub40,L1,within_depth,isolation,splataudit_confidence,0.09506752757247555,0.07058301850581557,0.138182893500012,a beats b
+Courthouse_sub40,L1,pooled,isolation,splataudit_confidence,0.1592994308261937,0.14158009142278272,0.18139683784988955,a beats b
+Courthouse_sub40,L1,within_depth,isolation,refine_view_weight,0.15674156548333773,0.09831212588224368,0.2621880753000672,a beats b
+Courthouse_sub40,L1,pooled,isolation,refine_view_weight,0.24202434698178538,0.21174770120477227,0.27688043818440744,a beats b
+Courthouse_sub40,L1,within_depth,isolation,tidi_isolation_k16,-0.014605833245285305,-0.018838167372214058,-0.012176218504986852,b beats a
+Courthouse_sub40,L1,pooled,isolation,tidi_isolation_k16,-0.021456944053683813,-0.02342903038027034,-0.01989227608793251,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,anisotropy,-0.009103513161401178,-0.04051254375422856,0.041422169758009296,no difference
+Courthouse_sub40,L1,pooled,contrib_ratio,anisotropy,-0.04384382986226715,-0.08194258091603505,-0.013924618503058261,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,max_parallax_deg,-0.0754608571457957,-0.11703783274014787,-0.015802078962762343,b beats a
+Courthouse_sub40,L1,pooled,contrib_ratio,max_parallax_deg,-0.29134142870815183,-0.3450962005460394,-0.25119804951044583,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,opacity,-0.015369403396643444,-0.04651713068796327,0.04228123387112273,no difference
+Courthouse_sub40,L1,pooled,contrib_ratio,opacity,-0.05914011356230092,-0.0858987073664929,-0.03193737104102102,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,volume,-0.11396845977209752,-0.14735117969901074,-0.08236732150460334,b beats a
+Courthouse_sub40,L1,pooled,contrib_ratio,volume,-0.2385727127676458,-0.267071272948508,-0.21172483165044595,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,scale_max,-0.10644905550064748,-0.14530411436819338,-0.07147976957576256,b beats a
+Courthouse_sub40,L1,pooled,contrib_ratio,scale_max,-0.1930995041617266,-0.22957195372018163,-0.1592758233632479,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,splataudit_confidence,-0.015962870572740706,-0.060809530571454024,0.016522889544240006,no difference
+Courthouse_sub40,L1,pooled,contrib_ratio,splataudit_confidence,-0.10809856191522049,-0.1460324074455913,-0.07831277489492251,b beats a
+Courthouse_sub40,L1,within_depth,contrib_ratio,refine_view_weight,0.04571116733812147,0.01412656224999355,0.10114223452714716,a beats b
+Courthouse_sub40,L1,pooled,contrib_ratio,refine_view_weight,-0.025373645759628805,-0.056102477027139226,0.005105069537559443,no difference
+Courthouse_sub40,L1,within_depth,contrib_ratio,tidi_isolation_k16,-0.12563623139050156,-0.19907171412509697,-0.07761851019650683,b beats a
+Courthouse_sub40,L1,pooled,contrib_ratio,tidi_isolation_k16,-0.288854936795098,-0.33330779088303353,-0.24353809528336834,b beats a
+Courthouse_sub40,L1,within_depth,anisotropy,max_parallax_deg,-0.06635734398439452,-0.10096107958401492,-0.03422707700851837,b beats a
+Courthouse_sub40,L1,pooled,anisotropy,max_parallax_deg,-0.24749759884588468,-0.2806752669229893,-0.22085160236702325,b beats a
+Courthouse_sub40,L1,within_depth,anisotropy,opacity,-0.006265890235242266,-0.024576916029310687,0.019770329145940683,no difference
+Courthouse_sub40,L1,pooled,anisotropy,opacity,-0.015296283700033775,-0.031016305082072825,0.004085859054795577,no difference
+Courthouse_sub40,L1,within_depth,anisotropy,volume,-0.10486494661069634,-0.1591250227839723,-0.0745034873252168,b beats a
+Courthouse_sub40,L1,pooled,anisotropy,volume,-0.19472888290537865,-0.21840470331071912,-0.16900975855154138,b beats a
+Courthouse_sub40,L1,within_depth,anisotropy,scale_max,-0.0973455423392463,-0.1384864634119195,-0.07561962469685854,b beats a
+Courthouse_sub40,L1,pooled,anisotropy,scale_max,-0.14925567429945946,-0.16801033782770586,-0.12583820749181088,b beats a
+Courthouse_sub40,L1,within_depth,anisotropy,splataudit_confidence,-0.006859357411339528,-0.05544473818611601,0.027382244071236145,no difference
+Courthouse_sub40,L1,pooled,anisotropy,splataudit_confidence,-0.06425473205295335,-0.08281043896941383,-0.04447276447092023,b beats a
+Courthouse_sub40,L1,within_depth,anisotropy,refine_view_weight,0.05481468049952265,0.037750296540568745,0.07802641133909859,a beats b
+Courthouse_sub40,L1,pooled,anisotropy,refine_view_weight,0.018470184102638343,0.003051717486410456,0.035271342900558854,a beats b
+Courthouse_sub40,L1,within_depth,anisotropy,tidi_isolation_k16,-0.11653271822910038,-0.2123352141519636,-0.06591414322615616,b beats a
+Courthouse_sub40,L1,pooled,anisotropy,tidi_isolation_k16,-0.24501110693283085,-0.2754789241087906,-0.21835305451196552,b beats a
+Courthouse_sub40,L1,within_depth,max_parallax_deg,opacity,0.06009145374915226,0.03305843546913721,0.1052275464370003,a beats b
+Courthouse_sub40,L1,pooled,max_parallax_deg,opacity,0.2322013151458509,0.20000766149761937,0.27040725718698877,a beats b
+Courthouse_sub40,L1,within_depth,max_parallax_deg,volume,-0.03850760262630182,-0.09126337808659693,0.008727545051564645,no difference
+Courthouse_sub40,L1,pooled,max_parallax_deg,volume,0.05276871594050603,0.023450342753279337,0.09253699973894515,a beats b
+Courthouse_sub40,L1,within_depth,max_parallax_deg,scale_max,-0.03098819835485178,-0.07356109059560033,0.014058411456407405,no difference
+Courthouse_sub40,L1,pooled,max_parallax_deg,scale_max,0.09824192454642522,0.07216375171389526,0.13589035312025993,a beats b
+Courthouse_sub40,L1,within_depth,max_parallax_deg,splataudit_confidence,0.059497986573054995,0.0038157294350515555,0.10572222153393028,a beats b
+Courthouse_sub40,L1,pooled,max_parallax_deg,splataudit_confidence,0.18324286679293134,0.15891776363343552,0.21197014191684585,a beats b
+Courthouse_sub40,L1,within_depth,max_parallax_deg,refine_view_weight,0.12117202448391717,0.09249227613776441,0.1622770900684226,a beats b
+Courthouse_sub40,L1,pooled,max_parallax_deg,refine_view_weight,0.265967782948523,0.24115874878141708,0.2971976383368409,a beats b
+Courthouse_sub40,L1,within_depth,max_parallax_deg,tidi_isolation_k16,-0.05017537424470586,-0.14175556999676778,0.0099393989698177,no difference
+Courthouse_sub40,L1,pooled,max_parallax_deg,tidi_isolation_k16,0.0024864919130538343,-0.022933342716313712,0.038224344652792897,no difference
+Courthouse_sub40,L1,within_depth,opacity,volume,-0.09859905637545407,-0.16063436679259152,-0.06353380183323007,b beats a
+Courthouse_sub40,L1,pooled,opacity,volume,-0.17943259920534488,-0.20463126122823916,-0.1541202087634505,b beats a
+Courthouse_sub40,L1,within_depth,opacity,scale_max,-0.09107965210400404,-0.13957468229475592,-0.05904490636775282,b beats a
+Courthouse_sub40,L1,pooled,opacity,scale_max,-0.1339593905994257,-0.16290245692886873,-0.10814735753495949,b beats a
+Courthouse_sub40,L1,within_depth,opacity,splataudit_confidence,-0.0005934671760972621,-0.06450264021882213,0.04149214982361426,no difference
+Courthouse_sub40,L1,pooled,opacity,splataudit_confidence,-0.04895844835291957,-0.07531182718020565,-0.02878059662430017,b beats a
+Courthouse_sub40,L1,within_depth,opacity,refine_view_weight,0.061080570734764916,0.04883236100198174,0.0704479433684424,a beats b
+Courthouse_sub40,L1,pooled,opacity,refine_view_weight,0.03376646780267212,0.021880646069023544,0.04524689027553835,a beats b
+Courthouse_sub40,L1,within_depth,opacity,tidi_isolation_k16,-0.11026682799385812,-0.22132198230337238,-0.04743241512609733,b beats a
+Courthouse_sub40,L1,pooled,opacity,tidi_isolation_k16,-0.22971482323279707,-0.26853944964351434,-0.19864649142574967,b beats a
+Courthouse_sub40,L1,within_depth,volume,scale_max,0.007519404271450036,-0.008568595766900187,0.027616047775221874,no difference
+Courthouse_sub40,L1,pooled,volume,scale_max,0.04547320860591919,0.03010561165063057,0.06007896609913387,a beats b
+Courthouse_sub40,L1,within_depth,volume,splataudit_confidence,0.09800558919935681,0.07383094302496716,0.12548581245801,a beats b
+Courthouse_sub40,L1,pooled,volume,splataudit_confidence,0.1304741508524253,0.10603014679201085,0.15226515265522073,a beats b
+Courthouse_sub40,L1,within_depth,volume,refine_view_weight,0.159679627110219,0.12521543453525777,0.2179558619998326,a beats b
+Courthouse_sub40,L1,pooled,volume,refine_view_weight,0.213199067008017,0.19161908869461325,0.23334474961830143,a beats b
+Courthouse_sub40,L1,within_depth,volume,tidi_isolation_k16,-0.011667771618404044,-0.06168293010986008,0.01817619966109843,no difference
+Courthouse_sub40,L1,pooled,volume,tidi_isolation_k16,-0.050282224027452194,-0.0739958909948472,-0.028547827271621397,b beats a
+Courthouse_sub40,L1,within_depth,scale_max,splataudit_confidence,0.09048618492790678,0.0577193135858462,0.12272569558448833,a beats b
+Courthouse_sub40,L1,pooled,scale_max,splataudit_confidence,0.08500094224650612,0.05752906319103461,0.11115929989003452,a beats b
+Courthouse_sub40,L1,within_depth,scale_max,refine_view_weight,0.15216022283876895,0.12699590306696829,0.19444804374603358,a beats b
+Courthouse_sub40,L1,pooled,scale_max,refine_view_weight,0.1677258584020978,0.1459499046009867,0.19041520443534132,a beats b
+Courthouse_sub40,L1,within_depth,scale_max,tidi_isolation_k16,-0.01918717588985408,-0.08364174523124543,0.023173030552411756,no difference
+Courthouse_sub40,L1,pooled,scale_max,tidi_isolation_k16,-0.09575543263337138,-0.11766738305920976,-0.0742674823973036,b beats a
+Courthouse_sub40,L1,within_depth,splataudit_confidence,refine_view_weight,0.06167403791086218,0.021622639576739915,0.12312546191240947,a beats b
+Courthouse_sub40,L1,pooled,splataudit_confidence,refine_view_weight,0.08272491615559169,0.061582845136309614,0.10508790890371761,a beats b
+Courthouse_sub40,L1,within_depth,splataudit_confidence,tidi_isolation_k16,-0.10967336081776086,-0.15686866131992427,-0.08351738820626117,b beats a
+Courthouse_sub40,L1,pooled,splataudit_confidence,tidi_isolation_k16,-0.1807563748798775,-0.20451073302599973,-0.1625944711472714,b beats a
+Courthouse_sub40,L1,within_depth,refine_view_weight,tidi_isolation_k16,-0.17134739872862303,-0.2801116069212143,-0.11053474587675471,b beats a
+Courthouse_sub40,L1,pooled,refine_view_weight,tidi_isolation_k16,-0.2634812910354692,-0.29917833528806415,-0.23196965670673406,b beats a
+Courthouse_sub40,L2_raw,within_depth,view_frac,isolation,-0.176833194393466,-0.23162300229733015,-0.1344540935696574,b beats a
+Courthouse_sub40,L2_raw,pooled,view_frac,isolation,-0.13296501975811326,-0.190161004046087,-0.0797215354783376,b beats a
+Courthouse_sub40,L2_raw,within_depth,view_frac,contrib_ratio,0.11392762382391763,0.052734497741298805,0.1638299539519002,a beats b
+Courthouse_sub40,L2_raw,pooled,view_frac,contrib_ratio,0.18125081541667087,0.1203977313213995,0.23751016962718108,a beats b
+Courthouse_sub40,L2_raw,within_depth,view_frac,anisotropy,0.1481455905549489,0.10316324926495102,0.18556944232385744,a beats b
+Courthouse_sub40,L2_raw,pooled,view_frac,anisotropy,0.18800475093685626,0.13702740368068328,0.22909454785262584,a beats b
+Courthouse_sub40,L2_raw,within_depth,view_frac,max_parallax_deg,0.24440461939319397,0.1784810241509744,0.29763607539011383,a beats b
+Courthouse_sub40,L2_raw,pooled,view_frac,max_parallax_deg,0.21714381915205594,0.15563900326167363,0.27499334798230496,a beats b
+Courthouse_sub40,L2_raw,within_depth,view_frac,opacity,0.23115776620895612,0.191538262571819,0.26388735141725467,a beats b
+Courthouse_sub40,L2_raw,pooled,view_frac,opacity,0.28011138073352426,0.2417219811316585,0.31317129624669837,a beats b
+Courthouse_sub40,L2_raw,within_depth,view_frac,volume,-0.04864060393256331,-0.09900257013246055,-0.00800601437771132,b beats a
+Courthouse_sub40,L2_raw,pooled,view_frac,volume,-0.014791232145165756,-0.06055677951643414,0.030008692468562543,no difference
+Courthouse_sub40,L2_raw,within_depth,view_frac,scale_max,-0.044759270866602474,-0.09772819035309172,-0.0020002251885157503,b beats a
+Courthouse_sub40,L2_raw,pooled,view_frac,scale_max,-0.004685364888690757,-0.054642799111167435,0.04629348638859932,no difference
+Courthouse_sub40,L2_raw,within_depth,view_frac,splataudit_confidence,0.06529576279888605,0.020460520652552865,0.10005046738458813,a beats b
+Courthouse_sub40,L2_raw,pooled,view_frac,splataudit_confidence,0.10257012942320776,0.05530083588072331,0.14594268941664978,a beats b
+Courthouse_sub40,L2_raw,within_depth,view_frac,refine_view_weight,0.1962189706350641,0.14605579662288315,0.2379075658009472,a beats b
+Courthouse_sub40,L2_raw,pooled,view_frac,refine_view_weight,0.23581948808587294,0.19022857567635826,0.27744561321628924,a beats b
+Courthouse_sub40,L2_raw,within_depth,view_frac,tidi_isolation_k16,-0.19688157812335594,-0.25209364888975416,-0.15353453841542503,b beats a
+Courthouse_sub40,L2_raw,pooled,view_frac,tidi_isolation_k16,-0.15280210063691757,-0.2114171106746599,-0.09982293265619821,b beats a
+Courthouse_sub40,L2_raw,within_depth,isolation,contrib_ratio,0.29076081821738364,0.25550596475812526,0.33022837634961594,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,contrib_ratio,0.31421583517478413,0.2749025467839643,0.3580014079396708,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,anisotropy,0.3249787849484149,0.3012441292646907,0.35338089598755856,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,anisotropy,0.3209697706949695,0.2925740377017579,0.3510861014072948,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,max_parallax_deg,0.42123781378666,0.37920238322036076,0.4588897814879926,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,max_parallax_deg,0.3501088389101692,0.3022320218606742,0.38850778653654683,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,opacity,0.4079909606024221,0.37634607494306155,0.441239861924505,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,opacity,0.4130764004916375,0.37675989716489133,0.4468044960879718,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,volume,0.1281925904609027,0.10742250992243042,0.15282778757728435,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,volume,0.1181737876129475,0.09420819481142666,0.1462218311229881,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,scale_max,0.13207392352686353,0.10297549973807422,0.15642110067998763,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,scale_max,0.1282796548694225,0.10076469162808292,0.154876014636184,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,splataudit_confidence,0.24212895719235206,0.224842312396436,0.26134999371078993,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,splataudit_confidence,0.235535149181321,0.21695010643637364,0.2557248759907373,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,refine_view_weight,0.3730521650285301,0.34351939976380835,0.40533736662345754,a beats b
+Courthouse_sub40,L2_raw,pooled,isolation,refine_view_weight,0.3687845078439862,0.33838941764510283,0.4046787198380969,a beats b
+Courthouse_sub40,L2_raw,within_depth,isolation,tidi_isolation_k16,-0.02004838372988993,-0.022157587491009705,-0.01806446529901008,b beats a
+Courthouse_sub40,L2_raw,pooled,isolation,tidi_isolation_k16,-0.019837080878804314,-0.021770282935158,-0.0178589909720275,b beats a
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,anisotropy,0.03421796673103128,-0.004424503749265107,0.07117295118407199,no difference
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,anisotropy,0.0067539355201853835,-0.0363176885623197,0.046776962217241876,no difference
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,max_parallax_deg,0.13047699556927633,0.06923222549578979,0.18470982468241604,a beats b
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,max_parallax_deg,0.035893003735385065,-0.037206449192433086,0.10069582582570162,no difference
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,opacity,0.11723014238503848,0.08766517419728444,0.1536528246167256,a beats b
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,opacity,0.09886056531685339,0.06094043185606467,0.13305535451362827,a beats b
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,volume,-0.16256822775648094,-0.19121217730292084,-0.13309612626048317,b beats a
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,volume,-0.19604204756183663,-0.23014582982746468,-0.16529802003321176,b beats a
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,scale_max,-0.1586868946905201,-0.19183209142786198,-0.11667329432789834,b beats a
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,scale_max,-0.18593618030536163,-0.22337035149027643,-0.14469618359548658,b beats a
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,splataudit_confidence,-0.048631861025031586,-0.08423312319258738,-0.013971354030170547,b beats a
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,splataudit_confidence,-0.07868068599346312,-0.12258038362948577,-0.041307482098866186,b beats a
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,refine_view_weight,0.08229134681114647,0.045405545386004754,0.11949376573388087,a beats b
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,refine_view_weight,0.05456867266920207,0.010388045201052713,0.09534806578234678,a beats b
+Courthouse_sub40,L2_raw,within_depth,contrib_ratio,tidi_isolation_k16,-0.3108092019472736,-0.3522051784221,-0.2756346067205371,b beats a
+Courthouse_sub40,L2_raw,pooled,contrib_ratio,tidi_isolation_k16,-0.33405291605358844,-0.37876219220864843,-0.2943285567226563,b beats a
+Courthouse_sub40,L2_raw,within_depth,anisotropy,max_parallax_deg,0.09625902883824505,0.056459744655917715,0.1277099930733123,a beats b
+Courthouse_sub40,L2_raw,pooled,anisotropy,max_parallax_deg,0.02913906821519968,-0.01552535779682889,0.06836175213947393,no difference
+Courthouse_sub40,L2_raw,within_depth,anisotropy,opacity,0.0830121756540072,0.061109632300012776,0.1062447432631048,a beats b
+Courthouse_sub40,L2_raw,pooled,anisotropy,opacity,0.092106629796668,0.07050280177261893,0.11362088582527441,a beats b
+Courthouse_sub40,L2_raw,within_depth,anisotropy,volume,-0.19678619448751222,-0.23246992634643504,-0.16689879683052655,b beats a
+Courthouse_sub40,L2_raw,pooled,anisotropy,volume,-0.202795983082022,-0.23460620840277913,-0.17481992491789083,b beats a
+Courthouse_sub40,L2_raw,within_depth,anisotropy,scale_max,-0.1929048614215514,-0.21833016992346962,-0.1718001089099353,b beats a
+Courthouse_sub40,L2_raw,pooled,anisotropy,scale_max,-0.19269011582554701,-0.2141629745024042,-0.170655786885424,b beats a
+Courthouse_sub40,L2_raw,within_depth,anisotropy,splataudit_confidence,-0.08284982775606287,-0.10125068198736617,-0.06501085041597685,b beats a
+Courthouse_sub40,L2_raw,pooled,anisotropy,splataudit_confidence,-0.0854346215136485,-0.10239666489669534,-0.06801125072175865,b beats a
+Courthouse_sub40,L2_raw,within_depth,anisotropy,refine_view_weight,0.04807338008011519,0.0278298459750738,0.06486152482825071,a beats b
+Courthouse_sub40,L2_raw,pooled,anisotropy,refine_view_weight,0.047814737149016684,0.026789118943530567,0.06786728851493368,a beats b
+Courthouse_sub40,L2_raw,within_depth,anisotropy,tidi_isolation_k16,-0.34502716867830485,-0.3727259605224589,-0.32140902328119986,b beats a
+Courthouse_sub40,L2_raw,pooled,anisotropy,tidi_isolation_k16,-0.34080685157377383,-0.37174297898230924,-0.3117153932861498,b beats a
+Courthouse_sub40,L2_raw,within_depth,max_parallax_deg,opacity,-0.01324685318423785,-0.049085896456597077,0.03184748569158504,no difference
+Courthouse_sub40,L2_raw,pooled,max_parallax_deg,opacity,0.06296756158146832,0.02027457117140493,0.10657509230466394,a beats b
+Courthouse_sub40,L2_raw,within_depth,max_parallax_deg,volume,-0.2930452233257573,-0.3373398576442366,-0.2521041209167218,b beats a
+Courthouse_sub40,L2_raw,pooled,max_parallax_deg,volume,-0.2319350512972217,-0.27224514761985597,-0.1869357637537535,b beats a
+Courthouse_sub40,L2_raw,within_depth,max_parallax_deg,scale_max,-0.28916389025979644,-0.3298870958728504,-0.2486816286226813,b beats a
+Courthouse_sub40,L2_raw,pooled,max_parallax_deg,scale_max,-0.2218291840407467,-0.26430466691006743,-0.17587308168167995,b beats a
+Courthouse_sub40,L2_raw,within_depth,max_parallax_deg,splataudit_confidence,-0.17910885659430792,-0.21898609866602442,-0.13915763832353942,b beats a
+Courthouse_sub40,L2_raw,pooled,max_parallax_deg,splataudit_confidence,-0.11457368972884818,-0.15660975487825918,-0.06939337819729603,b beats a
+Courthouse_sub40,L2_raw,within_depth,max_parallax_deg,refine_view_weight,-0.04818564875812986,-0.0800630823028395,-0.011258307375194858,b beats a
+Courthouse_sub40,L2_raw,pooled,max_parallax_deg,refine_view_weight,0.018675668933817002,-0.017367325802076065,0.05561920928476383,no difference
+Courthouse_sub40,L2_raw,within_depth,max_parallax_deg,tidi_isolation_k16,-0.4412861975165499,-0.47987473856468965,-0.39852060957074376,b beats a
+Courthouse_sub40,L2_raw,pooled,max_parallax_deg,tidi_isolation_k16,-0.3699459197889735,-0.4074983843108198,-0.32187791655223724,b beats a
+Courthouse_sub40,L2_raw,within_depth,opacity,volume,-0.2797983701415194,-0.3107276146032449,-0.2515519216228014,b beats a
+Courthouse_sub40,L2_raw,pooled,opacity,volume,-0.29490261287869,-0.3238100453895157,-0.2700844422139014,b beats a
+Courthouse_sub40,L2_raw,within_depth,opacity,scale_max,-0.2759170370755586,-0.3059372084252302,-0.24962575556223868,b beats a
+Courthouse_sub40,L2_raw,pooled,opacity,scale_max,-0.284796745622215,-0.31299047602213625,-0.2572163873193629,b beats a
+Courthouse_sub40,L2_raw,within_depth,opacity,splataudit_confidence,-0.16586200341007007,-0.1875173719479919,-0.13935151745530377,b beats a
+Courthouse_sub40,L2_raw,pooled,opacity,splataudit_confidence,-0.1775412513103165,-0.20003187112187154,-0.15059154813452405,b beats a
+Courthouse_sub40,L2_raw,within_depth,opacity,refine_view_weight,-0.03493879557389201,-0.049579930190772996,-0.022048690667840664,b beats a
+Courthouse_sub40,L2_raw,pooled,opacity,refine_view_weight,-0.04429189264765132,-0.06149376148283991,-0.030584443561867253,b beats a
+Courthouse_sub40,L2_raw,within_depth,opacity,tidi_isolation_k16,-0.42803934433231206,-0.4616935286976676,-0.39547377688507734,b beats a
+Courthouse_sub40,L2_raw,pooled,opacity,tidi_isolation_k16,-0.43291348137044183,-0.4671952794842155,-0.39420471381261224,b beats a
+Courthouse_sub40,L2_raw,within_depth,volume,scale_max,0.0038813330659608347,-0.016119788288339,0.02293322590474661,no difference
+Courthouse_sub40,L2_raw,pooled,volume,scale_max,0.010105867256474999,-0.007779146710322778,0.028729494884556745,no difference
+Courthouse_sub40,L2_raw,within_depth,volume,splataudit_confidence,0.11393636673144936,0.09035583586884685,0.14086695771588517,a beats b
+Courthouse_sub40,L2_raw,pooled,volume,splataudit_confidence,0.11736136156837351,0.09425525185736533,0.1435574886960267,a beats b
+Courthouse_sub40,L2_raw,within_depth,volume,refine_view_weight,0.2448595745676274,0.2191270591530465,0.2746844470495923,a beats b
+Courthouse_sub40,L2_raw,pooled,volume,refine_view_weight,0.2506107202310387,0.22355669246705873,0.28217127133661385,a beats b
+Courthouse_sub40,L2_raw,within_depth,volume,tidi_isolation_k16,-0.14824097419079263,-0.17281183968656963,-0.1268743346727051,b beats a
+Courthouse_sub40,L2_raw,pooled,volume,tidi_isolation_k16,-0.13801086849175181,-0.16711610720749417,-0.11278189544127298,b beats a
+Courthouse_sub40,L2_raw,within_depth,scale_max,splataudit_confidence,0.11005503366548852,0.0802864641026971,0.13714244524677385,a beats b
+Courthouse_sub40,L2_raw,pooled,scale_max,splataudit_confidence,0.10725549431189851,0.08090282251784901,0.13359583193765748,a beats b
+Courthouse_sub40,L2_raw,within_depth,scale_max,refine_view_weight,0.24097824150166658,0.21063216530575213,0.26943041782072696,a beats b
+Courthouse_sub40,L2_raw,pooled,scale_max,refine_view_weight,0.2405048529745637,0.2134907998922339,0.2670920955175945,a beats b
+Courthouse_sub40,L2_raw,within_depth,scale_max,tidi_isolation_k16,-0.15212230725675346,-0.17704943597402745,-0.12382747270384295,b beats a
+Courthouse_sub40,L2_raw,pooled,scale_max,tidi_isolation_k16,-0.1481167357482268,-0.17383625794636323,-0.11945559518599509,b beats a
+Courthouse_sub40,L2_raw,within_depth,splataudit_confidence,refine_view_weight,0.13092320783617806,0.1059597403100011,0.14905625700931205,a beats b
+Courthouse_sub40,L2_raw,pooled,splataudit_confidence,refine_view_weight,0.13324935866266518,0.11022698561131845,0.15454199889063225,a beats b
+Courthouse_sub40,L2_raw,within_depth,splataudit_confidence,tidi_isolation_k16,-0.262177340922242,-0.2819223399575041,-0.2449239169367034,b beats a
+Courthouse_sub40,L2_raw,pooled,splataudit_confidence,tidi_isolation_k16,-0.2553722300601253,-0.27539789987603697,-0.2375742189608063,b beats a
+Courthouse_sub40,L2_raw,within_depth,refine_view_weight,tidi_isolation_k16,-0.39310054875842004,-0.4260774126601821,-0.3627657698695673,b beats a
+Courthouse_sub40,L2_raw,pooled,refine_view_weight,tidi_isolation_k16,-0.3886215887227905,-0.4247754633492996,-0.35661751385717977,b beats a

@@ -1,0 +1,29 @@
+scene,subset,kind,a,b,delta,ci_lo,ci_hi,verdict
+eth3d_delivery_area,band_1_2,within_depth,isolation,splataudit_confidence,0.15311880360286845,0.12099235737263084,0.19757206841720446,a beats b
+eth3d_delivery_area,band_1_2,pooled,isolation,splataudit_confidence,0.028199108229608638,-0.02440901296179667,0.09020317819601055,no difference
+eth3d_delivery_area,band_1_2,within_depth,isolation,refine_view_weight,0.26246913811975553,0.21313126395493479,0.34003527871327127,a beats b
+eth3d_delivery_area,band_1_2,pooled,isolation,refine_view_weight,0.0458752901234577,-0.026202293936944076,0.14468162336477142,no difference
+eth3d_delivery_area,band_1_2,within_depth,tidi_isolation_k16,splataudit_confidence,0.1700418815002367,0.13752505789806488,0.21596216125753862,a beats b
+eth3d_delivery_area,band_1_2,pooled,tidi_isolation_k16,splataudit_confidence,0.03399055952650776,-0.01860275409764758,0.09878154585112336,no difference
+eth3d_delivery_area,band_1_2,within_depth,tidi_isolation_k16,refine_view_weight,0.2793922160171238,0.22825807743341459,0.35850356016270424,a beats b
+eth3d_delivery_area,band_1_2,pooled,tidi_isolation_k16,refine_view_weight,0.05166674142035682,-0.022487570387378815,0.15222492427396342,no difference
+eth3d_delivery_area,band_2_5,within_depth,isolation,splataudit_confidence,0.157541351570348,0.10029654424552997,0.3072383964480992,a beats b
+eth3d_delivery_area,band_2_5,pooled,isolation,splataudit_confidence,0.0521628838000614,-0.033712973196490054,0.22024013544444868,no difference
+eth3d_delivery_area,band_2_5,within_depth,isolation,refine_view_weight,0.3322588767630994,0.2806966511367039,0.4101813156412859,a beats b
+eth3d_delivery_area,band_2_5,pooled,isolation,refine_view_weight,0.08659135436020626,-0.09857264934710079,0.2997162811820932,no difference
+eth3d_delivery_area,band_2_5,within_depth,tidi_isolation_k16,splataudit_confidence,0.17209608366668783,0.11486648711163638,0.32206915628902943,a beats b
+eth3d_delivery_area,band_2_5,pooled,tidi_isolation_k16,splataudit_confidence,0.05976296267608261,-0.028739406210863974,0.2328157788335754,no difference
+eth3d_delivery_area,band_2_5,within_depth,tidi_isolation_k16,refine_view_weight,0.34681360885943924,0.2951801816686881,0.42710794011857156,a beats b
+eth3d_delivery_area,band_2_5,pooled,tidi_isolation_k16,refine_view_weight,0.09419143323622747,-0.09602375424731056,0.31029100067900317,no difference
+eth3d_delivery_area,band_5_inf,pooled,isolation,splataudit_confidence,0.4251770019064234,0.2948125141009097,0.6959419488878288,a beats b
+eth3d_delivery_area,band_5_inf,pooled,isolation,refine_view_weight,0.29954375915615894,0.14200466916754256,0.474124445629457,a beats b
+eth3d_delivery_area,band_5_inf,pooled,tidi_isolation_k16,splataudit_confidence,0.4251828877458589,0.29481308672597806,0.6959542085048569,a beats b
+eth3d_delivery_area,band_5_inf,pooled,tidi_isolation_k16,refine_view_weight,0.29954964499559444,0.14201452359573014,0.4741278062339078,a beats b
+eth3d_delivery_area,boundary,within_depth,isolation,splataudit_confidence,-0.02698378723627548,-0.07766131070836547,0.017877594323130925,no difference
+eth3d_delivery_area,boundary,pooled,isolation,splataudit_confidence,-0.06713385675895489,-0.13046364801313373,-0.008476030974106642,b beats a
+eth3d_delivery_area,boundary,within_depth,isolation,refine_view_weight,-0.09713103105739473,-0.180236205714098,0.009594782996142153,no difference
+eth3d_delivery_area,boundary,pooled,isolation,refine_view_weight,-0.1346585725328619,-0.2148847844663208,-0.03623982948505578,b beats a
+eth3d_delivery_area,boundary,within_depth,tidi_isolation_k16,splataudit_confidence,-0.026800946834121597,-0.07911177990300078,0.020139488367710182,no difference
+eth3d_delivery_area,boundary,pooled,tidi_isolation_k16,splataudit_confidence,-0.07160857808177667,-0.13547901447634536,-0.009286377827742404,b beats a
+eth3d_delivery_area,boundary,within_depth,tidi_isolation_k16,refine_view_weight,-0.09694819065524085,-0.18210992299795023,0.011256471635065985,no difference
+eth3d_delivery_area,boundary,pooled,tidi_isolation_k16,refine_view_weight,-0.13913329385568368,-0.22150779351080946,-0.03930088645554484,b beats a

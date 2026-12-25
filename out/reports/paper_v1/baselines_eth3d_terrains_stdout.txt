@@ -1,0 +1,14 @@
+[eth3d_terrains] 1,244,408 Gaussians, 36 evidence views
+  splataudit pass 1: 6,077,158 edges, 138 s
+  splataudit pass 2: 155 s
+splataudit_confidence: 295 s; zero-confidence (d < 4) = 63.03%
+wrote out/features/eth3d_terrains_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 1.244e+06 0.04676  0.1369  ...        0       0 0.9689
+splataudit_n_cover    1.244e+06   4.884   9.287  ...        2       5    235
+splataudit_n_mutual   1.244e+06   1.042   5.002  ...        0       0    209
+refine_view_weight    1.244e+06  0.2965  0.4931  ...  0.08131  0.3446  4.857
+knn_mean_k4           1.244e+06  0.0115 0.02459  ...  0.00554 0.01055  4.182
+knn_mean_k16          1.244e+06 0.01864 0.03739  ... 0.009175 0.01695  4.307
+
+[6 rows x 8 columns]

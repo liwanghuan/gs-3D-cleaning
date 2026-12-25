@@ -1,0 +1,12 @@
+1,000,000 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Truck_gsmcmc_extra.parquet (1,000,000 rows)
+                     count   mean     std        min     25%    50%    75%      max
+mean_depth       9.995e+05  11.15   38.66       2.88   3.811   4.39  16.09 2.15e+04
+max_parallax_deg     1e+06  103.1   69.79          0   19.59    144  166.7      180
+angular_spread   9.995e+05  0.365  0.3261 -1.184e-07 0.00508 0.4512 0.6592    0.979
+contrib_F1       9.995e+05 0.1341 0.07463      0.025  0.0858 0.1179 0.1629        1
+contrib_F2       9.995e+05  1.481  0.3567          1   1.137  1.467  1.726    6.807
+sh_rest_ratio        1e+06      0       0          0       0      0      0        0
+unseen (NaN depth/spread/F1/F2): 471

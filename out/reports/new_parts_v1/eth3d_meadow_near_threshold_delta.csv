@@ -1,0 +1,33 @@
+scene,subset,kind,a,b,delta,ci_lo,ci_hi,verdict
+eth3d_meadow,band_1_2,within_depth,isolation,splataudit_confidence,0.005671456786213169,-0.06015165646993889,0.16161067705873838,no difference
+eth3d_meadow,band_1_2,pooled,isolation,splataudit_confidence,0.11882060602454192,0.04053622634038183,0.19242457689051315,a beats b
+eth3d_meadow,band_1_2,within_depth,isolation,refine_view_weight,0.015825106890603846,-0.046409724069617984,0.13944966657550056,no difference
+eth3d_meadow,band_1_2,pooled,isolation,refine_view_weight,0.04354560780487604,0.004287890283708093,0.10922464759012802,a beats b
+eth3d_meadow,band_1_2,within_depth,tidi_isolation_k16,splataudit_confidence,0.003953888037255937,-0.06662309057067842,0.1695962723071226,no difference
+eth3d_meadow,band_1_2,pooled,tidi_isolation_k16,splataudit_confidence,0.1397955975075943,0.052695632749922,0.21921397223562508,a beats b
+eth3d_meadow,band_1_2,within_depth,tidi_isolation_k16,refine_view_weight,0.014107538141646614,-0.0523628582480119,0.14317127495165305,no difference
+eth3d_meadow,band_1_2,pooled,tidi_isolation_k16,refine_view_weight,0.06452059928792842,0.020404504942108114,0.1372732526458857,a beats b
+eth3d_meadow,band_2_5,within_depth,isolation,splataudit_confidence,0.2786392981307746,0.23683140591242324,0.33830467099724465,a beats b
+eth3d_meadow,band_2_5,pooled,isolation,splataudit_confidence,0.2320725896125621,0.16723352625638682,0.30472280576203986,a beats b
+eth3d_meadow,band_2_5,within_depth,isolation,refine_view_weight,0.15709326216592845,0.08657649688181143,0.2654154352867004,a beats b
+eth3d_meadow,band_2_5,pooled,isolation,refine_view_weight,0.12337901523050931,0.006714426403631805,0.24209813592128288,a beats b
+eth3d_meadow,band_2_5,within_depth,tidi_isolation_k16,splataudit_confidence,0.2970399157211093,0.25368951718640215,0.3579931659791041,a beats b
+eth3d_meadow,band_2_5,pooled,tidi_isolation_k16,splataudit_confidence,0.2623400825617846,0.19391723855502158,0.34234875099007805,a beats b
+eth3d_meadow,band_2_5,within_depth,tidi_isolation_k16,refine_view_weight,0.17549387975626318,0.10436133543710299,0.28618161986772106,a beats b
+eth3d_meadow,band_2_5,pooled,tidi_isolation_k16,refine_view_weight,0.1536465081797318,0.03248066628225889,0.2790913930849001,a beats b
+eth3d_meadow,band_5_inf,within_depth,isolation,splataudit_confidence,0.2607366212086474,0.20198451682437843,0.32419347825255734,a beats b
+eth3d_meadow,band_5_inf,pooled,isolation,splataudit_confidence,0.3515272867180893,0.30456706243756093,0.3939350740386374,a beats b
+eth3d_meadow,band_5_inf,within_depth,isolation,refine_view_weight,0.24167806579105067,0.14488342928614675,0.3228747392348551,a beats b
+eth3d_meadow,band_5_inf,pooled,isolation,refine_view_weight,0.2712647993021772,0.18262355068344793,0.35478569068559695,a beats b
+eth3d_meadow,band_5_inf,within_depth,tidi_isolation_k16,splataudit_confidence,0.30414273764814215,0.24768593160907443,0.3656963511560323,a beats b
+eth3d_meadow,band_5_inf,pooled,tidi_isolation_k16,splataudit_confidence,0.385859797362183,0.346685911105698,0.42000915069281536,a beats b
+eth3d_meadow,band_5_inf,within_depth,tidi_isolation_k16,refine_view_weight,0.28508418223054544,0.18352495520962114,0.3651461166137457,a beats b
+eth3d_meadow,band_5_inf,pooled,tidi_isolation_k16,refine_view_weight,0.3055973099462709,0.21274653682851621,0.3804339631202239,a beats b
+eth3d_meadow,boundary,within_depth,isolation,splataudit_confidence,0.029276218640067242,-0.05059481851921777,0.15295705129024204,no difference
+eth3d_meadow,boundary,pooled,isolation,splataudit_confidence,0.13595320490926666,0.06906594569607093,0.19700462053491832,a beats b
+eth3d_meadow,boundary,within_depth,isolation,refine_view_weight,0.11578778097748782,0.04315469736637588,0.22810992410963465,a beats b
+eth3d_meadow,boundary,pooled,isolation,refine_view_weight,0.1488405118436954,0.08909446114643939,0.20915428382278195,a beats b
+eth3d_meadow,boundary,within_depth,tidi_isolation_k16,splataudit_confidence,0.025566376117033718,-0.060563736118158934,0.15703642324424638,no difference
+eth3d_meadow,boundary,pooled,tidi_isolation_k16,splataudit_confidence,0.15357859668698126,0.0810572235788973,0.22016792366573973,a beats b
+eth3d_meadow,boundary,within_depth,tidi_isolation_k16,refine_view_weight,0.1120779384544543,0.03552617556070053,0.23214838331965446,a beats b
+eth3d_meadow,boundary,pooled,tidi_isolation_k16,refine_view_weight,0.16646590362141,0.09959594575239507,0.23073737838544903,a beats b

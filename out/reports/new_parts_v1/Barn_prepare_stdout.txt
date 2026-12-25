@@ -1,0 +1,2 @@
+wrote configs/T1_Barn.yaml
+wrote configs/align_Barn.yaml

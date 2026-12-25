@@ -1,0 +1,14 @@
+Gaussians N = 1,000,000; scan points inside crop = 59,140,796
+inside crop (labelled): 713,499 (71.35%); outside (label missing): 286,501
+tau = 1.039 m
+unsupported_scan = 1: 31,140 of 713,499 (4.36%)
+dist_to_scan_m, in crop: p5 0.0048  p25 0.0181  p50 0.0454  p75 0.1330  p95 0.9166  p99 3.8954
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    681971  23005
+1                       388   8135
+agreement 96.72%; of L2 positives, L1 also flags 26.12%; of L1 positives, L2 also flags 95.45%
+
+wrote out/features/Courthouse_gsmcmc_L2_label.parquet  sha256 e4e5b78068326c6076afcd24e215306262247e2d65107ef09a4ead6dceaf18ea

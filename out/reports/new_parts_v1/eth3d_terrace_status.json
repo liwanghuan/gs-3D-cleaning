@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_terrace",
+ "n_train": 20,
+ "n_test": 3,
+ "n_cameras": 4,
+ "principal_point_offset_px": [
+  1.853,
+  -1.256
+ ],
+ "scan_points": 40515591,
+ "part": "eth3d",
+ "scene": "terrace",
+ "n_gaussians": 1135538,
+ "n_images": 23,
+ "laser_label": "yes",
+ "tau_scan_m": 1.328,
+ "frame_check_median_m": 0.01532707265909468,
+ "frame_check": "PASS",
+ "laser_positives": 46863,
+ "laser_scope": 1127893
+}

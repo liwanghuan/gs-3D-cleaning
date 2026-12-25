@@ -1,0 +1,4 @@
+L1 tau 0.15276 x scale 4.123716 -> tau_scan 0.63 m; camera-centre RMS 0.01305 m, limit 0.06300 m
+  v1 rule, all 410 cameras: RMS 0.01305 m, limit 0.06300 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.01305 m -> PASS; excluded []
+wrote configs/L2_Barn.yaml

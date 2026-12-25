@@ -1,0 +1,3 @@
+wrote configs/T1_Courthouse_gsdefault.yaml
+wrote configs/align_Courthouse_gsdefault.yaml
+PREPARED Courthouse_gsdefault: 1,061,304 Gaussians at step 30,000, cameras identical to the official run

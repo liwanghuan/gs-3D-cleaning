@@ -1,0 +1,46 @@
+[Meetingroom_sub40] N = 902,396; unseen excluded = 2; median COLMAP spacing = 0.029051
+  [L1] N = 902,394, pos = 47,292; strata used 10/10; 6,405 blocks of side 0.581
+    view_frac                pooled 0.6423 [0.5988, 0.6862]   within 0.5279 [0.4872, 0.5709]
+    isolation                pooled 0.7512 [0.7188, 0.7864]   within 0.7137 [0.6856, 0.7516]
+    contrib_ratio            pooled 0.4794 [0.4329, 0.5134]   within 0.5779 [0.5321, 0.6203]
+    anisotropy               pooled 0.4746 [0.4547, 0.5005]   within 0.5083 [0.4793, 0.5389]
+    max_parallax_deg         pooled 0.6271 [0.5815, 0.6741]   within 0.5601 [0.5079, 0.6069]
+    opacity                  pooled 0.4791 [0.4596, 0.5000]   within 0.5341 [0.5097, 0.5552]
+    volume                   pooled 0.6405 [0.6083, 0.6700]   within 0.5995 [0.5664, 0.6345]
+    scale_max                pooled 0.6841 [0.6550, 0.7169]   within 0.6514 [0.6255, 0.6836]
+    splataudit_confidence    pooled 0.5552 [0.5419, 0.5688]   within 0.5498 [0.5372, 0.5649]
+    refine_view_weight       pooled 0.5488 [0.5248, 0.5708]   within 0.5492 [0.5234, 0.5712]
+    tidi_isolation_k16       pooled 0.7654 [0.7324, 0.8031]   within 0.7265 [0.6984, 0.7660]
+    mean_depth               pooled 0.6113 [0.5700, 0.6537]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 865,039, pos = 31,186; strata used 5/5; 2,463 blocks of side 0.581
+    view_frac                pooled 0.3943 [0.3335, 0.4531]   within 0.4897 [0.4260, 0.5427]
+    isolation                pooled 0.7817 [0.7352, 0.8161]   within 0.7711 [0.7251, 0.8291]
+    contrib_ratio            pooled 0.6904 [0.6336, 0.7477]   within 0.6251 [0.5808, 0.6869]
+    anisotropy               pooled 0.5551 [0.5219, 0.5890]   within 0.5519 [0.5056, 0.5902]
+    max_parallax_deg         pooled 0.3555 [0.2899, 0.4154]   within 0.4606 [0.4048, 0.5074]
+    opacity                  pooled 0.6010 [0.5842, 0.6184]   within 0.5922 [0.5562, 0.6150]
+    volume                   pooled 0.5477 [0.5075, 0.5859]   within 0.5541 [0.5074, 0.6171]
+    scale_max                pooled 0.5856 [0.5556, 0.6125]   within 0.6144 [0.5817, 0.6512]
+    splataudit_confidence    pooled 0.5931 [0.5805, 0.6059]   within 0.5885 [0.5757, 0.6019]
+    refine_view_weight       pooled 0.5860 [0.5627, 0.6097]   within 0.5949 [0.5568, 0.6193]
+    tidi_isolation_k16       pooled 0.8012 [0.7542, 0.8365]   within 0.7903 [0.7434, 0.8489]
+    mean_depth               pooled 0.3805 [0.3243, 0.4310]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9606 [0.9518, 0.9705]   within 0.9642 [0.9541, 0.9733]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.124
+            isolation         -0.124          1.000
+        contrib_ratio          0.425          0.121
+           anisotropy          0.053         -0.104
+     max_parallax_deg          0.648         -0.222
+              opacity         -0.019          0.220
+               volume         -0.077          0.424
+            scale_max         -0.081          0.398
+splataudit_confidence         -0.029         -0.343
+   refine_view_weight          0.044          0.137
+   tidi_isolation_k16         -0.140          0.987
+           mean_depth         -0.518          0.219
+    dist_to_reference         -0.155          0.417
+wrote out/reports/paper_v1/Meetingroom_sub40_*.csv

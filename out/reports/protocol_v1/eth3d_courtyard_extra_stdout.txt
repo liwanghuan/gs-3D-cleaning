@@ -1,0 +1,12 @@
+3,632,414 Gaussians, 33 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_courtyard_extra.parquet (3,632,414 rows)
+                     count    mean     std        min     25%     50%     75%    max
+mean_depth       3.632e+06   13.12   3.855      2.367   9.891   13.68   15.71  243.6
+max_parallax_deg 3.632e+06    37.7   21.12          0   25.67   34.71   48.54  179.9
+angular_spread   3.632e+06 0.03425 0.04757 -1.199e-07 0.01389 0.02001 0.04018 0.9709
+contrib_F1       3.632e+06  0.2341  0.1263     0.0625  0.1562  0.2077  0.2734      1
+contrib_F2       3.632e+06    1.42  0.4037          1   1.148   1.294   1.545  4.708
+sh_rest_ratio    3.632e+06  0.3365  0.5701          0  0.1153  0.1956  0.3626  117.2
+unseen (NaN depth/spread/F1/F2): 72

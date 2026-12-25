@@ -1,0 +1,12 @@
+2,430,787 Gaussians, 38 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_delivery_area_extra.parquet (2,430,787 rows)
+                     count    mean     std        min      25%     50%     75%    max
+mean_depth        2.43e+06   5.474   3.246     0.2002    3.859    4.66   6.179  53.68
+max_parallax_deg 2.431e+06   29.78   18.87          0    14.79   27.41   42.86  175.9
+angular_spread    2.43e+06 0.02327 0.02851 -1.298e-07 0.004841 0.01512 0.02977 0.6352
+contrib_F1        2.43e+06  0.3193  0.2145      0.077   0.1793  0.2556  0.3678      1
+contrib_F2        2.43e+06   1.219  0.2048          1    1.065   1.165   1.316  4.483
+sh_rest_ratio    2.431e+06  0.3134  0.6392          0  0.08839  0.1658  0.3271  217.3
+unseen (NaN depth/spread/F1/F2): 410

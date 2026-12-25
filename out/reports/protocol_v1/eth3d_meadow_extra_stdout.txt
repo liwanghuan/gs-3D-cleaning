@@ -1,0 +1,12 @@
+1,988,380 Gaussians, 13 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_meadow_extra.parquet (1,988,380 rows)
+                     count    mean    std        min       25%     50%    75%    max
+mean_depth       1.985e+06   8.182  9.866     0.2767     4.687   7.095  8.922  563.2
+max_parallax_deg 1.988e+06   44.87  46.88          0         0   29.15   89.7  164.9
+angular_spread   1.985e+06 0.08524 0.1176 -1.431e-07 2.063e-08 0.02264 0.1544 0.6648
+contrib_F1       1.985e+06  0.6094 0.3174    0.09091    0.3141  0.5377      1      1
+contrib_F2       1.985e+06    1.42 0.5035          1         1   1.227  1.704  3.775
+sh_rest_ratio    1.988e+06  0.2239 0.2104          0    0.1021  0.1689 0.2773  28.65
+unseen (NaN depth/spread/F1/F2): 3,052

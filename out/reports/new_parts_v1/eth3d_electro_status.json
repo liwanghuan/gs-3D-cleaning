@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_electro",
+ "n_train": 39,
+ "n_test": 6,
+ "n_cameras": 6,
+ "principal_point_offset_px": [
+  3.405,
+  -0.76
+ ],
+ "scan_points": 61340706,
+ "part": "eth3d",
+ "scene": "electro",
+ "n_gaussians": 2297651,
+ "n_images": 45,
+ "laser_label": "yes",
+ "tau_scan_m": 1.549,
+ "frame_check_median_m": 0.15371531171001232,
+ "frame_check": "PASS",
+ "laser_positives": 611556,
+ "laser_scope": 2256429
+}

@@ -2,6 +2,11 @@
 
 Running log, newest first. Each entry: three lines. Every number from a committed script + config.
 
+## 2026-12-25 · 30 new models: 40 photographs, 13 ETH3D scenes, gsplat default and mcmc · `configs/new_parts_analysis_v1.yaml`
+- P1 (isolation, k16, volume > 0.5 vs L2_raw) and P2 (isolation beats SplatAudit and REFINE): both hold with 40 photographs (4/4 testable; Ignatius not testable, 169 positives) and with gsplat mcmc (5/5). Report: `out/reports/new_parts_v1/new_parts_report.md`.
+- Failures: ETH3D fails both (isolation > 0.5 on 12/13; beats SplatAudit 11/13, REFINE 10/13; exceptions electro, meadow, facade, and office for volume); gsplat default fails P2 (4/5; no difference on Meetingroom). The claim is restricted to Tanks and Temples with the official code or mcmc.
+- L2_raw counts scanner-missed surfaces as positive: on electro 83.5 % of the positives with a valid view (N = 514,652) have no scan point at their pixel, and its frame check passed at 99 % of the limit. Several AUCs > 0.98 (Barn, Ignatius, Meetingroom) fall to 0.728–0.952 at the threshold.
+
 ## 2026-12-21 · Extent-aware laser label (dist − k·sigma_max > tau_scan, k = 3 and 1), 5 laser scenes · `configs/extent_label_v1.yaml`
 - No conclusion changes: stable set is still isolation, tidi k16 and volume (volume coupled under the variants, not read); isolation and k16 still beat SplatAudit and REFINE 20/0 under k = 3 and k = 1. Report: `out/reports/laser_v1/extent_label.md`.
 - The label itself changes where positives are large: at k = 3, Barn loses 66 % (1,537 → 519) and Courthouse 80 % (8,182 → 1,605) of its positives; Ignatius loses 6 % (2,227 → 2,099).

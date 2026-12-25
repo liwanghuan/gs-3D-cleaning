@@ -1,0 +1,2 @@
+tau_scan 0.182 m; sparse points to scan (m), N = 18,553: p25 0.0010  p50 0.0024  p75 0.0097  p90 0.0998; limit for the median 0.0182 -> PASS
+wrote configs/L2_eth3d_terrains.yaml

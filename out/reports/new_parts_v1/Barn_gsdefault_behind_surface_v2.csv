@@ -1,0 +1,4 @@
+scene,group,n,n_with_valid_view,share_no_valid_view,median_valid_views,share_behind_majority,share_in_front_majority,share_at_surface_majority,share_hole_majority,method_control
+Barn_gsdefault,well_observed,992,769,0.2247983870967742,6.0,0.7308192457737321,0.044213263979193757,0.0,0.19635890767230169,pass
+Barn_gsdefault,poorly_observed,937,512,0.4535752401280683,5.0,0.166015625,0.009765625,0.0,0.82421875,pass
+Barn_gsdefault,negatives,878236,877584,0.0007423972599620148,10.0,0.024948039162063118,0.001668216375868293,0.9639236813797881,0.0002917099673649474,pass

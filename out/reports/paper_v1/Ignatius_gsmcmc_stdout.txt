@@ -1,0 +1,46 @@
+[Ignatius_gsmcmc] N = 1,000,000; unseen excluded = 866; median COLMAP spacing = 0.023682
+  [L1] N = 999,134, pos = 58,383; strata used 3/10; 67,270 blocks of side 0.4736
+    view_frac                pooled 0.8588 [0.8499, 0.8689]   within 0.5283 [0.5180, 0.5390]
+    isolation                pooled 0.9595 [0.9565, 0.9627]   within 0.8090 [0.7985, 0.8198]
+    contrib_ratio            pooled 0.2606 [0.2446, 0.2748]   within 0.6362 [0.6290, 0.6432]
+    anisotropy               pooled 0.6691 [0.6640, 0.6749]   within 0.5723 [0.5637, 0.5820]
+    max_parallax_deg         pooled 0.9398 [0.9354, 0.9442]   within 0.6077 [0.5991, 0.6178]
+    opacity                  pooled 0.3438 [0.3388, 0.3482]   within 0.3868 [0.3799, 0.3929]
+    volume                   pooled 0.6636 [0.6569, 0.6710]   within 0.6004 [0.5906, 0.6092]
+    scale_max                pooled 0.9442 [0.9408, 0.9478]   within 0.7802 [0.7735, 0.7865]
+    splataudit_confidence    pooled 0.4958 [0.4915, 0.5002]   within 0.4825 [0.4772, 0.4886]
+    refine_view_weight       pooled 0.7684 [0.7616, 0.7742]   within 0.4672 [0.4599, 0.4747]
+    tidi_isolation_k16       pooled 0.9688 [0.9665, 0.9714]   within 0.8410 [0.8298, 0.8522]
+    mean_depth               pooled 0.9460 [0.9417, 0.9501]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 155,257, pos = 208; strata used 1/5; 129 blocks of side 0.4736
+    view_frac                pooled 0.7709 [0.6673, 0.9272]   within 0.5756 [0.4131, 0.8641]
+    isolation                pooled 0.9828 [0.9699, 0.9994]   within 0.9725 [0.9522, 0.9990]   !! >0.98
+    contrib_ratio            pooled 0.6832 [0.5294, 0.7604]   within 0.6662 [0.5123, 0.7719]
+    anisotropy               pooled 0.4308 [0.3749, 0.4832]   within 0.4394 [0.3575, 0.5083]
+    max_parallax_deg         pooled 0.9998 [0.9995, 1.0000]   within 0.9994 [0.9982, 0.9999]   !! >0.98
+    opacity                  pooled 0.2250 [0.1604, 0.3574]   within 0.2956 [0.2190, 0.4408]
+    volume                   pooled 0.9792 [0.9621, 0.9888]   within 0.9762 [0.9584, 0.9899]
+    scale_max                pooled 0.9944 [0.9906, 0.9968]   within 0.9955 [0.9914, 0.9977]   !! >0.98
+    splataudit_confidence    pooled 0.3239 [0.2519, 0.4702]   within 0.3383 [0.2661, 0.4629]
+    refine_view_weight       pooled 0.2447 [0.1820, 0.3715]   within 0.3090 [0.2325, 0.4482]
+    tidi_isolation_k16       pooled 0.9966 [0.9947, 0.9997]   within 0.9939 [0.9901, 0.9994]   !! >0.98
+    mean_depth               pooled 0.8663 [0.7798, 0.9360]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9999 [0.9998, 1.0000]   within 0.9998 [0.9995, 1.0000]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/isolation, L2_raw/max_parallax_deg, L2_raw/scale_max, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.821
+            isolation         -0.821          1.000
+        contrib_ratio          0.745         -0.569
+           anisotropy         -0.135          0.108
+     max_parallax_deg          0.956         -0.858
+              opacity         -0.124          0.163
+               volume         -0.288          0.408
+            scale_max         -0.609          0.733
+splataudit_confidence          0.105         -0.117
+   refine_view_weight          0.234         -0.276
+   tidi_isolation_k16         -0.856          0.989
+           mean_depth         -0.942          0.857
+    dist_to_reference         -0.777          0.871
+wrote out/reports/paper_v1/Ignatius_gsmcmc_*.csv

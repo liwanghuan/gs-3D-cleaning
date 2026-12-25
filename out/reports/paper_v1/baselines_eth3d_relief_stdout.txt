@@ -1,0 +1,14 @@
+[eth3d_relief] 956,859 Gaussians, 27 evidence views
+  splataudit pass 1: 2,874,582 edges, 77 s
+  splataudit pass 2: 75 s
+splataudit_confidence: 153 s; zero-confidence (d < 4) = 69.78%
+wrote out/features/eth3d_relief_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%   max
+splataudit_confidence 9.569e+05 0.01805 0.08443  ...       0       0  0.96
+splataudit_n_cover    9.569e+05   3.004   4.147  ...       2       4   123
+splataudit_n_mutual   9.569e+05  0.2732   1.744  ...       0       0   114
+refine_view_weight    9.569e+05  0.1947  0.2588  ... 0.09641   0.255  2.85
+knn_mean_k4           9.569e+05 0.02195 0.03729  ... 0.01097 0.02093 6.749
+knn_mean_k16          9.569e+05 0.03669 0.05896  ... 0.01813 0.03441 7.048
+
+[6 rows x 8 columns]

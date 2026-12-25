@@ -1,0 +1,6 @@
+{
+ "scale": 1.0,
+ "frame_check_median_m": 0.0034179893484060087,
+ "frame_check_limit_m": 0.037700000000000004,
+ "n_sparse": 20514
+}

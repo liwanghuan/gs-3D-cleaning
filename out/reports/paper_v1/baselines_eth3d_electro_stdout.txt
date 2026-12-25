@@ -1,0 +1,14 @@
+[eth3d_electro] 2,297,651 Gaussians, 39 evidence views
+  splataudit pass 1: 16,524,091 edges, 151 s
+  splataudit pass 2: 148 s
+splataudit_confidence: 300 s; zero-confidence (d < 4) = 61.11%
+wrote out/features/eth3d_electro_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 2.298e+06 0.08294   0.192  ...       0       0 0.9906
+splataudit_n_cover    2.298e+06   7.192   16.97  ...       2       7    433
+splataudit_n_mutual   2.298e+06   2.519   11.06  ...       0       1    425
+refine_view_weight    2.298e+06 0.08531  0.1518  ... 0.01688  0.1005  1.722
+knn_mean_k4           2.298e+06 0.03076 0.07806  ... 0.01262 0.03048  39.33
+knn_mean_k16          2.298e+06 0.05508  0.1316  ... 0.02446  0.0576   39.4
+
+[6 rows x 8 columns]

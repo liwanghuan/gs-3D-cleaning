@@ -1,0 +1,3 @@
+wrote configs/T1_Barn_sub40.yaml
+wrote configs/align_Barn_sub40.yaml
+PREPARED Barn_sub40: 40 images, poses equal to the full model

@@ -1,0 +1,35 @@
+[Barn_gsmcmc] scope N = 452,923; laser points 12,746,387; tau_scan 0.63 m = 0.1528 model units
+[Barn_gsmcmc] scope N = 452,923; scan 12,746,387 points (11,729,295 in crop); tau_scan 0.63 m = 0.1528 model units; nearest-point check PASS
+[Barn_gsmcmc] band_1_2: tau_scan 0.63 m
+  [band_1_2] N = 451,513, pos = 1,943; strata used 4/5; 2,908 blocks of side 0.1528
+    isolation                pooled 0.9916 [0.9887, 0.9939]   within 0.9893 [0.9859, 0.9926]   !! >0.98
+    tidi_isolation_k16       pooled 0.9968 [0.9954, 0.9978]   within 0.9955 [0.9934, 0.9972]   !! >0.98
+    volume                   pooled 0.9140 [0.9018, 0.9265]   within 0.9041 [0.8858, 0.9209]
+    view_frac                pooled 0.1946 [0.1709, 0.2209]   within 0.2875 [0.2566, 0.3252]
+    splataudit_confidence    pooled 0.4228 [0.3920, 0.4496]   within 0.4284 [0.3947, 0.4691]
+    refine_view_weight       pooled 0.4612 [0.4443, 0.4821]   within 0.4353 [0.4096, 0.4613]
+[Barn_gsmcmc] band_2_5: tau_scan 0.63 m
+  [band_2_5] N = 450,591, pos = 1,021; strata used 2/5; 2,990 blocks of side 0.1528
+    isolation                pooled 0.9961 [0.9938, 0.9979]   within 0.9931 [0.9896, 0.9962]   !! >0.98
+    tidi_isolation_k16       pooled 0.9991 [0.9984, 0.9996]   within 0.9981 [0.9970, 0.9991]   !! >0.98
+    volume                   pooled 0.9231 [0.9000, 0.9424]   within 0.9338 [0.9144, 0.9508]
+    view_frac                pooled 0.0996 [0.0785, 0.1191]   within 0.0750 [0.0582, 0.1014]
+    splataudit_confidence    pooled 0.4207 [0.3889, 0.4506]   within 0.3869 [0.3419, 0.4385]
+    refine_view_weight       pooled 0.4517 [0.4200, 0.4797]   within 0.3999 [0.3581, 0.4612]
+[Barn_gsmcmc] band_5_inf: tau_scan 0.63 m
+  [band_5_inf] N = 449,959, pos = 389; strata used 1/5; 2,718 blocks of side 0.1528
+    isolation                pooled 0.9931 [0.9814, 0.9996]   within 0.9855 [0.9634, 0.9985]   !! >0.98
+    tidi_isolation_k16       pooled 0.9999 [0.9997, 1.0000]   within 0.9996 [0.9990, 0.9999]   !! >0.98
+    volume                   pooled 0.9710 [0.9568, 0.9823]   within 0.9686 [0.9491, 0.9826]
+    view_frac                pooled 0.1502 [0.1188, 0.1843]   within 0.0419 [0.0257, 0.0612]
+    splataudit_confidence    pooled 0.3304 [0.2929, 0.3764]   within 0.3021 [0.2531, 0.3515]
+    refine_view_weight       pooled 0.3894 [0.3466, 0.4336]   within 0.2852 [0.2456, 0.3283]
+[Barn_gsmcmc] boundary: tau_scan 0.63 m
+  [boundary] N = 6,599, pos = 1,943; strata used 5/5; 1,639 blocks of side 0.1528
+    isolation                pooled 0.7367 [0.7095, 0.7640]   within 0.7279 [0.6956, 0.7620]
+    tidi_isolation_k16       pooled 0.8319 [0.8044, 0.8552]   within 0.8154 [0.7864, 0.8441]
+    volume                   pooled 0.6417 [0.6199, 0.6666]   within 0.6246 [0.6002, 0.6503]
+    view_frac                pooled 0.3388 [0.3070, 0.3715]   within 0.4479 [0.4188, 0.4730]
+    splataudit_confidence    pooled 0.4507 [0.4256, 0.4737]   within 0.4539 [0.4296, 0.4779]
+    refine_view_weight       pooled 0.4723 [0.4517, 0.4904]   within 0.4772 [0.4567, 0.4959]
+CHECKS_DONE Barn_gsmcmc

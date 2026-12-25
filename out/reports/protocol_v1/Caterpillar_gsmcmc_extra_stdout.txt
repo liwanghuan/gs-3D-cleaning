@@ -1,0 +1,12 @@
+1,000,000 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Caterpillar_gsmcmc_extra.parquet (1,000,000 rows)
+                     count   mean     std       min     25%   50%    75%      max
+mean_depth       9.998e+05  10.78   34.23      3.35   3.823 4.664  9.464 1.75e+04
+max_parallax_deg     1e+06  111.8   64.29         0   40.71 148.6  159.1      180
+angular_spread   9.998e+05  0.363  0.3103 -8.64e-08 0.02279 0.358 0.6502   0.9943
+contrib_F1       9.998e+05 0.1208 0.05531   0.02501 0.08334 0.112 0.1452        1
+contrib_F2       9.998e+05  1.509  0.3136         1   1.241 1.505  1.717    5.591
+sh_rest_ratio        1e+06      0       0         0       0     0      0        0
+unseen (NaN depth/spread/F1/F2): 189

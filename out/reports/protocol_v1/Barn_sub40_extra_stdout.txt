@@ -1,0 +1,12 @@
+738,493 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/Barn_sub40_extra.parquet (738,493 rows)
+                     count   mean     std        min     25%    50%    75%    max
+mean_depth       7.385e+05  5.516   3.481      3.213    3.62  3.807  6.216  28.57
+max_parallax_deg 7.385e+05  136.6    59.7          0   78.58  169.5  175.2    180
+angular_spread   7.385e+05  0.482  0.2882 -9.387e-08 0.07463 0.6218 0.6906 0.9706
+contrib_F1       7.385e+05 0.1624 0.08532    0.03004  0.1095  0.139 0.1865      1
+contrib_F2       7.385e+05  1.707  0.3484          1   1.441  1.729  1.971  5.554
+sh_rest_ratio    7.385e+05 0.4112  0.7116          0  0.1318  0.237 0.4441   82.6
+unseen (NaN depth/spread/F1/F2): 28

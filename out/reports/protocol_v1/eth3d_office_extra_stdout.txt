@@ -1,0 +1,22 @@
+503,440 Gaussians, 22 views
+
+
+
+
+
+
+
+
+
+
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_office_extra.parquet (503,440 rows)
+                     count    mean    std        min      25%     50%     75%   max
+mean_depth       5.027e+05   1.452  2.066     0.2001   0.6196   1.366   1.892 80.66
+max_parallax_deg 5.034e+05   43.62  39.43          0    9.786   33.75   68.06 179.2
+angular_spread   5.027e+05 0.07073 0.1108 -1.352e-07 0.002649 0.01976 0.07032 0.653
+contrib_F1       5.027e+05  0.4382 0.2964    0.08334   0.2109   0.323  0.5516     1
+contrib_F2       5.027e+05    1.27 0.3197          1    1.046   1.183   1.367 4.845
+sh_rest_ratio    5.034e+05  0.3341 0.4398          0   0.1112  0.2091  0.3954 29.79
+unseen (NaN depth/spread/F1/F2): 722

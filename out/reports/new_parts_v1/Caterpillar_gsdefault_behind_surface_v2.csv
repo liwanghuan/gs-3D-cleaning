@@ -1,0 +1,4 @@
+scene,group,n,n_with_valid_view,share_no_valid_view,median_valid_views,share_behind_majority,share_in_front_majority,share_at_surface_majority,share_hole_majority,method_control
+Caterpillar_gsdefault,well_observed,11334,11328,0.0005293806246691371,7.0,0.01933262711864407,0.000971045197740113,0.0,0.9759887005649718,pass
+Caterpillar_gsdefault,poorly_observed,18718,17364,0.07233678811838871,4.0,0.08673116793365584,0.000230361667818475,0.0,0.9030753282653766,pass
+Caterpillar_gsdefault,negatives,599572,599423,0.0002485106042310181,15.0,0.0023322428401979906,0.0014013476293035136,0.9191572562280726,0.05520642351060937,pass

@@ -1,0 +1,14 @@
+Gaussians N = 738,493; scan points inside crop = 11,729,295
+inside crop (labelled): 478,001 (64.73%); outside (label missing): 260,492
+tau = 0.63 m
+unsupported_scan = 1: 2,552 of 478,001 (0.53%)
+dist_to_scan_m, in crop: p5 0.0035  p25 0.0128  p50 0.0330  p75 0.0763  p95 0.2104  p99 0.4294
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0     1
+L1 unsupported                   
+0                    474942   671
+1                       507  1881
+agreement 99.75%; of L2 positives, L1 also flags 73.71%; of L1 positives, L2 also flags 78.77%
+
+wrote out/features/Barn_sub40_L2_label.parquet  sha256 f351861898f3e2d848f391d8ebf0419c56e9e790127464f7b91ca2dc9f850067

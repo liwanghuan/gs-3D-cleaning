@@ -1,0 +1,12 @@
+902,396 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/Meetingroom_sub40_extra.parquet (902,396 rows)
+                     count   mean    std       min     25%    50%    75%    max
+mean_depth       9.024e+05  5.939  4.581      2.84   4.437  5.729  6.508  129.2
+max_parallax_deg 9.024e+05    115  40.01         0   85.21  109.9  154.8    180
+angular_spread   9.024e+05 0.2549 0.2183 -9.35e-08 0.08854 0.1611 0.4041 0.9766
+contrib_F1       9.024e+05 0.2132 0.1158   0.04763  0.1378 0.1826  0.252      1
+contrib_F2       9.024e+05  1.558  0.321         1   1.343  1.481  1.691  5.519
+sh_rest_ratio    9.024e+05 0.3513 0.7511         0 0.09437 0.1709 0.3501  76.64
+unseen (NaN depth/spread/F1/F2): 2

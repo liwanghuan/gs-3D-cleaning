@@ -1,0 +1,214 @@
+[12:05:09] eth3d_playground prepare
+wrote configs/T1_eth3d_playground.yaml
+  scan1.ply: 13,769,922 points
+  scan2.ply: 12,957,869 points
+wrote configs/align_eth3d_playground.yaml
+PREPARED eth3d_playground: 33 training images, 5 camera(s), largest principal-point offset from the image centre +1.11, +1.60 px at the training size; scan 26,727,791 points
+[12:05:14] eth3d_playground label
+tau_scan 1.0 m; sparse points to scan (m), N = 15,663: p25 0.0043  p50 0.0154  p75 0.0847  p90 0.5266; limit for the median 0.1000 -> PASS
+wrote configs/L2_eth3d_playground.yaml
+[12:05:23] eth3d_playground features
+loaded 3,414,598 Gaussians
+33 of 33 training views (977x650 px), 15,663 reference points
+computing 3D covariances...
+median reference spacing = 0.04998 scene units; tau = 20.0 x spacing = 0.99958
+
+wrote out/features/eth3d_playground.parquet  (3,414,598 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                      count      mean       std       min       25%       50%       75%       max
+gaussian_id       3.415e+06 1.707e+06 9.857e+05         0 8.536e+05 1.707e+06 2.561e+06 3.415e+06
+x                 3.415e+06     2.179     6.698     -59.2   -0.3968     2.513     4.669     52.03
+y                 3.415e+06   -0.9024     5.011    -67.79    -2.591   -0.4041     1.494     33.55
+z                 3.415e+06      1.38     3.303    -23.28   -0.3651    0.5686     1.828     82.14
+opacity           3.415e+06     0.416    0.4099 0.0008297   0.03339    0.2188    0.9553         1
+scale_max         3.415e+06   0.02477   0.03692 1.979e-06  0.007511    0.0154   0.02792     5.539
+scale_min         3.415e+06 0.0008728  0.004323 5.759e-12 8.608e-06 5.906e-05 0.0003775    0.3435
+volume            3.415e+06  5.14e-06 0.0001787 1.314e-24 1.056e-11 4.839e-10 1.361e-08   0.07676
+anisotropy        3.415e+06 1.049e+04 2.698e+05         1     35.95     201.4      1345 1.488e+08
+planarity         3.415e+06    0.1676     0.237 6.518e-10  0.007072   0.05269    0.2336         1
+sh_dc_norm        3.415e+06     1.792     1.139  0.004445    0.9785     1.628     2.377     20.63
+knn_mean          3.415e+06   0.02354   0.04483 5.946e-06  0.006003   0.01158    0.0243     13.01
+knn_max           3.415e+06   0.03234   0.06141 7.656e-06  0.008337   0.01578   0.03319     14.85
+isolation         3.415e+06     2.033     3.872 0.0005135    0.5185         1     2.099      1124
+view_count        3.415e+06     7.226     3.536         0         5         7        11        18
+view_frac         3.415e+06     0.219    0.1071         0    0.1515    0.2121    0.3333    0.5455
+cov_sum           3.415e+06     294.6      7677         0     6.123     39.56       144 4.652e+06
+cov_max           3.415e+06     78.85      2426         0     1.278     8.838     30.02  6.36e+05
+radius_max_px     3.415e+06     11.71     22.29         0     3.266     6.553     13.63      9426
+contrib_ratio     3.415e+06     1.413    0.4997         0     1.115     1.289     1.538      12.5
+dist_to_reference 3.415e+06    0.5071     1.871 0.0003865   0.06705    0.1827     0.451     71.89
+unsupported       3.415e+06    0.0835    0.2766         0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 3,414,598
+  PASS  scale_min > 0        violations: 0 / 3,414,598
+  PASS  scale_max > 0        violations: 0 / 3,414,598
+  PASS  view_frac in [0,1]   violations: 0 / 3,414,598
+  PASS  all values finite    violations: 0 / 3,414,598
+
+notable but in range:
+         558 / 3,414,598  (0.02%)  view_count == 0 (seen by no sampled view)
+       1,727 / 3,414,598  (0.05%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+     218,698 / 3,414,598  (6.40%)  scale_min < 1e-6 scene units
+     291,179 / 3,414,598  (8.53%)  anisotropy > 1e4
+
+unsupported (weak floater label): 285,104 of 3,414,598 = 8.35%
+[12:05:40] eth3d_playground extra
+3,414,598 Gaussians, 33 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_playground_extra.parquet (3,414,598 rows)
+                     count    mean     std        min      25%     50%    75%    max
+mean_depth       3.414e+06   5.998   5.468     0.9619    2.657   3.878  6.819  82.11
+max_parallax_deg 3.415e+06   38.25   34.32          0     9.81   31.94  56.79  179.9
+angular_spread   3.414e+06 0.05006 0.09696 -1.329e-07 0.001858 0.01765 0.0576 0.9812
+contrib_F1       3.414e+06  0.2796  0.2258    0.07145   0.1394  0.2022 0.3033      1
+contrib_F2       3.414e+06   1.408   0.315          1    1.175   1.341  1.579  4.394
+sh_rest_ratio    3.415e+06  0.3359   0.543          0   0.1219   0.209 0.3726  180.4
+unseen (NaN depth/spread/F1/F2): 558
+[12:06:11] eth3d_playground scan_label
+Gaussians N = 3,414,598; scan points inside crop = 26,727,791
+inside crop (labelled): 3,310,662 (96.96%); outside (label missing): 103,936
+tau = 1.0 m
+unsupported_scan = 1: 303,195 of 3,310,662 (9.16%)
+dist_to_scan_m, in crop: p5 0.0029  p25 0.0161  p50 0.0648  p75 0.2657  p95 1.3547  p99 3.8019
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan        0       1
+L1 unsupported                      
+0                    2915501  144370
+1                      91966  158825
+agreement 92.86%; of L2 positives, L1 also flags 52.38%; of L1 positives, L2 also flags 63.33%
+
+wrote out/features/eth3d_playground_L2_label.parquet  sha256 fd46fdc4833ae56c013b79a13958db464bee5abdbdf9545cacbaac448977350f
+laser positives: 303,195 of 3,310,662 in the scope; at least 100 needed
+[12:08:03] eth3d_playground protocol_v1
+[eth3d_playground] N = 3,414,598; L1 unsupported = 285,104 (8.35%)
+
+[T3] init points 15,663; median init spacing 0.049979; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    615,013 (18.01%)  unsupported = 0 (0.00%)
+  far-init  N =  2,799,585 (81.99%)  unsupported = 285,104 (10.18%)
+
+scope: seen by >= 1 of 33 views = 3,414,040; excluded unseen = 558 (of which L1+ 164)
+
+[strata] 10 equal-count bins of mean camera depth; used 7 (min 1000 per class)
+ stratum  depth_lo  depth_hi      N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    0.9619    2.2669 341404   4721 336683  True         0.0284     0.9789     0.4319   0.6179            0.9721         0.4239      0.9755      0.0252
+       2    2.2669    2.5235 341404     50 341354 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       3    2.5235    2.7842 341404     56 341348 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       4    2.7842    3.1336 341404    246 341158 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       5    3.1336    3.8780 341404   2038 339366  True         0.2153     0.8623     0.5492   0.4597            0.8364         0.2585      0.8554      0.1528
+       6    3.8780    5.0725 341404   6944 334460  True         0.3494     0.9446     0.7252   0.4215            0.8869         0.2415      0.9573      0.1504
+       7    5.0725    6.1671 341404   5090 336314  True         0.3798     0.9310     0.7193   0.4089            0.8364         0.4401      0.9627      0.1287
+       8    6.1671    8.6932 341404  20310 321094  True         0.3541     0.8303     0.6565   0.4795            0.7308         0.4221      0.8539      0.1807
+       9    8.6932   13.1012 341404  84726 256678  True         0.2953     0.7943     0.5256   0.5020            0.7638         0.4260      0.8041      0.2307
+      10   13.1012   82.1081 341404 160759 180645  True         0.3988     0.6571     0.6529   0.4404            0.6517         0.3785      0.6693      0.2695
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos   n_neg  n_pos_far   n_far  suspicious
+   contrib_ratio        high      0.2142            0.2887        0.2340            7                 7       0.0284       0.3988 284940 3129100     284940 2799027       False
+       view_frac         low      0.7982            0.8569        0.7712            7                 0       0.6571       0.9789 284940 3129100     284940 2799027       False
+       isolation        high      0.7977            0.6087        0.7745            7                 1       0.4319       0.7252 284940 3129100     284940 2799027       False
+         opacity         low      0.4720            0.4757        0.4693            7                 5       0.4089       0.6179 284940 3129100     284940 2799027       False
+max_parallax_deg         low      0.9111            0.8112        0.8922            7                 0       0.6517       0.9721 284940 3129100     284940 2799027       False
+   sh_rest_ratio        high      0.3609            0.3701        0.3595            7                 7       0.2415       0.4401 284940 3129100     284940 2799027       False
+      contrib_F1        high      0.7562            0.8683        0.7310            7                 0       0.6693       0.9755 284940 3129100     284940 2799027       False
+      contrib_F2        high      0.1121            0.1626        0.1327            7                 7       0.0252       0.2695 284940 3129100     284940 2799027       False
+[12:08:15] eth3d_playground baselines
+[eth3d_playground] 3,414,598 Gaussians, 33 evidence views
+  splataudit pass 1: 12,385,656 edges, 187 s
+  splataudit pass 2: 207 s
+splataudit_confidence: 396 s; zero-confidence (d < 4) = 76.03%
+wrote out/features/eth3d_playground_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 3.415e+06 0.04007  0.1349  ...        0       0 0.9799
+splataudit_n_cover    3.415e+06   3.627   8.765  ...        1       3    223
+splataudit_n_mutual   3.415e+06  0.8909   4.528  ...        0       0    178
+refine_view_weight    3.415e+06  0.1484  0.2298  ...  0.04365  0.1947  2.389
+knn_mean_k4           3.415e+06 0.01796  0.0353  ... 0.008756 0.01854  11.19
+knn_mean_k16          3.415e+06  0.0319 0.05986  ...  0.01581 0.03291  13.97
+
+[6 rows x 8 columns]
+[12:15:04] eth3d_playground paper_v1
+[eth3d_playground] N = 3,414,598; unseen excluded = 558; median COLMAP spacing = 0.049979
+  [L1] N = 3,414,040, pos = 284,940; strata used 7/10; 8,164 blocks of side 0.9996
+    view_frac                pooled 0.7982 [0.7678, 0.8243]   within 0.8569 [0.8336, 0.8711]
+    isolation                pooled 0.7977 [0.7753, 0.8166]   within 0.6087 [0.5825, 0.6803]
+    contrib_ratio            pooled 0.2142 [0.1898, 0.2403]   within 0.2887 [0.2604, 0.3532]
+    anisotropy               pooled 0.3871 [0.3676, 0.4061]   within 0.2851 [0.2659, 0.3344]
+    max_parallax_deg         pooled 0.9111 [0.8882, 0.9261]   within 0.8112 [0.7764, 0.8351]
+    opacity                  pooled 0.4720 [0.4600, 0.4829]   within 0.4757 [0.4463, 0.4947]
+    volume                   pooled 0.6756 [0.6557, 0.6943]   within 0.7006 [0.6741, 0.7254]
+    scale_max                pooled 0.7135 [0.6914, 0.7333]   within 0.5700 [0.5490, 0.6215]
+    splataudit_confidence    pooled 0.5093 [0.4979, 0.5206]   within 0.4355 [0.4145, 0.4663]
+    refine_view_weight       pooled 0.6809 [0.6603, 0.6964]   within 0.4586 [0.4200, 0.4832]
+    tidi_isolation_k16       pooled 0.8273 [0.8044, 0.8460]   within 0.6233 [0.5966, 0.6954]
+    mean_depth               pooled 0.9128 [0.8916, 0.9304]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 3,310,209, pos = 303,100; strata used 5/5; 6,226 blocks of side 0.9996
+    view_frac                pooled 0.6730 [0.6299, 0.7173]   within 0.6796 [0.6306, 0.7224]
+    isolation                pooled 0.6521 [0.5989, 0.7136]   within 0.6828 [0.6585, 0.7156]
+    contrib_ratio            pooled 0.4859 [0.4069, 0.5491]   within 0.5385 [0.4802, 0.5845]
+    anisotropy               pooled 0.4518 [0.4251, 0.4743]   within 0.4125 [0.3767, 0.4473]
+    max_parallax_deg         pooled 0.5736 [0.4883, 0.6839]   within 0.5701 [0.5123, 0.6297]
+    opacity                  pooled 0.5114 [0.4983, 0.5256]   within 0.4977 [0.4799, 0.5126]
+    volume                   pooled 0.5794 [0.5454, 0.6187]   within 0.6231 [0.5848, 0.6601]
+    scale_max                pooled 0.5663 [0.5092, 0.6294]   within 0.5713 [0.5427, 0.6020]
+    splataudit_confidence    pooled 0.5231 [0.5116, 0.5331]   within 0.5012 [0.4823, 0.5169]
+    refine_view_weight       pooled 0.5476 [0.5019, 0.5890]   within 0.4585 [0.4372, 0.4830]
+    tidi_isolation_k16       pooled 0.6650 [0.6055, 0.7310]   within 0.7010 [0.6739, 0.7351]
+    mean_depth               pooled 0.5722 [0.4870, 0.6829]   within nan [nan, nan]
+    dist_to_reference        pooled 0.8694 [0.8380, 0.9113]   within 0.9003 [0.8718, 0.9295]
+  L2_raw: first result of this scene, no earlier value to reproduce
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.070
+            isolation         -0.070          1.000
+        contrib_ratio          0.448         -0.018
+           anisotropy          0.259         -0.022
+     max_parallax_deg          0.540         -0.330
+              opacity          0.030          0.288
+               volume         -0.146          0.276
+            scale_max          0.052          0.412
+splataudit_confidence         -0.038         -0.290
+   refine_view_weight         -0.008          0.028
+   tidi_isolation_k16         -0.093          0.979
+           mean_depth         -0.092          0.462
+    dist_to_reference         -0.522          0.381
+wrote out/reports/paper_v1/eth3d_playground_*.csv
+[12:32:23] eth3d_playground checks
+[eth3d_playground] scope N = 3,310,209; laser points 26,727,791; tau_scan 1.0 m = 1 model units
+[eth3d_playground] scope N = 3,310,209; scan 26,727,791 points (26,727,791 in crop); tau_scan 1.0 m = 1 model units; nearest-point check PASS
+[eth3d_playground] band_1_2: tau_scan 1.0 m
+  [band_1_2] N = 3,226,512, pos = 219,403; strata used 5/5; 4,109 blocks of side 0.9996
+    isolation                pooled 0.5843 [0.5255, 0.6429]   within 0.6785 [0.6538, 0.7113]
+    tidi_isolation_k16       pooled 0.5922 [0.5275, 0.6578]   within 0.6964 [0.6699, 0.7312]
+    volume                   pooled 0.5346 [0.4935, 0.5817]   within 0.6092 [0.5766, 0.6449]
+    view_frac                pooled 0.6671 [0.6106, 0.7212]   within 0.6778 [0.6233, 0.7234]
+    splataudit_confidence    pooled 0.5294 [0.5160, 0.5403]   within 0.5092 [0.4924, 0.5282]
+    refine_view_weight       pooled 0.4960 [0.4511, 0.5472]   within 0.4524 [0.4313, 0.4761]
+[eth3d_playground] band_2_5: tau_scan 1.0 m
+  [band_2_5] N = 3,077,996, pos = 70,887; strata used 3/5; 4,885 blocks of side 0.9996
+    isolation                pooled 0.8099 [0.7712, 0.8483]   within 0.7746 [0.7409, 0.8165]
+    tidi_isolation_k16       pooled 0.8375 [0.7993, 0.8728]   within 0.7927 [0.7601, 0.8329]
+    volume                   pooled 0.6902 [0.6694, 0.7116]   within 0.7898 [0.7660, 0.8213]
+    view_frac                pooled 0.7025 [0.6505, 0.7475]   within 0.7664 [0.6992, 0.8074]
+    splataudit_confidence    pooled 0.5002 [0.4781, 0.5189]   within 0.4609 [0.4264, 0.4877]
+    refine_view_weight       pooled 0.6760 [0.6512, 0.6971]   within 0.4662 [0.4188, 0.5058]
+[eth3d_playground] band_5_inf: tau_scan 1.0 m
+  [band_5_inf] N = 3,019,919, pos = 12,810; strata used 1/5; 3,702 blocks of side 0.9996
+    isolation                pooled 0.9394 [0.9268, 0.9513]   within 0.8481 [0.8204, 0.8688]
+    tidi_isolation_k16       pooled 0.9584 [0.9472, 0.9676]   within 0.8761 [0.8485, 0.8957]
+    volume                   pooled 0.7352 [0.7069, 0.7615]   within 0.6789 [0.6502, 0.7052]
+    view_frac                pooled 0.6111 [0.5559, 0.6753]   within 0.4856 [0.4157, 0.5505]
+    splataudit_confidence    pooled 0.5411 [0.5299, 0.5513]   within 0.5133 [0.5052, 0.5208]
+    refine_view_weight       pooled 0.7213 [0.6924, 0.7477]   within 0.5514 [0.5194, 0.5828]
+[eth3d_playground] boundary: tau_scan 1.0 m
+  [boundary] N = 463,297, pos = 219,403; strata used 5/5; 3,579 blocks of side 0.9996
+    isolation                pooled 0.4309 [0.3807, 0.4931]   within 0.5136 [0.4726, 0.5543]
+    tidi_isolation_k16       pooled 0.4264 [0.3724, 0.4942]   within 0.5157 [0.4727, 0.5573]
+    volume                   pooled 0.4501 [0.4157, 0.4904]   within 0.4852 [0.4473, 0.5291]
+    view_frac                pooled 0.4669 [0.4043, 0.5261]   within 0.4811 [0.4125, 0.5488]
+    splataudit_confidence    pooled 0.5131 [0.4888, 0.5496]   within 0.5138 [0.4851, 0.5525]
+    refine_view_weight       pooled 0.4389 [0.4030, 0.4814]   within 0.4867 [0.4510, 0.5243]
+CHECKS_DONE eth3d_playground
+PART_DONE eth3d_playground laser=1

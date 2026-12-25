@@ -1,0 +1,14 @@
+Gaussians N = 1,967,440; scan points inside crop = 7,255,523
+inside crop (labelled): 630,139 (32.03%); outside (label missing): 1,337,301
+tau = 0.476 m
+unsupported_scan = 1: 30,567 of 630,139 (4.85%)
+dist_to_scan_m, in crop: p5 0.0018  p25 0.0060  p50 0.0155  p75 0.0416  p95 0.4608  p99 0.7758
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    599572  27642
+1                         0   2925
+agreement 95.61%; of L2 positives, L1 also flags 9.57%; of L1 positives, L2 also flags 100.00%
+
+wrote out/features/Caterpillar_gsdefault_L2_label.parquet  sha256 59d8b656f07050220da1daa291ba4ffeea347da66bac1b208742256129404cd5

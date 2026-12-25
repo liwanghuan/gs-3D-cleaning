@@ -1,0 +1,12 @@
+1,000,000 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Courthouse_gsmcmc_extra.parquet (1,000,000 rows)
+                     count   mean    std        min    25%    50%    75%    max
+mean_depth       9.991e+05  4.322  4.625      2.359   3.49  3.831  4.622   1400
+max_parallax_deg     1e+06  158.8  25.45          0  152.2  164.6  174.1    180
+angular_spread   9.991e+05 0.5318 0.2049 -8.981e-08 0.3844 0.5574 0.6767 0.9948
+contrib_F1       9.991e+05 0.1973 0.1375    0.02511 0.1055  0.156 0.2397      1
+contrib_F2       9.991e+05  1.955 0.5368          1  1.563  1.852  2.252  7.291
+sh_rest_ratio        1e+06      0      0          0      0      0      0      0
+unseen (NaN depth/spread/F1/F2): 893

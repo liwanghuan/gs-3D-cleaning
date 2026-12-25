@@ -1,0 +1,16 @@
+{
+ "name": "Ignatius_gsdefault",
+ "heldout_30000": {
+  "psnr": 22.27522850036621,
+  "ssim": 0.8229519724845886,
+  "lpips": 0.12133511900901794
+ },
+ "part": "gsdefault",
+ "scene": "Ignatius",
+ "n_gaussians": 4474686,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.417,
+ "laser_positives": 11906,
+ "laser_scope": 300707
+}

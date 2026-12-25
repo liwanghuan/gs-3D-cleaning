@@ -1,0 +1,4 @@
+wrote configs/T1_eth3d_pipes.yaml
+  scan1.ply: 24,253,058 points
+wrote configs/align_eth3d_pipes.yaml
+PREPARED eth3d_pipes: 12 training images, 1 camera(s), largest principal-point offset from the image centre +1.45, -2.00 px at the training size; scan 24,253,058 points

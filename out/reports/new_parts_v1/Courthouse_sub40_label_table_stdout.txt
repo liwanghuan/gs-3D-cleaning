@@ -1,0 +1,14 @@
+Gaussians N = 696,685; scan points inside crop = 59,140,796
+inside crop (labelled): 432,590 (62.09%); outside (label missing): 264,095
+tau = 1.039 m
+unsupported_scan = 1: 19,545 of 432,590 (4.52%)
+dist_to_scan_m, in crop: p5 0.0070  p25 0.0358  p50 0.0997  p75 0.2513  p95 0.9591  p99 9.2861
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    409874   7523
+1                      3171  12022
+agreement 97.53%; of L2 positives, L1 also flags 61.51%; of L1 positives, L2 also flags 79.13%
+
+wrote out/features/Courthouse_sub40_L2_label.parquet  sha256 27435c56d81fb3539314a84577a96021559c8d9c259f91e878afdf25f0183cb4

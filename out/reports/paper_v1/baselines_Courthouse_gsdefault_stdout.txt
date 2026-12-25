@@ -1,0 +1,14 @@
+[Courthouse_gsdefault] 1,061,304 Gaussians, 40 evidence views
+  splataudit pass 1: 25,528,970 edges, 85 s
+  splataudit pass 2: 86 s
+splataudit_confidence: 172 s; zero-confidence (d < 4) = 11.56%
+wrote out/features/Courthouse_gsdefault_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 1.061e+06  0.1531  0.1828  ...  0.09056   0.247 0.9779
+splataudit_n_cover    1.061e+06   24.05   42.89  ...       13      24    699
+splataudit_n_mutual   1.061e+06    7.17   21.51  ...        1       6    582
+refine_view_weight    1.061e+06  0.1679  0.2153  ...  0.07561  0.2527  1.791
+knn_mean_k4           1.061e+06 0.01287 0.02753  ... 0.007674  0.0135  6.932
+knn_mean_k16          1.061e+06 0.02029 0.04501  ...  0.01228 0.02098  7.803
+
+[6 rows x 8 columns]

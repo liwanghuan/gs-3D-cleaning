@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_meadow",
+ "n_train": 13,
+ "n_test": 2,
+ "n_cameras": 1,
+ "principal_point_offset_px": [
+  2.724,
+  -0.258
+ ],
+ "scan_points": 40372493,
+ "part": "eth3d",
+ "scene": "meadow",
+ "n_gaussians": 1988380,
+ "n_images": 15,
+ "laser_label": "yes",
+ "tau_scan_m": 1.853,
+ "frame_check_median_m": 0.021514851736693066,
+ "frame_check": "PASS",
+ "laser_positives": 125786,
+ "laser_scope": 1937450
+}

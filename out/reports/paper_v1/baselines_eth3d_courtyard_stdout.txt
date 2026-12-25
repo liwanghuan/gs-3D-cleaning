@@ -1,0 +1,14 @@
+[eth3d_courtyard] 3,632,414 Gaussians, 33 evidence views
+  splataudit pass 1: 19,601,660 edges, 440 s
+  splataudit pass 2: 529 s
+splataudit_confidence: 971 s; zero-confidence (d < 4) = 60.82%
+wrote out/features/eth3d_courtyard_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 3.632e+06 0.05163  0.1429  ...       0       0 0.9816
+splataudit_n_cover    3.632e+06   5.396   9.377  ...       2       6    219
+splataudit_n_mutual   3.632e+06   1.134   4.627  ...       0       0    177
+refine_view_weight    3.632e+06 0.04677 0.09241  ... 0.01113 0.04566  1.678
+knn_mean_k4           3.632e+06 0.03195 0.06053  ... 0.02141 0.03725  24.94
+knn_mean_k16          3.632e+06 0.05279  0.1645  ... 0.03744 0.06032  80.66
+
+[6 rows x 8 columns]

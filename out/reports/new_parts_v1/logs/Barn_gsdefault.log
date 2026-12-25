@@ -1,0 +1,248 @@
+[12:53:47] Barn_gsdefault prepare
+wrote configs/T1_Barn_gsdefault.yaml
+wrote configs/align_Barn_gsdefault.yaml
+PREPARED Barn_gsdefault: 1,475,866 Gaussians at step 30,000, cameras identical to the official run
+[12:53:48] Barn_gsdefault align
+Inria images: 410   T&T log poses: 410
+first/last Inria names: 000001.jpg / 000410.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 410; scale Inria->scan = 4.123716
+  centre error: RMS 0.01305  median 0.01195  max 0.02379  (trajectory diagonal 47.209)
+  orientation error (deg): median 0.0770  max 0.2486
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/barn/Barn.ply ...
+  scan points: 12,746,387 total, 11,729,295 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 102,523 of 202,747)
+  NN distance (m): p50 0.0124  p90 0.0469  p99 0.5486
+  within  1 x tau (0.010 m):  40.75%
+  within  2 x tau (0.020 m):  70.39%
+  within  5 x tau (0.050 m):  90.64%
+  within 10 x tau (0.100 m):  95.12%
+
+[2b] diagnostic rigid ICP (max corr 0.100 m, 50 iters) — NOT applied
+  rotation 0.0485 deg, shift at crop centre 0.0090 m
+  RMS over correspondences: 0.0227 -> 0.0223 m
+  NN distance after ICP (m): p50 0.0115  p90 0.0467  p99 0.5486
+
+wrote out/alignment/Barn_gsdefault_to_gt.txt
+[[ -3.155761   0.093098   2.652836  -8.021603]
+ [ -2.653728  -0.208038  -3.149521   0.694334]
+ [  0.062729  -4.117412   0.219117 -21.871257]
+ [  0.         0.         0.         1.      ]]
+[12:54:14] Barn_gsdefault label
+transform against the official run Barn: largest difference 0
+L1 tau 0.15276 x scale 4.123716 -> tau_scan 0.63 m; camera-centre RMS 0.01305 m, limit 0.06300 m
+  v1 rule, all 410 cameras: RMS 0.01305 m, limit 0.06300 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.01305 m -> PASS; excluded []
+wrote configs/L2_Barn_gsdefault.yaml
+[12:54:15] Barn_gsdefault features
+loaded 1,475,866 Gaussians
+40 of 358 training views (977x545 px), 202,747 reference points
+computing 3D covariances...
+median reference spacing = 0.00764 scene units; tau = 20.0 x spacing = 0.15276
+
+wrote out/features/Barn_gsdefault.parquet  (1,475,866 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                      count      mean       std       min       25%       50%       75%       max
+gaussian_id       1.476e+06 7.379e+05  4.26e+05         0  3.69e+05 7.379e+05 1.107e+06 1.476e+06
+x                 1.476e+06   -0.7171     3.946    -28.02    -2.341    -0.759     1.399     31.19
+y                 1.476e+06   -0.6794     1.326    -9.853   -0.8967    -0.149    0.2064     2.892
+z                 1.476e+06    0.8979     3.648    -20.63     -0.66    0.7493     1.923     20.43
+opacity           1.476e+06    0.4794    0.4406 0.0008219   0.02351    0.3367    0.9986         1
+scale_max         1.476e+06   0.02537   0.05518 3.027e-06   0.00947   0.01695   0.02742     36.13
+scale_min         1.476e+06  0.001917  0.005198 2.317e-11 0.0002344 0.0006796  0.001708    0.3779
+volume            1.476e+06 1.297e-05 0.0006223 7.626e-19 3.817e-09 2.527e-08 1.747e-07    0.5301
+anisotropy        1.476e+06 1.664e+04 2.074e+06     1.001     8.905     22.19     64.78 8.983e+08
+planarity         1.476e+06    0.2903    0.2589 5.292e-08   0.08453    0.1988      0.44         1
+sh_dc_norm        1.476e+06     1.687     1.014  0.004684    0.8688     1.547     2.468     13.45
+knn_mean          1.476e+06    0.0198   0.04253 1.634e-05  0.005067  0.008557   0.01759     11.37
+knn_max           1.476e+06   0.02646   0.06973  3.59e-05  0.006771   0.01124   0.02339     24.53
+isolation         1.476e+06     2.314      4.97   0.00191    0.5922         1     2.055      1328
+view_count        1.476e+06     24.53     9.094         0        15        29        31        40
+view_frac         1.476e+06    0.6132    0.2274         0     0.375     0.725     0.775         1
+cov_sum           1.476e+06      3066 6.799e+04         0     17.96     210.3      1069 1.238e+07
+cov_max           1.476e+06     733.9 1.255e+04         0     2.547     27.47     164.5 5.325e+05
+radius_max_px     1.476e+06     27.35     95.29         0     7.087     16.54     32.97 2.574e+04
+contrib_ratio     1.476e+06     4.124     2.825         0     1.888     3.544     5.358     29.11
+dist_to_reference 1.476e+06   0.05344    0.1234 5.804e-05   0.01052   0.02256   0.05105     8.912
+unsupported       1.476e+06    0.0662    0.2486         0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 1,475,866
+  PASS  scale_min > 0        violations: 0 / 1,475,866
+  PASS  scale_max > 0        violations: 0 / 1,475,866
+  PASS  view_frac in [0,1]   violations: 0 / 1,475,866
+  PASS  all values finite    violations: 0 / 1,475,866
+
+notable but in range:
+         219 / 1,475,866  (0.01%)  view_count == 0 (seen by no sampled view)
+      45,276 / 1,475,866  (3.07%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+       4,275 / 1,475,866  (0.29%)  scale_min < 1e-6 scene units
+       7,240 / 1,475,866  (0.49%)  anisotropy > 1e4
+
+unsupported (weak floater label): 97,701 of 1,475,866 = 6.62%
+[12:54:26] Barn_gsdefault extra
+1,475,866 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Barn_gsdefault_extra.parquet (1,475,866 rows)
+                     count   mean     std        min     25%    50%    75%    max
+mean_depth       1.476e+06  5.786   3.663      3.208   3.636  3.845   6.91  37.04
+max_parallax_deg 1.476e+06  132.2   61.35          0   60.33    168  174.6    180
+angular_spread   1.476e+06  0.453  0.2948 -8.016e-08 0.05075 0.6042 0.6858 0.9661
+contrib_F1       1.476e+06 0.1671 0.08855    0.02922  0.1107 0.1424 0.1956      1
+contrib_F2       1.476e+06  1.638  0.3412          1   1.351  1.651   1.88  5.205
+sh_rest_ratio    1.476e+06      0       0          0       0      0      0      0
+unseen (NaN depth/spread/F1/F2): 219
+[12:55:30] Barn_gsdefault scan_label
+Gaussians N = 1,475,866; scan points inside crop = 11,729,295
+inside crop (labelled): 880,170 (59.64%); outside (label missing): 595,696
+tau = 0.63 m
+unsupported_scan = 1: 1,934 of 880,170 (0.22%)
+dist_to_scan_m, in crop: p5 0.0033  p25 0.0114  p50 0.0281  p75 0.0651  p95 0.1597  p99 0.2841
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0     1
+L1 unsupported                   
+0                    877270   755
+1                       966  1179
+agreement 99.80%; of L2 positives, L1 also flags 60.96%; of L1 positives, L2 also flags 54.97%
+
+wrote out/features/Barn_gsdefault_L2_label.parquet  sha256 302df799a0438ef2bbd064c4fcb0c2c260c6a90e8e4abe69ecb2ce23ba564f58
+laser positives: 1,934 of 880,170 in the scope; at least 100 needed
+[12:55:52] Barn_gsdefault protocol_v1
+[Barn_gsdefault] N = 1,475,866; L1 unsupported = 97,701 (6.62%)
+
+[T3] init points 202,747; median init spacing 0.0076381; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    248,059 (16.81%)  unsupported = 0 (0.00%)
+  far-init  N =  1,227,807 (83.19%)  unsupported = 97,701 (7.96%)
+
+scope: seen by >= 1 of 40 views = 1,475,647; excluded unseen = 219 (of which L1+ 219)
+
+[strata] 10 equal-count bins of mean camera depth; used 4 (min 1000 per class)
+ stratum  depth_lo  depth_hi      N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    3.2083    3.5421 147565    965 146600 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       2    3.5421    3.5956 147565    236 147329 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       3    3.5956    3.6844 147564     76 147488 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       4    3.6844    3.7507 147565     72 147493 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       5    3.7507    3.8454 147564     71 147493 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       6    3.8454    4.0259 147565    322 147243 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       7    4.0259    5.3719 147565   2036 145529  True         0.4064     0.7795     0.9613   0.1790            0.9374         0.5000      0.5583      0.5132
+       8    5.3719    8.0715 147564  13089 134475  True         0.4640     0.6022     0.6688   0.4148            0.6570         0.5000      0.6134      0.5053
+       9    8.0715   10.9813 147565  22333 125232  True         0.5980     0.5480     0.7308   0.3905            0.5896         0.5000      0.6249      0.5314
+      10   10.9813   37.0422 147565  58282  89283  True         0.5701     0.5037     0.7147   0.3773            0.5613         0.5000      0.5583      0.4755
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos   n_neg  n_pos_far   n_far  suspicious
+   contrib_ratio        high      0.1553            0.5096        0.1755            4                 2       0.4064       0.5980  97482 1378165      97482 1227588       False
+       view_frac         low      0.8794            0.6084        0.8574            4                 0       0.5037       0.7795  97482 1378165      97482 1227588       False
+       isolation        high      0.8705            0.7689        0.8526            4                 0       0.6688       0.9613  97482 1378165      97482 1227588       False
+         opacity         low      0.4053            0.3404        0.4109            4                 4       0.1790       0.4148  97482 1378165      97482 1227588       False
+max_parallax_deg         low      0.9152            0.6863        0.8993            4                 0       0.5613       0.9374  97482 1378165      97482 1227588       False
+   sh_rest_ratio        high      0.5000            0.5000        0.5000            4                 0       0.5000       0.5000  97482 1378165      97482 1227588       False
+      contrib_F1        high      0.4680            0.5887        0.4490            4                 0       0.5583       0.6249  97482 1378165      97482 1227588       False
+      contrib_F2        high      0.1621            0.5063        0.1847            4                 1       0.4755       0.5314  97482 1378165      97482 1227588       False
+sh_rest_ratio removed: the gsplat export has no f_rest
+[12:55:57] Barn_gsdefault baselines
+[Barn_gsdefault] 1,475,866 Gaussians, 40 evidence views
+  splataudit pass 1: 22,679,997 edges, 150 s
+  splataudit pass 2: 161 s
+splataudit_confidence: 312 s; zero-confidence (d < 4) = 24.51%
+wrote out/features/Barn_gsdefault_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 1.476e+06  0.1436  0.2092  ...        0    0.22 0.9884
+splataudit_n_cover    1.476e+06   15.37   22.23  ...        8      19    457
+splataudit_n_mutual   1.476e+06   4.772   13.64  ...        1       4    392
+refine_view_weight    1.476e+06  0.1369  0.1621  ...  0.06139    0.23  1.505
+knn_mean_k4           1.476e+06 0.01554 0.03271  ... 0.006733 0.01367  9.323
+knn_mean_k16          1.476e+06 0.02591 0.05846  ...   0.0111 0.02341  17.97
+
+[6 rows x 8 columns]
+[13:01:14] Barn_gsdefault paper_v1
+[Barn_gsdefault] N = 1,475,866; unseen excluded = 219; median COLMAP spacing = 0.0076381
+  [L1] N = 1,475,647, pos = 97,482; strata used 4/10; 59,664 blocks of side 0.1528
+    view_frac                pooled 0.8794 [0.8712, 0.8873]   within 0.6084 [0.5933, 0.6202]
+    isolation                pooled 0.8705 [0.8635, 0.8771]   within 0.7689 [0.7580, 0.7810]
+    contrib_ratio            pooled 0.1553 [0.1480, 0.1632]   within 0.5096 [0.4996, 0.5242]
+    anisotropy               pooled 0.5033 [0.4970, 0.5090]   within 0.6648 [0.6549, 0.6732]
+    max_parallax_deg         pooled 0.9152 [0.9086, 0.9211]   within 0.6863 [0.6718, 0.6968]
+    opacity                  pooled 0.4053 [0.3973, 0.4126]   within 0.3404 [0.3295, 0.3495]
+    volume                   pooled 0.7288 [0.7215, 0.7381]   within 0.5287 [0.5167, 0.5401]
+    scale_max                pooled 0.7732 [0.7662, 0.7813]   within 0.6930 [0.6828, 0.7047]
+    splataudit_confidence    pooled 0.6126 [0.6054, 0.6194]   within 0.6258 [0.6192, 0.6343]
+    refine_view_weight       pooled 0.6219 [0.6149, 0.6286]   within 0.4562 [0.4456, 0.4641]
+    tidi_isolation_k16       pooled 0.8988 [0.8919, 0.9053]   within 0.7914 [0.7811, 0.8035]   !! >0.98
+    mean_depth               pooled 0.9127 [0.9055, 0.9186]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 880,165, pos = 1,929; strata used 3/5; 3,219 blocks of side 0.1528
+    view_frac                pooled 0.5001 [0.4514, 0.5378]   within 0.5261 [0.4861, 0.5704]
+    isolation                pooled 0.9569 [0.9262, 0.9842]   within 0.9678 [0.9428, 0.9880]   !! >0.98
+    contrib_ratio            pooled 0.4011 [0.3698, 0.4364]   within 0.4255 [0.3866, 0.4579]
+    anisotropy               pooled 0.6073 [0.5626, 0.6398]   within 0.6346 [0.5965, 0.6700]
+    max_parallax_deg         pooled 0.7355 [0.6987, 0.7621]   within 0.7495 [0.7129, 0.7872]   !! >0.98
+    opacity                  pooled 0.2902 [0.2613, 0.3157]   within 0.3104 [0.2695, 0.3392]
+    volume                   pooled 0.7111 [0.6714, 0.7523]   within 0.7405 [0.7096, 0.7737]
+    scale_max                pooled 0.8915 [0.8536, 0.9268]   within 0.9096 [0.8765, 0.9380]   !! >0.98
+    splataudit_confidence    pooled 0.6146 [0.5930, 0.6313]   within 0.6558 [0.6320, 0.6758]
+    refine_view_weight       pooled 0.4763 [0.4489, 0.4991]   within 0.5057 [0.4764, 0.5306]
+    tidi_isolation_k16       pooled 0.9807 [0.9587, 0.9966]   within 0.9863 [0.9696, 0.9978]   !! >0.98
+    mean_depth               pooled 0.4912 [0.4422, 0.5298]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9802 [0.9758, 0.9839]   within 0.9711 [0.9650, 0.9769]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L1/tidi_isolation_k16, L2_raw/isolation, L2_raw/max_parallax_deg, L2_raw/scale_max, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.379
+            isolation         -0.379          1.000
+        contrib_ratio          0.596         -0.292
+           anisotropy          0.160         -0.166
+     max_parallax_deg          0.744         -0.433
+              opacity          0.039          0.266
+               volume         -0.289          0.442
+            scale_max         -0.174          0.335
+splataudit_confidence          0.036         -0.404
+   refine_view_weight          0.117          0.121
+   tidi_isolation_k16         -0.424          0.985
+           mean_depth         -0.957          0.408
+    dist_to_reference         -0.438          0.551
+wrote out/reports/paper_v1/Barn_gsdefault_*.csv
+[13:04:15] Barn_gsdefault checks
+[Barn_gsdefault] scope N = 880,165; laser points 12,746,387; tau_scan 0.63 m = 0.1528 model units
+[Barn_gsdefault] scope N = 880,165; scan 12,746,387 points (11,729,295 in crop); tau_scan 0.63 m = 0.1528 model units; nearest-point check PASS
+[Barn_gsdefault] band_1_2: tau_scan 0.63 m
+  [band_1_2] N = 878,920, pos = 684; strata used 1/5; 2,647 blocks of side 0.1528
+    isolation                pooled 0.9992 [0.9989, 0.9995]   within 0.9980 [0.9972, 0.9987]   !! >0.98
+    tidi_isolation_k16       pooled 0.9995 [0.9993, 0.9996]   within 0.9985 [0.9980, 0.9990]   !! >0.98
+    volume                   pooled 0.9884 [0.9839, 0.9919]   within 0.9893 [0.9851, 0.9926]   !! >0.98
+    view_frac                pooled 0.1157 [0.0948, 0.1399]   within 0.1455 [0.1161, 0.1736]
+    splataudit_confidence    pooled 0.4543 [0.4286, 0.4773]   within 0.4257 [0.3982, 0.4564]
+    refine_view_weight       pooled 0.4835 [0.4609, 0.5132]   within 0.4502 [0.4196, 0.4868]
+[Barn_gsdefault] band_2_5: tau_scan 0.63 m
+  [band_2_5] N = 878,578, pos = 342; strata used 1/5; 2,655 blocks of side 0.1528
+    isolation                pooled 0.9983 [0.9957, 0.9999]   within 0.9999 [0.9998, 0.9999]   !! >0.98
+    tidi_isolation_k16       pooled 0.9998 [0.9996, 1.0000]   within 1.0000 [0.9999, 1.0000]   !! >0.98
+    volume                   pooled 0.8554 [0.7991, 0.9121]   within 0.9827 [0.9709, 0.9918]   !! >0.98
+    view_frac                pooled 0.2740 [0.1976, 0.3486]   within 0.0403 [0.0239, 0.0598]
+    splataudit_confidence    pooled 0.5083 [0.4633, 0.5574]   within 0.3842 [0.3507, 0.4200]
+    refine_view_weight       pooled 0.5156 [0.4675, 0.5560]   within 0.5242 [0.4774, 0.5645]
+[Barn_gsdefault] band_5_inf: tau_scan 0.63 m
+  [band_5_inf] N = 879,139, pos = 903; strata used 2/5; 2,735 blocks of side 0.1528
+    isolation                pooled 0.9091 [0.8559, 0.9662]   within 0.9467 [0.9119, 0.9806]   !! >0.98
+    tidi_isolation_k16       pooled 0.9593 [0.9100, 0.9893]   within 0.9775 [0.9477, 0.9947]   !! >0.98
+    volume                   pooled 0.4465 [0.4035, 0.4948]   within 0.5680 [0.5170, 0.6130]
+    view_frac                pooled 0.8769 [0.8516, 0.8985]   within 0.5824 [0.5243, 0.6359]   !! >0.98
+    splataudit_confidence    pooled 0.7763 [0.7659, 0.7849]   within 0.7752 [0.7556, 0.7939]
+    refine_view_weight       pooled 0.4559 [0.4175, 0.4991]   within 0.4629 [0.4323, 0.4957]
+[Barn_gsdefault] boundary: tau_scan 0.63 m
+  [boundary] N = 5,322, pos = 684; strata used 2/5; 1,481 blocks of side 0.1528
+    isolation                pooled 0.9243 [0.9030, 0.9410]   within 0.9011 [0.8728, 0.9226]
+    tidi_isolation_k16       pooled 0.9441 [0.9300, 0.9556]   within 0.9217 [0.9008, 0.9385]
+    volume                   pooled 0.8255 [0.7979, 0.8483]   within 0.8103 [0.7760, 0.8384]
+    view_frac                pooled 0.2398 [0.2140, 0.2693]   within 0.3556 [0.3103, 0.4053]
+    splataudit_confidence    pooled 0.4103 [0.3802, 0.4367]   within 0.4066 [0.3709, 0.4412]
+    refine_view_weight       pooled 0.5738 [0.5478, 0.6034]   within 0.5202 [0.4784, 0.5663]
+CHECKS_DONE Barn_gsdefault
+PART_DONE Barn_gsdefault laser=1

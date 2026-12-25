@@ -1,0 +1,3 @@
+wrote configs/T1_Meetingroom_gsmcmc.yaml
+wrote configs/align_Meetingroom_gsmcmc.yaml
+PREPARED Meetingroom_gsmcmc: 1,000,000 Gaussians at step 30,000, cameras identical to the official run

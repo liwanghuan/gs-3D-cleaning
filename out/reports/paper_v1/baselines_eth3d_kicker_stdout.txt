@@ -1,0 +1,14 @@
+[eth3d_kicker] 969,135 Gaussians, 27 evidence views
+  splataudit pass 1: 7,024,410 edges, 130 s
+  splataudit pass 2: 91 s
+splataudit_confidence: 221 s; zero-confidence (d < 4) = 51.93%
+wrote out/features/eth3d_kicker_paper_baselines.parquet
+                          count    mean     std  ...      50%     75%    max
+splataudit_confidence 9.691e+05 0.05948  0.1479  ...        0       0 0.9614
+splataudit_n_cover    9.691e+05   7.248   12.85  ...        3       8    239
+splataudit_n_mutual   9.691e+05   1.539   6.564  ...        0       0    212
+refine_view_weight    9.691e+05  0.2199   0.269  ...   0.1046  0.3385  2.619
+knn_mean_k4           9.691e+05 0.01151 0.04783  ... 0.006883 0.01236  42.71
+knn_mean_k16          9.691e+05 0.01834 0.05965  ...  0.01158  0.0197  44.04
+
+[6 rows x 8 columns]

@@ -1,0 +1,248 @@
+[13:46:40] Meetingroom_gsmcmc prepare
+wrote configs/T1_Meetingroom_gsmcmc.yaml
+wrote configs/align_Meetingroom_gsmcmc.yaml
+PREPARED Meetingroom_gsmcmc: 1,000,000 Gaussians at step 30,000, cameras identical to the official run
+[13:46:41] Meetingroom_gsmcmc align
+Inria images: 371   T&T log poses: 371
+first/last Inria names: 000001.jpg / 000371.jpg
+
+[1] camera-centre similarity (errors in laser-scan metres)
+  N cameras = 371; scale Inria->scan = 1.430337
+  centre error: RMS 0.01025  median 0.00802  max 0.02429  (trajectory diagonal 17.031)
+  orientation error (deg): median 0.0551  max 0.2220
+
+  cameras with orientation error > 90 deg: 0
+
+loading laser scan data/tnt/meetingroom/Meetingroom.ply ...
+  scan points: 44,452,218 total, 44,437,563 inside official crop
+
+[2] Inria sparse points -> scan (inside crop: 114,136 of 123,353)
+  NN distance (m): p50 0.0218  p90 0.1225  p99 0.7804
+  within  1 x tau (0.010 m):  25.84%
+  within  2 x tau (0.020 m):  47.09%
+  within  5 x tau (0.050 m):  75.78%
+  within 10 x tau (0.100 m):  87.77%
+
+[2b] diagnostic rigid ICP (max corr 0.100 m, 50 iters) — NOT applied
+  rotation 0.2476 deg, shift at crop centre 0.0100 m
+  RMS over correspondences: 0.0332 -> 0.0316 m
+  NN distance after ICP (m): p50 0.0186  p90 0.1217  p99 0.7820
+
+wrote out/alignment/Meetingroom_gsmcmc_to_gt.txt
+[[ 0.014947 -0.057982  1.429083 12.191978]
+ [-1.423997  0.132976  0.020289  3.556365]
+ [-0.133682 -1.422961 -0.056335 -5.290942]
+ [ 0.        0.        0.        1.      ]]
+[13:48:29] Meetingroom_gsmcmc label
+transform against the official run Meetingroom: largest difference 0
+L1 tau 0.38642 x scale 1.430337 -> tau_scan 0.553 m; camera-centre RMS 0.01025 m, limit 0.05530 m
+  v1 rule, all 371 cameras: RMS 0.01025 m, limit 0.05530 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.01025 m -> PASS; excluded []
+wrote configs/L2_Meetingroom_gsmcmc.yaml
+[13:48:30] Meetingroom_gsmcmc features
+loaded 1,000,000 Gaussians
+40 of 324 training views (978x546 px), 123,353 reference points
+computing 3D covariances...
+median reference spacing = 0.01932 scene units; tau = 20.0 x spacing = 0.38642
+
+wrote out/features/Meetingroom_gsmcmc.parquet  (1,000,000 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                   count      mean       std        min       25%       50%       75%       max
+gaussian_id        1e+06     5e+05 2.887e+05          0   2.5e+05     5e+05   7.5e+05     1e+06
+x                  1e+06   -0.6985     37.02 -1.775e+04    -1.891   -0.2487     1.154 1.517e+04
+y                  1e+06 -0.007182     41.42 -3.866e+04   -0.7298   0.07508    0.7089      3789
+z                  1e+06   -0.5591      28.1 -1.195e+04    -2.312    0.3911     2.482 1.996e+04
+opacity            1e+06     0.126    0.1935  2.167e-07    0.0233   0.05717    0.1315         1
+scale_max          1e+06   0.06608    0.3761  3.199e-08   0.01285   0.02559   0.05648     49.15
+scale_min          1e+06  0.002276   0.01644  1.871e-10 6.881e-05 0.0004877   0.00198        13
+volume             1e+06  0.006114     4.781  1.407e-23 4.068e-09 5.171e-08 5.388e-07      4758
+anisotropy         1e+06 2.616e+06 7.896e+07      1.008     13.28     50.54     329.6  1.89e+10
+planarity          1e+06    0.3304    0.2548  8.228e-08    0.1221    0.2657    0.4914         1
+sh_dc_norm         1e+06     2.391     1.219   0.008822     1.548     2.485      3.09     15.27
+knn_mean           1e+06    0.3572     50.77  6.117e-05  0.009254   0.01759   0.03307 4.236e+04
+knn_max            1e+06    0.4333     52.82  8.003e-05   0.01321    0.0245   0.04509 4.279e+04
+isolation          1e+06     20.31      2887   0.003478    0.5262         1     1.881 2.409e+06
+view_count         1e+06     14.98     3.483          0        13        15        18        32
+view_frac          1e+06    0.3745   0.08707          0     0.325     0.375      0.45       0.8
+cov_sum            1e+06      7329 1.543e+05          0     16.68     61.84     263.9 1.655e+07
+cov_max            1e+06      1432 1.983e+04          0     2.796     11.99     59.04  5.34e+05
+radius_max_px      1e+06     41.29     266.3          0     9.408     17.82     37.13 7.967e+04
+contrib_ratio      1e+06     3.259     1.869          0     1.982     2.746     3.994     21.88
+dist_to_reference  1e+06    0.7667     60.47  0.0001854   0.01501   0.02963   0.07043  4.41e+04
+unsupported        1e+06   0.03582    0.1858          0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 1,000,000
+  PASS  scale_min > 0        violations: 0 / 1,000,000
+  PASS  scale_max > 0        violations: 0 / 1,000,000
+  PASS  view_frac in [0,1]   violations: 0 / 1,000,000
+  PASS  all values finite    violations: 0 / 1,000,000
+
+notable but in range:
+       1,163 / 1,000,000  (0.12%)  view_count == 0 (seen by no sampled view)
+           0 / 1,000,000  (0.00%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+      67,560 / 1,000,000  (6.76%)  scale_min < 1e-6 scene units
+      83,427 / 1,000,000  (8.34%)  anisotropy > 1e4
+
+unsupported (weak floater label): 35,820 of 1,000,000 = 3.58%
+[13:48:38] Meetingroom_gsmcmc extra
+1,000,000 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 0
+wrote out/features/Meetingroom_gsmcmc_extra.parquet (1,000,000 rows)
+                     count   mean    std      min   25%    50%    75%       max
+mean_depth       9.988e+05  6.904  37.21    2.861 4.127  5.274  6.459 1.904e+04
+max_parallax_deg     1e+06  119.1  45.24        0 85.67  128.6  158.4       180
+angular_spread   9.988e+05 0.3041 0.2385 -8.1e-08 0.109 0.2114 0.5378    0.9313
+contrib_F1       9.988e+05  0.219 0.1092  0.03226 0.144 0.1933 0.2646         1
+contrib_F2       9.988e+05  1.546 0.3316        1 1.315  1.477  1.706      7.11
+sh_rest_ratio        1e+06      0      0        0     0      0      0         0
+unseen (NaN depth/spread/F1/F2): 1,163
+[13:48:54] Meetingroom_gsmcmc scan_label
+Gaussians N = 1,000,000; scan points inside crop = 44,437,563
+inside crop (labelled): 902,018 (90.20%); outside (label missing): 97,982
+tau = 0.553 m
+unsupported_scan = 1: 3,743 of 902,018 (0.41%)
+dist_to_scan_m, in crop: p5 0.0025  p25 0.0075  p50 0.0162  p75 0.0341  p95 0.1141  p99 0.2976
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0     1
+L1 unsupported                   
+0                    896777  1365
+1                      1498  2378
+agreement 99.68%; of L2 positives, L1 also flags 63.53%; of L1 positives, L2 also flags 61.35%
+
+wrote out/features/Meetingroom_gsmcmc_L2_label.parquet  sha256 f4c2e8f56d902b84c008097678fca0a9a464677b26e3a0cd5934c818b89bc2df
+laser positives: 3,743 of 902,018 in the scope; at least 100 needed
+[13:49:31] Meetingroom_gsmcmc protocol_v1
+[Meetingroom_gsmcmc] N = 1,000,000; L1 unsupported = 35,820 (3.58%)
+
+[T3] init points 123,353; median init spacing 0.019321; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    343,032 (34.30%)  unsupported = 0 (0.00%)
+  far-init  N =    656,968 (65.70%)  unsupported = 35,820 (5.45%)
+
+scope: seen by >= 1 of 40 views = 998,837; excluded unseen = 1,163 (of which L1+ 1,163)
+
+[strata] 10 equal-count bins of mean camera depth; used 2 (min 1000 per class)
+ stratum  depth_lo   depth_hi     N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    2.8612     3.8001 99884     75  99809 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       2    3.8001     4.0059 99884     48  99836 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       3    4.0059     4.2425 99883     57  99826 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       4    4.2425     4.7023 99884    536  99348 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       5    4.7023     5.2744 99883    610  99273 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       6    5.2744     5.9206 99884    656  99228 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       7    5.9206     6.2754 99884    359  99525 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       8    6.2754     6.8614 99883    830  99053 False            NaN        NaN        NaN      NaN               NaN            NaN         NaN         NaN
+       9    6.8614     8.3031 99884   2038  97846  True         0.6565     0.5304     0.9270   0.4806            0.5417         0.5000      0.7122      0.5292
+      10    8.3031 19038.7060 99884  29448  70436  True         0.4832     0.6497     0.9165   0.4382            0.8363         0.5000      0.6429      0.3006
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos  n_neg  n_pos_far  n_far  suspicious
+   contrib_ratio        high      0.2192            0.5698        0.2171            2                 1       0.4832       0.6565  34657 964180      34657 655805       False
+       view_frac         low      0.7448            0.5900        0.7057            2                 0       0.5304       0.6497  34657 964180      34657 655805       False
+       isolation        high      0.9679            0.9217        0.9535            2                 0       0.9165       0.9270  34657 964180      34657 655805       False
+         opacity         low      0.4460            0.4594        0.4518            2                 2       0.4382       0.4806  34657 964180      34657 655805       False
+max_parallax_deg         low      0.9502            0.6890        0.9356            2                 0       0.5417       0.8363  34657 964180      34657 655805       False
+   sh_rest_ratio        high      0.5000            0.5000        0.5000            2                 0       0.5000       0.5000  34657 964180      34657 655805       False
+      contrib_F1        high      0.3976            0.6776        0.3621            2                 0       0.6429       0.7122  34657 964180      34657 655805       False
+      contrib_F2        high      0.1598            0.4149        0.1864            2                 1       0.3006       0.5292  34657 964180      34657 655805       False
+sh_rest_ratio removed: the gsplat export has no f_rest
+[13:49:33] Meetingroom_gsmcmc baselines
+[Meetingroom_gsmcmc] 1,000,000 Gaussians, 40 evidence views
+  splataudit pass 1: 8,563,057 edges, 80 s
+  splataudit pass 2: 73 s
+splataudit_confidence: 155 s; zero-confidence (d < 4) = 36.83%
+wrote out/features/Meetingroom_gsmcmc_paper_baselines.parquet
+                       count    mean    std  ...     50%     75%       max
+splataudit_confidence  1e+06  0.1084  0.188  ...       0  0.1546    0.9655
+splataudit_n_cover     1e+06   8.563  8.975  ...       6      12        99
+splataudit_n_mutual    1e+06   1.859  3.793  ...       0       2        96
+refine_view_weight     1e+06 0.04305 0.0792  ... 0.01651 0.04345     1.341
+knn_mean_k4            1e+06  0.3052  49.33  ... 0.01277   0.025   4.2e+04
+knn_mean_k16           1e+06   0.421  52.27  ... 0.02389 0.04374 4.267e+04
+
+[6 rows x 8 columns]
+[13:52:11] Meetingroom_gsmcmc paper_v1
+[Meetingroom_gsmcmc] N = 1,000,000; unseen excluded = 1,163; median COLMAP spacing = 0.019321
+  [L1] N = 998,837, pos = 34,657; strata used 2/10; 26,116 blocks of side 0.3864
+    view_frac                pooled 0.7448 [0.7225, 0.7650]   within 0.5900 [0.5613, 0.6120]
+    isolation                pooled 0.9679 [0.9631, 0.9727]   within 0.9217 [0.9063, 0.9360]
+    contrib_ratio            pooled 0.2192 [0.2074, 0.2320]   within 0.5698 [0.5505, 0.5881]
+    anisotropy               pooled 0.7458 [0.7380, 0.7542]   within 0.6530 [0.6310, 0.6708]
+    max_parallax_deg         pooled 0.9502 [0.9435, 0.9560]   within 0.6890 [0.6549, 0.7175]
+    opacity                  pooled 0.4460 [0.4411, 0.4530]   within 0.4594 [0.4476, 0.4734]
+    volume                   pooled 0.5403 [0.5282, 0.5515]   within 0.6305 [0.6137, 0.6511]
+    scale_max                pooled 0.9445 [0.9393, 0.9487]   within 0.8985 [0.8850, 0.9078]
+    splataudit_confidence    pooled 0.6361 [0.6290, 0.6433]   within 0.5602 [0.5446, 0.5746]
+    refine_view_weight       pooled 0.7375 [0.7296, 0.7456]   within 0.5703 [0.5496, 0.5888]
+    tidi_isolation_k16       pooled 0.9831 [0.9799, 0.9858]   within 0.9471 [0.9341, 0.9581]   !! >0.98
+    mean_depth               pooled 0.9436 [0.9364, 0.9498]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 902,007, pos = 3,732; strata used 5/5; 6,137 blocks of side 0.3864
+    view_frac                pooled 0.6218 [0.5887, 0.6468]   within 0.4888 [0.4608, 0.5211]
+    isolation                pooled 0.9770 [0.9664, 0.9856]   within 0.9787 [0.9700, 0.9867]   !! >0.98
+    contrib_ratio            pooled 0.5781 [0.5535, 0.6037]   within 0.6176 [0.5881, 0.6444]
+    anisotropy               pooled 0.5931 [0.5651, 0.6160]   within 0.5999 [0.5704, 0.6287]
+    max_parallax_deg         pooled 0.7880 [0.7619, 0.8083]   within 0.7628 [0.7348, 0.7932]
+    opacity                  pooled 0.4932 [0.4730, 0.5098]   within 0.4578 [0.4360, 0.4783]
+    volume                   pooled 0.7678 [0.7487, 0.7922]   within 0.8022 [0.7797, 0.8229]
+    scale_max                pooled 0.9498 [0.9422, 0.9564]   within 0.9562 [0.9505, 0.9621]   !! >0.98
+    splataudit_confidence    pooled 0.6134 [0.5852, 0.6358]   within 0.6309 [0.6063, 0.6497]
+    refine_view_weight       pooled 0.5164 [0.4953, 0.5324]   within 0.4646 [0.4457, 0.4852]
+    tidi_isolation_k16       pooled 0.9895 [0.9833, 0.9942]   within 0.9903 [0.9851, 0.9948]   !! >0.98
+    mean_depth               pooled 0.7121 [0.6821, 0.7327]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9854 [0.9805, 0.9894]   within 0.9854 [0.9812, 0.9889]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L1/tidi_isolation_k16, L2_raw/isolation, L2_raw/scale_max, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.420
+            isolation         -0.420          1.000
+        contrib_ratio          0.438         -0.105
+           anisotropy         -0.006          0.028
+     max_parallax_deg          0.673         -0.581
+              opacity          0.025          0.085
+               volume         -0.138          0.438
+            scale_max         -0.238          0.673
+splataudit_confidence          0.097         -0.201
+   refine_view_weight          0.117         -0.090
+   tidi_isolation_k16         -0.447          0.985
+           mean_depth         -0.613          0.529
+    dist_to_reference         -0.311          0.762
+wrote out/reports/paper_v1/Meetingroom_gsmcmc_*.csv
+[13:54:20] Meetingroom_gsmcmc checks
+[Meetingroom_gsmcmc] scope N = 902,007; laser points 44,452,218; tau_scan 0.553 m = 0.3866 model units
+[Meetingroom_gsmcmc] scope N = 902,007; scan 44,452,218 points (44,437,563 in crop); tau_scan 0.553 m = 0.3866 model units; nearest-point check PASS
+[Meetingroom_gsmcmc] band_1_2: tau_scan 0.553 m
+  [band_1_2] N = 900,589, pos = 2,314; strata used 5/5; 5,368 blocks of side 0.3864
+    isolation                pooled 0.9733 [0.9603, 0.9865]   within 0.9774 [0.9689, 0.9873]   !! >0.98
+    tidi_isolation_k16       pooled 0.9858 [0.9783, 0.9927]   within 0.9867 [0.9804, 0.9933]   !! >0.98
+    volume                   pooled 0.8011 [0.7766, 0.8278]   within 0.8296 [0.7976, 0.8557]
+    view_frac                pooled 0.5656 [0.5295, 0.6074]   within 0.4524 [0.4183, 0.4938]
+    splataudit_confidence    pooled 0.6035 [0.5756, 0.6312]   within 0.6304 [0.6095, 0.6513]
+    refine_view_weight       pooled 0.5219 [0.4978, 0.5420]   within 0.4867 [0.4671, 0.5132]
+[Meetingroom_gsmcmc] band_2_5: tau_scan 0.553 m
+  [band_2_5] N = 899,482, pos = 1,207; strata used 3/5; 5,272 blocks of side 0.3864
+    isolation                pooled 0.9800 [0.9645, 0.9933]   within 0.9683 [0.9414, 0.9906]   !! >0.98
+    tidi_isolation_k16       pooled 0.9948 [0.9898, 0.9984]   within 0.9922 [0.9858, 0.9976]   !! >0.98
+    volume                   pooled 0.7054 [0.6693, 0.7379]   within 0.6608 [0.6219, 0.7000]
+    view_frac                pooled 0.6845 [0.6462, 0.7192]   within 0.6116 [0.5635, 0.6531]
+    splataudit_confidence    pooled 0.6283 [0.5864, 0.6584]   within 0.6285 [0.6004, 0.6542]
+    refine_view_weight       pooled 0.4922 [0.4484, 0.5348]   within 0.4669 [0.4306, 0.5034]
+[Meetingroom_gsmcmc] band_5_inf: tau_scan 0.553 m
+  [band_5_inf] N = 898,486, pos = 211; strata used 1/5; 4,817 blocks of side 0.3864
+    isolation                pooled 0.9999 [0.9997, 1.0000]   within 0.9998 [0.9995, 1.0000]   !! >0.98
+    tidi_isolation_k16       pooled 1.0000 [1.0000, 1.0000]   within 1.0000 [1.0000, 1.0000]   !! >0.98
+    volume                   pooled 0.7598 [0.7017, 0.8093]   within 0.7347 [0.6699, 0.7961]
+    view_frac                pooled 0.8799 [0.8406, 0.9122]   within 0.8660 [0.8137, 0.9070]
+    splataudit_confidence    pooled 0.6360 [0.5879, 0.6710]   within 0.5865 [0.5315, 0.6320]
+    refine_view_weight       pooled 0.5942 [0.5462, 0.6470]   within 0.5417 [0.4869, 0.5975]
+[Meetingroom_gsmcmc] boundary: tau_scan 0.553 m
+  [boundary] N = 8,714, pos = 2,314; strata used 5/5; 2,790 blocks of side 0.3864
+    isolation                pooled 0.6847 [0.6275, 0.7348]   within 0.6893 [0.6424, 0.7356]
+    tidi_isolation_k16       pooled 0.7261 [0.6616, 0.7833]   within 0.7325 [0.6852, 0.7846]
+    volume                   pooled 0.5473 [0.5199, 0.5755]   within 0.5515 [0.5237, 0.5803]
+    view_frac                pooled 0.5043 [0.4697, 0.5450]   within 0.4947 [0.4560, 0.5395]
+    splataudit_confidence    pooled 0.5069 [0.4764, 0.5345]   within 0.5056 [0.4819, 0.5335]
+    refine_view_weight       pooled 0.5055 [0.4857, 0.5326]   within 0.5102 [0.4924, 0.5381]
+CHECKS_DONE Meetingroom_gsmcmc
+PART_DONE Meetingroom_gsmcmc laser=1

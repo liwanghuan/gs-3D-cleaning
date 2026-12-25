@@ -1,0 +1,12 @@
+2,297,651 Gaussians, 39 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_electro_extra.parquet (2,297,651 rows)
+                     count    mean    std        min     25%     50%     75%    max
+mean_depth       2.297e+06   9.785   8.08      1.108   4.066    7.34    13.3  103.9
+max_parallax_deg 2.298e+06   36.52  34.41          0   10.79   20.82   63.11  179.9
+angular_spread   2.297e+06 0.05417 0.1065 -1.268e-07 0.00266 0.01005 0.07449 0.9038
+contrib_F1       2.297e+06  0.3145  0.225    0.08333  0.1812  0.2372  0.3431      1
+contrib_F2       2.297e+06   1.304 0.2811          1   1.109   1.243   1.417  5.846
+sh_rest_ratio    2.298e+06  0.3315 0.7248          0 0.09104  0.1669  0.3271  127.9
+unseen (NaN depth/spread/F1/F2): 417

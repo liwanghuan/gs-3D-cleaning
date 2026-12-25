@@ -1,0 +1,16 @@
+{
+ "name": "Courthouse_gsdefault",
+ "heldout_30000": {
+  "psnr": 21.063249588012695,
+  "ssim": 0.760671854019165,
+  "lpips": 0.30546921491622925
+ },
+ "part": "gsdefault",
+ "scene": "Courthouse",
+ "n_gaussians": 1061304,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 1.039,
+ "laser_positives": 14080,
+ "laser_scope": 740923
+}

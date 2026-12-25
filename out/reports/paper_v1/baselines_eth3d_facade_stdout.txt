@@ -1,0 +1,14 @@
+[eth3d_facade] 5,262,984 Gaussians, 40 evidence views
+  splataudit pass 1: 41,592,743 edges, 1098 s
+  splataudit pass 2: 860 s
+splataudit_confidence: 1962 s; zero-confidence (d < 4) = 47.52%
+wrote out/features/eth3d_facade_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%   max
+splataudit_confidence 5.263e+06 0.07827  0.1769  ...       0       0 0.982
+splataudit_n_cover    5.263e+06   7.903   15.32  ...       4       9   684
+splataudit_n_mutual   5.263e+06   1.998   9.367  ...       0       1   652
+refine_view_weight    5.263e+06 0.03145 0.09123  ... 0.00308 0.01697  2.13
+knn_mean_k4           5.263e+06 0.04058  0.1016  ... 0.02572 0.04441 109.6
+knn_mean_k16          5.263e+06 0.06962   0.185  ... 0.04596 0.07524 136.2
+
+[6 rows x 8 columns]

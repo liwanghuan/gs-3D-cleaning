@@ -1,0 +1,21 @@
+part,statement,holds_on,testable,verdict,fails_on,not_testable
+sub40,P1 isolation > 0.5,4,4,holds,,Ignatius_sub40
+sub40,P1 tidi_isolation_k16 > 0.5,4,4,holds,,Ignatius_sub40
+sub40,P1 volume > 0.5,4,4,holds,,Ignatius_sub40
+sub40,P2 isolation beats splataudit_confidence,4,4,holds,,Ignatius_sub40
+sub40,P2 isolation beats refine_view_weight,4,4,holds,,Ignatius_sub40
+eth3d,P1 isolation > 0.5,12,13,fails,eth3d_electro,
+eth3d,P1 tidi_isolation_k16 > 0.5,12,13,fails,eth3d_electro,
+eth3d,P1 volume > 0.5,11,13,fails,"eth3d_electro, eth3d_office",
+eth3d,P2 isolation beats splataudit_confidence,11,13,fails,"eth3d_electro, eth3d_meadow",
+eth3d,P2 isolation beats refine_view_weight,10,13,fails,"eth3d_electro, eth3d_facade, eth3d_meadow",
+gsdefault,P1 isolation > 0.5,5,5,holds,,
+gsdefault,P1 tidi_isolation_k16 > 0.5,5,5,holds,,
+gsdefault,P1 volume > 0.5,5,5,holds,,
+gsdefault,P2 isolation beats splataudit_confidence,4,5,fails,Meetingroom_gsdefault,
+gsdefault,P2 isolation beats refine_view_weight,4,5,fails,Meetingroom_gsdefault,
+gsmcmc,P1 isolation > 0.5,5,5,holds,,
+gsmcmc,P1 tidi_isolation_k16 > 0.5,5,5,holds,,
+gsmcmc,P1 volume > 0.5,5,5,holds,,
+gsmcmc,P2 isolation beats splataudit_confidence,5,5,holds,,
+gsmcmc,P2 isolation beats refine_view_weight,5,5,holds,,

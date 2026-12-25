@@ -1,0 +1,17 @@
+{
+ "scale": 1.280940148751754,
+ "rms_m": 0.0036758146620143157,
+ "max_m": 0.016307044308473975,
+ "n_cameras": 251,
+ "max_orientation_deg": 0.3388707751497843,
+ "icp_shift_m": 0.010091857292865124,
+ "exclude_orientation_deg": 90,
+ "excluded_cameras": [],
+ "all_cameras": {
+  "n": 251,
+  "scale": 1.280940148751754,
+  "rms_m": 0.0036758146620143157,
+  "max_m": 0.016307044308473975,
+  "max_orientation_deg": 0.3388707751497843
+ }
+}

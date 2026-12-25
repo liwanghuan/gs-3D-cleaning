@@ -1,0 +1,11 @@
+{
+ "name": "Ignatius_sub40",
+ "part": "sub40",
+ "scene": "Ignatius",
+ "n_gaussians": 2204694,
+ "n_images": 40,
+ "laser_label": "yes",
+ "tau_scan_m": 0.417,
+ "laser_positives": 170,
+ "laser_scope": 142846
+}

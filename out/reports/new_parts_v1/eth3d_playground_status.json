@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_playground",
+ "n_train": 33,
+ "n_test": 5,
+ "n_cameras": 5,
+ "principal_point_offset_px": [
+  1.105,
+  1.599
+ ],
+ "scan_points": 26727791,
+ "part": "eth3d",
+ "scene": "playground",
+ "n_gaussians": 3414598,
+ "n_images": 38,
+ "laser_label": "yes",
+ "tau_scan_m": 1.0,
+ "frame_check_median_m": 0.01537731224895691,
+ "frame_check": "PASS",
+ "laser_positives": 303195,
+ "laser_scope": 3310662
+}

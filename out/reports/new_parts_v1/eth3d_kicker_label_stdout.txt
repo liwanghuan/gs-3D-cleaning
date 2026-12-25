@@ -1,0 +1,2 @@
+tau_scan 0.379 m; sparse points to scan (m), N = 15,897: p25 0.0026  p50 0.0065  p75 0.0271  p90 0.1351; limit for the median 0.0379 -> PASS
+wrote configs/L2_eth3d_kicker.yaml

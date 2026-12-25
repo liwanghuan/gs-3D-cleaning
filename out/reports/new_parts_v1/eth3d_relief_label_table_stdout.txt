@@ -1,0 +1,14 @@
+Gaussians N = 956,859; scan points inside crop = 52,798,733
+inside crop (labelled): 940,376 (98.28%); outside (label missing): 16,483
+tau = 0.297 m
+unsupported_scan = 1: 86,696 of 940,376 (9.22%)
+dist_to_scan_m, in crop: p5 0.0017  p25 0.0075  p50 0.0188  p75 0.0625  p95 0.5913  p99 1.5112
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    753311   3257
+1                    100369  83439
+agreement 88.98%; of L2 positives, L1 also flags 96.24%; of L1 positives, L2 also flags 45.39%
+
+wrote out/features/eth3d_relief_L2_label.parquet  sha256 0076d92f7fe1d1e90ab06079ba720956b2c3083ba22885cc6a36c921d9a8eaf4

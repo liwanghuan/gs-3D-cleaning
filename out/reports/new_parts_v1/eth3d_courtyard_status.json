@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_courtyard",
+ "n_train": 33,
+ "n_test": 5,
+ "n_cameras": 4,
+ "principal_point_offset_px": [
+  2.793,
+  -0.312
+ ],
+ "scan_points": 37795990,
+ "part": "eth3d",
+ "scene": "courtyard",
+ "n_gaussians": 3632414,
+ "n_images": 38,
+ "laser_label": "yes",
+ "tau_scan_m": 1.206,
+ "frame_check_median_m": 0.01444294169933015,
+ "frame_check": "PASS",
+ "laser_positives": 97987,
+ "laser_scope": 3563061
+}

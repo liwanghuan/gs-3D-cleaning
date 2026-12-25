@@ -1,0 +1,16 @@
+{
+ "name": "Barn_gsdefault",
+ "heldout_30000": {
+  "psnr": 28.707515716552734,
+  "ssim": 0.8824788928031921,
+  "lpips": 0.13340730965137482
+ },
+ "part": "gsdefault",
+ "scene": "Barn",
+ "n_gaussians": 1475866,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.63,
+ "laser_positives": 1934,
+ "laser_scope": 880170
+}

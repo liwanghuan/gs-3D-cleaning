@@ -1,0 +1,11 @@
+{
+ "name": "Barn_sub40",
+ "part": "sub40",
+ "scene": "Barn",
+ "n_gaussians": 738493,
+ "n_images": 40,
+ "laser_label": "yes",
+ "tau_scan_m": 0.63,
+ "laser_positives": 2552,
+ "laser_scope": 478001
+}

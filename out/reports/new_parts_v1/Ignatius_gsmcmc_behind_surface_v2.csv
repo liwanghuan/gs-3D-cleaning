@@ -1,0 +1,4 @@
+scene,group,n,n_with_valid_view,share_no_valid_view,median_valid_views,share_behind_majority,share_in_front_majority,share_at_surface_majority,share_hole_majority,method_control
+Ignatius_gsmcmc,well_observed,109,108,0.009174311926605505,8.0,0.8240740740740741,0.0,0.0,0.08333333333333333,pass
+Ignatius_gsmcmc,poorly_observed,99,81,0.18181818181818182,6.0,0.08641975308641975,0.0,0.0,0.8395061728395061,pass
+Ignatius_gsmcmc,negatives,155049,155049,0.0,24.0,0.0016833388154712382,0.0,0.9934343336622616,0.004005185457500532,pass

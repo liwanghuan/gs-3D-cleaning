@@ -1,0 +1,5 @@
+wrote configs/T1_eth3d_relief.yaml
+  scan1.ply: 25,989,360 points
+  scan2.ply: 26,809,373 points
+wrote configs/align_eth3d_relief.yaml
+PREPARED eth3d_relief: 27 training images, 1 camera(s), largest principal-point offset from the image centre +2.35, -1.30 px at the training size; scan 52,798,733 points

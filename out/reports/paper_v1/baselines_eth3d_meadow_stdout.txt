@@ -1,0 +1,14 @@
+[eth3d_meadow] 1,988,380 Gaussians, 13 evidence views
+  splataudit pass 1: 3,922,758 edges, 115 s
+  splataudit pass 2: 128 s
+splataudit_confidence: 244 s; zero-confidence (d < 4) = 83.46%
+wrote out/features/eth3d_meadow_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 1.988e+06 0.03081  0.1237  ...       0       0 0.9733
+splataudit_n_cover    1.988e+06   1.973   4.307  ...       1       2    112
+splataudit_n_mutual   1.988e+06  0.4857   2.504  ...       0       0    108
+refine_view_weight    1.988e+06  0.0637   0.144  ...  0.0131 0.04854  2.212
+knn_mean_k4           1.988e+06 0.02846 0.06101  ... 0.01668 0.03029  16.36
+knn_mean_k16          1.988e+06 0.04721  0.1075  ... 0.02812 0.04902  17.82
+
+[6 rows x 8 columns]

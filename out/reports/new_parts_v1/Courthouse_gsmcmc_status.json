@@ -1,0 +1,16 @@
+{
+ "name": "Courthouse_gsmcmc",
+ "heldout_30000": {
+  "psnr": 23.188796997070312,
+  "ssim": 0.8153146505355835,
+  "lpips": 0.21423594653606415
+ },
+ "part": "gsmcmc",
+ "scene": "Courthouse",
+ "n_gaussians": 1000000,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 1.039,
+ "laser_positives": 31140,
+ "laser_scope": 713499
+}

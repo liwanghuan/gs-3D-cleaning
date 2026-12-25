@@ -1,0 +1,12 @@
+467,337 Gaussians, 12 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/eth3d_pipes_extra.parquet (467,337 rows)
+                     count    mean    std        min     25%     50%     75%    max
+mean_depth       4.671e+05   2.431  1.368     0.6515   1.858   2.232   2.606   29.8
+max_parallax_deg 4.673e+05   44.92  33.91          0   27.06   39.52   48.35  179.8
+angular_spread   4.671e+05 0.07513 0.1399 -1.328e-07 0.01663 0.03317 0.04853 0.9448
+contrib_F1       4.671e+05  0.4013 0.1856     0.1133  0.2524  0.3595  0.5103      1
+contrib_F2       4.671e+05   1.244 0.2301          1   1.069   1.172   1.356  3.727
+sh_rest_ratio    4.673e+05  0.3348 0.5485          0 0.09921  0.1938  0.3795  37.61
+unseen (NaN depth/spread/F1/F2): 225

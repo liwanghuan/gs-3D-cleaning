@@ -1,0 +1,2 @@
+tau_scan 1.206 m; sparse points to scan (m), N = 33,487: p25 0.0064  p50 0.0144  p75 0.0400  p90 0.1487; limit for the median 0.1206 -> PASS
+wrote configs/L2_eth3d_courtyard.yaml

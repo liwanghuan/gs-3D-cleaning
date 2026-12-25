@@ -1,0 +1,14 @@
+[Truck_gsmcmc] 1,000,000 Gaussians, 40 evidence views
+  splataudit pass 1: 4,936,341 edges, 63 s
+  splataudit pass 2: 62 s
+splataudit_confidence: 125 s; zero-confidence (d < 4) = 50.86%
+wrote out/features/Truck_gsmcmc_paper_baselines.parquet
+                       count    mean     std  ...      50%     75%       max
+splataudit_confidence  1e+06 0.05882  0.1474  ...        0       0    0.9575
+splataudit_n_cover     1e+06   4.936   5.287  ...        3       7        63
+splataudit_n_mutual    1e+06  0.7509   1.872  ...        0       1        49
+refine_view_weight     1e+06 0.02438 0.05164  ... 0.008475 0.02292     1.345
+knn_mean_k4            1e+06  0.2416   34.71  ...  0.01553 0.04649 2.152e+04
+knn_mean_k16           1e+06  0.3499   40.25  ...  0.02824  0.1026 2.258e+04
+
+[6 rows x 8 columns]

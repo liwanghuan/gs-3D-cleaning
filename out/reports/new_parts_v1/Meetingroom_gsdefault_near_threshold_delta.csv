@@ -1,0 +1,29 @@
+scene,subset,kind,a,b,delta,ci_lo,ci_hi,verdict
+Meetingroom_gsdefault,band_1_2,within_depth,isolation,splataudit_confidence,0.03587103782857837,-0.019105460063412988,0.1862883980052541,no difference
+Meetingroom_gsdefault,band_1_2,pooled,isolation,splataudit_confidence,0.018084790212164914,-0.08329169820025938,0.18891730315984234,no difference
+Meetingroom_gsdefault,band_1_2,within_depth,isolation,refine_view_weight,0.013740299264530353,-0.06351635055842547,0.2672041877235021,no difference
+Meetingroom_gsdefault,band_1_2,pooled,isolation,refine_view_weight,-0.020040212043564654,-0.18749008535462192,0.2691951905793916,no difference
+Meetingroom_gsdefault,band_1_2,within_depth,tidi_isolation_k16,splataudit_confidence,0.037319829977242924,-0.021874234931760377,0.19623172057532326,no difference
+Meetingroom_gsdefault,band_1_2,pooled,tidi_isolation_k16,splataudit_confidence,0.017104213053084405,-0.0918356086977263,0.20080088646374886,no difference
+Meetingroom_gsdefault,band_1_2,within_depth,tidi_isolation_k16,refine_view_weight,0.01518909141319491,-0.0658001343417968,0.2766156318276546,no difference
+Meetingroom_gsdefault,band_1_2,pooled,tidi_isolation_k16,refine_view_weight,-0.021020789202645163,-0.19630644395575048,0.27986235517659297,no difference
+Meetingroom_gsdefault,band_2_5,within_depth,isolation,splataudit_confidence,0.20967971167143706,0.19563259716865317,0.22696645853136097,a beats b
+Meetingroom_gsdefault,band_2_5,pooled,isolation,splataudit_confidence,0.1840404130567922,0.17123959492817842,0.20061842401796107,a beats b
+Meetingroom_gsdefault,band_2_5,within_depth,isolation,refine_view_weight,0.42740455204977634,0.40587159167528397,0.45299736742615465,a beats b
+Meetingroom_gsdefault,band_2_5,pooled,isolation,refine_view_weight,0.36229089599469455,0.33169326837537666,0.3917153159516518,a beats b
+Meetingroom_gsdefault,band_2_5,within_depth,tidi_isolation_k16,splataudit_confidence,0.21587228473215692,0.20364409674629644,0.2313847490324209,a beats b
+Meetingroom_gsdefault,band_2_5,pooled,tidi_isolation_k16,splataudit_confidence,0.19079867092963565,0.1783366614971118,0.20495675194999596,a beats b
+Meetingroom_gsdefault,band_2_5,within_depth,tidi_isolation_k16,refine_view_weight,0.4335971251104962,0.4149996931615676,0.45741023350176396,a beats b
+Meetingroom_gsdefault,band_2_5,pooled,tidi_isolation_k16,refine_view_weight,0.369049153867538,0.34061468817317,0.39813018099858277,a beats b
+Meetingroom_gsdefault,band_5_inf,pooled,isolation,splataudit_confidence,0.16370846204629153,0.15778355050171514,0.1689282175504583,a beats b
+Meetingroom_gsdefault,band_5_inf,pooled,isolation,refine_view_weight,0.6509056942089175,0.5932540382442041,0.6990102459151181,a beats b
+Meetingroom_gsdefault,band_5_inf,pooled,tidi_isolation_k16,splataudit_confidence,0.16372108423388076,0.1577979063786611,0.16894085809459922,a beats b
+Meetingroom_gsdefault,band_5_inf,pooled,tidi_isolation_k16,refine_view_weight,0.6509183163965067,0.5932719024112107,0.6990279238514527,a beats b
+Meetingroom_gsdefault,boundary,within_depth,isolation,splataudit_confidence,-0.08839389190760766,-0.1431127550598289,-0.012997767106473703,b beats a
+Meetingroom_gsdefault,boundary,pooled,isolation,splataudit_confidence,-0.06573362027432789,-0.12981934669056028,0.028361791801653324,no difference
+Meetingroom_gsdefault,boundary,within_depth,isolation,refine_view_weight,-0.28254698464012556,-0.37226794455653267,-0.07655416967764729,b beats a
+Meetingroom_gsdefault,boundary,pooled,isolation,refine_view_weight,-0.25658442998396647,-0.38059799936717303,-0.03501317217250354,b beats a
+Meetingroom_gsdefault,boundary,within_depth,tidi_isolation_k16,splataudit_confidence,-0.08198226844265888,-0.14142561531435205,0.0003558411257704707,no difference
+Meetingroom_gsdefault,boundary,pooled,tidi_isolation_k16,splataudit_confidence,-0.060098151839243275,-0.12636589592780326,0.04159962556802656,no difference
+Meetingroom_gsdefault,boundary,within_depth,tidi_isolation_k16,refine_view_weight,-0.2761353611751768,-0.36825488460314904,-0.06063115822671959,b beats a
+Meetingroom_gsdefault,boundary,pooled,tidi_isolation_k16,refine_view_weight,-0.25094896154888185,-0.37866435675268073,-0.017246052926105822,b beats a

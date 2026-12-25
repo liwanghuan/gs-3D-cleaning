@@ -1,0 +1,11 @@
+{
+ "name": "Courthouse_sub40",
+ "part": "sub40",
+ "scene": "Courthouse",
+ "n_gaussians": 696685,
+ "n_images": 40,
+ "laser_label": "yes",
+ "tau_scan_m": 1.039,
+ "laser_positives": 19545,
+ "laser_scope": 432590
+}

@@ -1,0 +1,212 @@
+[18:52:42] Courthouse_sub40 prepare
+wrote configs/T1_Courthouse_sub40.yaml
+wrote configs/align_Courthouse_sub40.yaml
+PREPARED Courthouse_sub40: 40 images, poses equal to the full model
+[18:52:43] Courthouse_sub40 label
+wrote configs/L2_Courthouse_sub40.yaml
+[18:52:43] Courthouse_sub40 features
+loaded 696,685 Gaussians
+40 of 40 training views (978x545 px), 21,894 reference points
+computing 3D covariances...
+median reference spacing = 0.00994 scene units; tau = 20.0 x spacing = 0.19883
+
+wrote out/features/Courthouse_sub40.parquet  (696,685 rows, 22 cols)
+columns: gaussian_id, x, y, z, opacity, scale_max, scale_min, volume, anisotropy, planarity, sh_dc_norm, knn_mean, knn_max, isolation, view_count, view_frac, cov_sum, cov_max, radius_max_px, contrib_ratio, dist_to_reference, unsupported
+                      count      mean       std       min       25%       50%       75%       max
+gaussian_id       6.967e+05 3.483e+05 2.011e+05         0 1.742e+05 3.483e+05 5.225e+05 6.967e+05
+x                 6.967e+05   -0.1977     2.095    -13.87    -1.593   -0.2274     1.079     18.05
+y                 6.967e+05   -0.3212     1.635     -17.2   -0.8495   -0.4527   -0.1368     15.34
+z                 6.967e+05      0.22     2.425    -29.65   -0.8661   -0.2652    0.8925     20.94
+opacity           6.967e+05    0.4871    0.4065   0.00092   0.07281    0.3917    0.9837         1
+scale_max         6.967e+05   0.02622    0.0337 2.092e-05  0.008794   0.01855   0.03354     2.437
+scale_min         6.967e+05  0.001049  0.003858  8.87e-09 0.0001055 0.0003609 0.0009996    0.5089
+volume            6.967e+05 1.009e-05 0.0006606 5.618e-16 1.247e-09 1.036e-08 7.044e-08    0.2591
+anisotropy        6.967e+05       573 2.729e+04     1.001     15.67     47.12     161.1  1.05e+07
+planarity         6.967e+05    0.2215    0.2392 1.482e-06   0.04244    0.1249    0.3251         1
+sh_dc_norm        6.967e+05     1.676     1.089  0.004292    0.7863     1.536     2.442     21.01
+knn_mean          6.967e+05   0.01775    0.0391 0.0001574    0.0067   0.01075   0.01793     4.963
+knn_max           6.967e+05   0.02339   0.05971 0.0002774  0.008904   0.01408    0.0232     12.08
+isolation         6.967e+05     1.651     3.637   0.01464    0.6231         1     1.667     461.5
+view_count        6.967e+05     23.65      8.27         0        18        26        30        40
+view_frac         6.967e+05    0.5913    0.2067         0      0.45      0.65      0.75         1
+cov_sum           6.967e+05      3437 6.904e+04         0     91.48     386.3      1314 1.158e+07
+cov_max           6.967e+05     816.8 1.137e+04         0     13.81     62.87     236.9  5.33e+05
+radius_max_px     6.967e+05     43.94     80.71         0     12.41     26.65     51.68 1.957e+04
+contrib_ratio     6.967e+05     4.315     2.678         0     2.543     3.595     5.276     29.42
+dist_to_reference 6.967e+05    0.2956      1.29 0.0001325   0.02135   0.04651     0.138      13.6
+unsupported       6.967e+05    0.1859     0.389         0         0         0         0         1
+
+range checks (nothing clipped):
+  PASS  opacity in [0,1]     violations: 0 / 696,685
+  PASS  scale_min > 0        violations: 0 / 696,685
+  PASS  scale_max > 0        violations: 0 / 696,685
+  PASS  view_frac in [0,1]   violations: 0 / 696,685
+  PASS  all values finite    violations: 0 / 696,685
+
+notable but in range:
+          23 / 696,685  (0.00%)  view_count == 0 (seen by no sampled view)
+          71 / 696,685  (0.01%)  opacity == 1.0 exactly (float32 sigmoid saturation)
+         906 / 696,685  (0.13%)  scale_min < 1e-6 scene units
+       2,935 / 696,685  (0.42%)  anisotropy > 1e4
+
+unsupported (weak floater label): 129,527 of 696,685 = 18.59%
+[18:52:51] Courthouse_sub40 extra
+696,685 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/Courthouse_sub40_extra.parquet (696,685 rows)
+                     count   mean    std        min    25%    50%    75%   max
+mean_depth       6.967e+05  4.348  2.137      2.677  3.515  3.887  4.527  28.8
+max_parallax_deg 6.967e+05  158.7  28.31          0  153.7  165.6  174.1   180
+angular_spread   6.967e+05 0.5502 0.1924 -1.157e-07 0.4216 0.5751 0.6873 0.985
+contrib_F1       6.967e+05 0.2196 0.1749    0.03074 0.1048 0.1611 0.2648     1
+contrib_F2       6.967e+05  2.062 0.5224          1  1.685  2.012  2.359  5.67
+sh_rest_ratio    6.967e+05  0.462 0.7721          0 0.1368 0.2526 0.5057 88.38
+unseen (NaN depth/spread/F1/F2): 23
+[18:53:11] Courthouse_sub40 scan_label
+Gaussians N = 696,685; scan points inside crop = 59,140,796
+inside crop (labelled): 432,590 (62.09%); outside (label missing): 264,095
+tau = 1.039 m
+unsupported_scan = 1: 19,545 of 432,590 (4.52%)
+dist_to_scan_m, in crop: p5 0.0070  p25 0.0358  p50 0.0997  p75 0.2513  p95 0.9591  p99 9.2861
+
+L1 vs L2 inside the crop (counts):
+L2 unsupported_scan       0      1
+L1 unsupported                    
+0                    409874   7523
+1                      3171  12022
+agreement 97.53%; of L2 positives, L1 also flags 61.51%; of L1 positives, L2 also flags 79.13%
+
+wrote out/features/Courthouse_sub40_L2_label.parquet  sha256 27435c56d81fb3539314a84577a96021559c8d9c259f91e878afdf25f0183cb4
+laser positives: 19,545 of 432,590 in the scope; at least 100 needed
+[18:54:17] Courthouse_sub40 protocol_v1
+[Courthouse_sub40] N = 696,685; L1 unsupported = 129,527 (18.59%)
+
+[T3] init points 21,894; median init spacing 0.0099416; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =     58,899 ( 8.45%)  unsupported = 0 (0.00%)
+  far-init  N =    637,786 (91.55%)  unsupported = 129,527 (20.31%)
+
+scope: seen by >= 1 of 40 views = 696,662; excluded unseen = 23 (of which L1+ 23)
+
+[strata] 10 equal-count bins of mean camera depth; used 10 (min 1000 per class)
+ stratum  depth_lo  depth_hi     N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    2.6773    3.2559 69667   3176  66491  True         0.6939     0.8769     0.6183   0.5279            0.4984         0.4937      0.8039      0.3979
+       2    3.2559    3.4406 69666   2127  67539  True         0.5368     0.7939     0.5451   0.5045            0.3713         0.3567      0.6253      0.4446
+       3    3.4406    3.5821 69666   3320  66346  True         0.6611     0.7434     0.3783   0.5984            0.4365         0.3882      0.7214      0.5106
+       4    3.5821    3.7211 69666   2791  66875  True         0.5151     0.7216     0.5600   0.5040            0.4314         0.4580      0.5969      0.3528
+       5    3.7211    3.8868 69666   5150  64516  True         0.4054     0.8934     0.7605   0.3995            0.4750         0.5360      0.7191      0.2282
+       6    3.8868    4.0651 69666   9588  60078  True         0.4238     0.8524     0.6327   0.4392            0.5189         0.3964      0.7292      0.5192
+       7    4.0651    4.3425 69666  11482  58184  True         0.5333     0.7760     0.6129   0.4396            0.6108         0.3394      0.7150      0.4929
+       8    4.3425    4.7513 69666  17831  51835  True         0.3399     0.8582     0.5943   0.4710            0.7638         0.3760      0.6155      0.5579
+       9    4.7513    5.2523 69666  30311  39355  True         0.4511     0.8816     0.4550   0.5033            0.5788         0.3601      0.7433      0.6633
+      10    5.2523   28.8000 69667  43728  25939  True         0.2016     0.8839     0.7152   0.5283            0.8316         0.3803      0.7100      0.2830
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos  n_neg  n_pos_far  n_far  suspicious
+   contrib_ratio        high      0.3935            0.4762        0.3797           10                 5       0.2016       0.6939 129504 567158     129504 637763       False
+       view_frac         low      0.8887            0.8281        0.8838           10                 0       0.7216       0.8934 129504 567158     129504 637763       False
+       isolation        high      0.6609            0.5872        0.6436           10                 2       0.3783       0.7605 129504 567158     129504 637763       False
+         opacity         low      0.4527            0.4916        0.4554           10                 4       0.3995       0.5984 129504 567158     129504 637763       False
+max_parallax_deg         low      0.6849            0.5517        0.6945           10                 5       0.3713       0.8316 129504 567158     129504 637763       False
+   sh_rest_ratio        high      0.3708            0.4085        0.3713           10                 9       0.3394       0.5360 129504 567158     129504 637763       False
+      contrib_F1        high      0.7621            0.6980        0.7477           10                 0       0.5969       0.8039 129504 567158     129504 637763       False
+      contrib_F2        high      0.3216            0.4450        0.3352           10                 6       0.2282       0.6633 129504 567158     129504 637763       False
+[18:54:21] Courthouse_sub40 baselines
+[Courthouse_sub40] 696,685 Gaussians, 40 evidence views
+  splataudit pass 1: 4,716,960 edges, 68 s
+  splataudit pass 2: 69 s
+splataudit_confidence: 137 s; zero-confidence (d < 4) = 55.73%
+wrote out/features/Courthouse_sub40_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 6.967e+05 0.07002  0.1603  ...       0       0 0.9795
+splataudit_n_cover    6.967e+05   6.771   13.28  ...       3       7    230
+splataudit_n_mutual   6.967e+05   1.612   6.188  ...       0       1    213
+refine_view_weight    6.967e+05  0.2011  0.2313  ...  0.1219  0.2822  1.652
+knn_mean_k4           6.967e+05 0.01414 0.03146  ... 0.00852 0.01443  4.845
+knn_mean_k16          6.967e+05 0.02292  0.0532  ... 0.01386 0.02276  8.059
+
+[6 rows x 8 columns]
+[18:56:40] Courthouse_sub40 paper_v1
+[Courthouse_sub40] N = 696,685; unseen excluded = 23; median COLMAP spacing = 0.0099416
+  [L1] N = 696,662, pos = 129,504; strata used 10/10; 11,779 blocks of side 0.1988
+    view_frac                pooled 0.8887 [0.8714, 0.9019]   within 0.8281 [0.8062, 0.8495]
+    isolation                pooled 0.6609 [0.6358, 0.6902]   within 0.5872 [0.5468, 0.6609]
+    contrib_ratio            pooled 0.3935 [0.3692, 0.4162]   within 0.4762 [0.4532, 0.5121]
+    anisotropy               pooled 0.4374 [0.4216, 0.4550]   within 0.4853 [0.4649, 0.5037]
+    max_parallax_deg         pooled 0.6849 [0.6581, 0.7181]   within 0.5517 [0.5196, 0.5844]
+    opacity                  pooled 0.4527 [0.4406, 0.4633]   within 0.4916 [0.4582, 0.5135]
+    volume                   pooled 0.6321 [0.6136, 0.6497]   within 0.5902 [0.5712, 0.6269]
+    scale_max                pooled 0.5866 [0.5637, 0.6122]   within 0.5826 [0.5623, 0.6092]
+    splataudit_confidence    pooled 0.5016 [0.4886, 0.5172]   within 0.4922 [0.4711, 0.5237]
+    refine_view_weight       pooled 0.4189 [0.4044, 0.4332]   within 0.4305 [0.3986, 0.4522]
+    tidi_isolation_k16       pooled 0.6824 [0.6560, 0.7132]   within 0.6018 [0.5584, 0.6796]
+    mean_depth               pooled 0.8209 [0.7988, 0.8448]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 432,588, pos = 19,543; strata used 5/5; 3,092 blocks of side 0.1988
+    view_frac                pooled 0.6699 [0.6338, 0.7066]   within 0.6360 [0.5980, 0.6664]
+    isolation                pooled 0.8029 [0.7785, 0.8289]   within 0.8128 [0.7911, 0.8379]
+    contrib_ratio            pooled 0.4886 [0.4526, 0.5253]   within 0.5220 [0.4921, 0.5522]
+    anisotropy               pooled 0.4819 [0.4643, 0.5007]   within 0.4878 [0.4707, 0.5052]
+    max_parallax_deg         pooled 0.4527 [0.4151, 0.4923]   within 0.3916 [0.3589, 0.4320]
+    opacity                  pooled 0.3898 [0.3753, 0.4037]   within 0.4048 [0.3877, 0.4217]
+    volume                   pooled 0.6847 [0.6672, 0.7046]   within 0.6846 [0.6671, 0.7065]
+    scale_max                pooled 0.6746 [0.6506, 0.6969]   within 0.6807 [0.6553, 0.7051]
+    splataudit_confidence    pooled 0.5673 [0.5531, 0.5832]   within 0.5707 [0.5575, 0.5837]
+    refine_view_weight       pooled 0.4341 [0.4169, 0.4526]   within 0.4397 [0.4221, 0.4589]
+    tidi_isolation_k16       pooled 0.8227 [0.7966, 0.8490]   within 0.8328 [0.8113, 0.8585]
+    mean_depth               pooled 0.5842 [0.5455, 0.6158]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9634 [0.9411, 0.9811]   within 0.9566 [0.9343, 0.9778]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.100
+            isolation         -0.100          1.000
+        contrib_ratio          0.046          0.073
+           anisotropy          0.182         -0.111
+     max_parallax_deg         -0.128         -0.103
+              opacity         -0.058          0.253
+               volume         -0.039          0.361
+            scale_max          0.140          0.217
+splataudit_confidence          0.005         -0.361
+   refine_view_weight         -0.285          0.170
+   tidi_isolation_k16         -0.124          0.987
+           mean_depth         -0.550          0.189
+    dist_to_reference         -0.555          0.391
+wrote out/reports/paper_v1/Courthouse_sub40_*.csv
+[18:57:53] Courthouse_sub40 checks
+[Courthouse_sub40] scope N = 432,588; laser points 59,142,190; tau_scan 1.039 m = 0.1092 model units
+[Courthouse_sub40] scope N = 432,588; scan 59,142,190 points (59,140,796 in crop); tau_scan 1.039 m = 0.1092 model units; nearest-point check PASS
+[Courthouse_sub40] band_1_2: tau_scan 1.039 m
+  [band_1_2] N = 422,134, pos = 9,089; strata used 5/5; 1,995 blocks of side 0.1988
+    isolation                pooled 0.8192 [0.7714, 0.8550]   within 0.8253 [0.7762, 0.8709]
+    tidi_isolation_k16       pooled 0.8360 [0.7860, 0.8713]   within 0.8420 [0.7920, 0.8874]
+    volume                   pooled 0.6803 [0.6539, 0.7103]   within 0.6847 [0.6567, 0.7180]
+    view_frac                pooled 0.5516 [0.5072, 0.5912]   within 0.5281 [0.4788, 0.5634]
+    splataudit_confidence    pooled 0.5692 [0.5420, 0.5884]   within 0.5659 [0.5419, 0.5884]
+    refine_view_weight       pooled 0.4319 [0.4070, 0.4612]   within 0.4433 [0.4180, 0.4715]
+[Courthouse_sub40] band_2_5: tau_scan 1.039 m
+  [band_2_5] N = 417,797, pos = 4,752; strata used 5/5; 2,331 blocks of side 0.1988
+    isolation                pooled 0.7972 [0.7544, 0.8488]   within 0.8078 [0.7713, 0.8583]
+    tidi_isolation_k16       pooled 0.8150 [0.7704, 0.8657]   within 0.8264 [0.7879, 0.8754]
+    volume                   pooled 0.7156 [0.6762, 0.7652]   within 0.7322 [0.6879, 0.7821]
+    view_frac                pooled 0.6157 [0.5437, 0.6794]   within 0.5927 [0.4958, 0.6627]
+    splataudit_confidence    pooled 0.5649 [0.5479, 0.5820]   within 0.5595 [0.5418, 0.5798]
+    refine_view_weight       pooled 0.3932 [0.3667, 0.4212]   within 0.3954 [0.3666, 0.4230]
+[Courthouse_sub40] band_5_inf: tau_scan 1.039 m
+  [band_5_inf] N = 418,747, pos = 5,702; strata used 4/5; 2,217 blocks of side 0.1988
+    isolation                pooled 0.7815 [0.7460, 0.8182]   within 0.8052 [0.7731, 0.8456]
+    tidi_isolation_k16       pooled 0.8079 [0.7706, 0.8446]   within 0.8364 [0.8032, 0.8742]
+    volume                   pooled 0.6659 [0.6279, 0.7061]   within 0.7100 [0.6785, 0.7562]
+    view_frac                pooled 0.9036 [0.8657, 0.9282]   within 0.8612 [0.8054, 0.8961]
+    splataudit_confidence    pooled 0.5663 [0.5389, 0.5930]   within 0.5700 [0.5412, 0.5958]
+    refine_view_weight       pooled 0.4716 [0.4445, 0.4957]   within 0.4940 [0.4708, 0.5187]
+[Courthouse_sub40] boundary: tau_scan 1.039 m
+  [boundary] N = 38,681, pos = 9,089; strata used 5/5; 1,831 blocks of side 0.1988
+    isolation                pooled 0.5935 [0.5429, 0.6385]   within 0.5982 [0.5536, 0.6509]
+    tidi_isolation_k16       pooled 0.6072 [0.5527, 0.6552]   within 0.6124 [0.5653, 0.6684]
+    volume                   pooled 0.5752 [0.5475, 0.6045]   within 0.5764 [0.5534, 0.6043]
+    view_frac                pooled 0.4836 [0.4456, 0.5222]   within 0.4817 [0.4399, 0.5206]
+    splataudit_confidence    pooled 0.4994 [0.4770, 0.5195]   within 0.4984 [0.4791, 0.5182]
+    refine_view_weight       pooled 0.4744 [0.4523, 0.4947]   within 0.4786 [0.4555, 0.4994]
+CHECKS_DONE Courthouse_sub40
+PART_DONE Courthouse_sub40 laser=1

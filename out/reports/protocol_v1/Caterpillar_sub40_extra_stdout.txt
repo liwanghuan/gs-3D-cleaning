@@ -1,0 +1,12 @@
+830,345 Gaussians, 40 views
+seeing set identical to T1 view_count: yes
+SH rest coefficients read: 45
+wrote out/features/Caterpillar_sub40_extra.parquet (830,345 rows)
+                     count   mean    std        min      25%    50%    75%   max
+mean_depth       8.303e+05  15.48  16.23      3.333    3.797  5.746  27.45 280.6
+max_parallax_deg 8.303e+05   92.4  75.35          0    10.02  135.7  167.8   180
+angular_spread   8.303e+05 0.3219 0.3382 -1.351e-07 0.001583 0.1934 0.6698 0.997
+contrib_F1       8.303e+05 0.1489 0.1416      0.025  0.08541 0.1217  0.158     1
+contrib_F2       8.303e+05  1.464 0.3495          1    1.151  1.426  1.703 5.526
+sh_rest_ratio    8.303e+05 0.4377 0.6504          0   0.1446 0.2697 0.5036  53.8
+unseen (NaN depth/spread/F1/F2): 80

@@ -1,0 +1,11 @@
+{
+ "name": "Meetingroom_sub40",
+ "part": "sub40",
+ "scene": "Meetingroom",
+ "n_gaussians": 902396,
+ "n_images": 40,
+ "laser_label": "yes",
+ "tau_scan_m": 0.553,
+ "laser_positives": 31186,
+ "laser_scope": 865039
+}

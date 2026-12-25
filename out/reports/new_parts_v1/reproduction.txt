@@ -1,0 +1,7 @@
+paper_v1 AUC: 25 rows; largest difference 3.42e-07, counts 0 (relative)
+paper_v1 pairs: 220 rows; largest difference 3.42e-07, counts 0 (relative)
+near_threshold_auc: 24 rows; largest difference 3.42e-08, counts 0 (relative)
+near_threshold_delta: 32 rows; largest difference 1.17e-08, counts 0 (relative)
+behind_surface: 3 rows; largest difference 0, counts 0 (relative)
+behind_surface_v2: 3 rows; largest difference 0, counts 0 (relative)
+REPRODUCTION_OK Barn

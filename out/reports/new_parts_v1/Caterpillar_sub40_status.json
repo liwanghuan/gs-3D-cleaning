@@ -1,0 +1,11 @@
+{
+ "name": "Caterpillar_sub40",
+ "part": "sub40",
+ "scene": "Caterpillar",
+ "n_gaussians": 830345,
+ "n_images": 40,
+ "laser_label": "yes",
+ "tau_scan_m": 0.476,
+ "laser_positives": 9306,
+ "laser_scope": 292888
+}

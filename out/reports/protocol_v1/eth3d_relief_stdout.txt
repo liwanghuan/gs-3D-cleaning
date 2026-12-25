@@ -1,0 +1,31 @@
+[eth3d_relief] N = 956,859; L1 unsupported = 200,231 (20.93%)
+
+[T3] init points 26,516; median init spacing 0.01483; max |d_init - d_ref| = 0 (0 => init cloud == reference)
+  near-init N =    116,034 (12.13%)  unsupported = 0 (0.00%)
+  far-init  N =    840,825 (87.87%)  unsupported = 200,231 (23.81%)
+
+scope: seen by >= 1 of 27 views = 956,745; excluded unseen = 114 (of which L1+ 114)
+
+[strata] 10 equal-count bins of mean camera depth; used 10 (min 1000 per class)
+ stratum  depth_lo  depth_hi     N  n_pos  n_neg  used  contrib_ratio  view_frac  isolation  opacity  max_parallax_deg  sh_rest_ratio  contrib_F1  contrib_F2
+       1    1.1849    2.6999 95675  22012  73663  True         0.5812     0.6141     0.5566   0.6069            0.5548         0.4937      0.6847      0.4561
+       2    2.6999    2.9714 95674  12211  83463  True         0.2759     0.8669     0.4918   0.5613            0.8611         0.3507      0.8795      0.1846
+       3    2.9714    3.2089 95675   5663  90012  True         0.1746     0.9264     0.4769   0.6089            0.9418         0.3737      0.9167      0.1551
+       4    3.2089    3.4021 95674   3084  92590  True         0.2775     0.8735     0.5671   0.5543            0.8232         0.4771      0.8414      0.2603
+       5    3.4021    3.5567 95674   1410  94264  True         0.3177     0.8483     0.7056   0.5198            0.7313         0.5565      0.8305      0.3485
+       6    3.5567    3.7772 95675   2289  93386  True         0.3172     0.9015     0.7385   0.5494            0.9102         0.6669      0.8920      0.3296
+       7    3.7772    4.1166 95674   4630  91044  True         0.2506     0.8965     0.7961   0.5371            0.8900         0.6235      0.8204      0.3118
+       8    4.1166    4.8592 95675  15322  80353  True         0.2408     0.8086     0.7363   0.4785            0.7707         0.6225      0.7431      0.3065
+       9    4.8592   10.1286 95674  57921  37753  True         0.4107     0.6570     0.6425   0.5051            0.6662         0.5594      0.6489      0.3867
+      10   10.1286   31.7673 95675  75575  20100  True         0.4520     0.7406     0.6821   0.4574            0.7441         0.4730      0.7234      0.3306
+
+[AUC] against L1 `unsupported` (seen only)
+         feature artefact_if  auc_pooled  auc_within_depth  auc_far_init  strata_used  strata_below_0_5  stratum_min  stratum_max  n_pos  n_neg  n_pos_far  n_far  suspicious
+   contrib_ratio        high      0.2185            0.3298        0.2297           10                 9       0.1746       0.5812 200117 756628     200117 840711       False
+       view_frac         low      0.8644            0.8133        0.8449           10                 0       0.6141       0.9264 200117 756628     200117 840711       False
+       isolation        high      0.7806            0.6393        0.7643           10                 2       0.4769       0.7961 200117 756628     200117 840711       False
+         opacity         low      0.5140            0.5379        0.5131           10                 2       0.4574       0.6089 200117 756628     200117 840711       False
+max_parallax_deg         low      0.8964            0.7893        0.8839           10                 0       0.5548       0.9418 200117 756628     200117 840711       False
+   sh_rest_ratio        high      0.4157            0.5197        0.4194           10                 5       0.3507       0.6669 200117 756628     200117 840711       False
+      contrib_F1        high      0.8055            0.7980        0.7813           10                 0       0.6489       0.9167 200117 756628     200117 840711       False
+      contrib_F2        high      0.1693            0.3070        0.1794           10                10       0.1551       0.4561 200117 756628     200117 840711       False

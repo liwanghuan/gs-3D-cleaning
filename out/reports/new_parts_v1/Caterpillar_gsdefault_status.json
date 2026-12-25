@@ -1,0 +1,16 @@
+{
+ "name": "Caterpillar_gsdefault",
+ "heldout_30000": {
+  "psnr": 23.638957977294922,
+  "ssim": 0.8226830363273621,
+  "lpips": 0.15003708004951477
+ },
+ "part": "gsdefault",
+ "scene": "Caterpillar",
+ "n_gaussians": 1967440,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.476,
+ "laser_positives": 30567,
+ "laser_scope": 630139
+}

@@ -1,0 +1,46 @@
+[Barn_gsdefault] N = 1,475,866; unseen excluded = 219; median COLMAP spacing = 0.0076381
+  [L1] N = 1,475,647, pos = 97,482; strata used 4/10; 59,664 blocks of side 0.1528
+    view_frac                pooled 0.8794 [0.8712, 0.8873]   within 0.6084 [0.5933, 0.6202]
+    isolation                pooled 0.8705 [0.8635, 0.8771]   within 0.7689 [0.7580, 0.7810]
+    contrib_ratio            pooled 0.1553 [0.1480, 0.1632]   within 0.5096 [0.4996, 0.5242]
+    anisotropy               pooled 0.5033 [0.4970, 0.5090]   within 0.6648 [0.6549, 0.6732]
+    max_parallax_deg         pooled 0.9152 [0.9086, 0.9211]   within 0.6863 [0.6718, 0.6968]
+    opacity                  pooled 0.4053 [0.3973, 0.4126]   within 0.3404 [0.3295, 0.3495]
+    volume                   pooled 0.7288 [0.7215, 0.7381]   within 0.5287 [0.5167, 0.5401]
+    scale_max                pooled 0.7732 [0.7662, 0.7813]   within 0.6930 [0.6828, 0.7047]
+    splataudit_confidence    pooled 0.6126 [0.6054, 0.6194]   within 0.6258 [0.6192, 0.6343]
+    refine_view_weight       pooled 0.6219 [0.6149, 0.6286]   within 0.4562 [0.4456, 0.4641]
+    tidi_isolation_k16       pooled 0.8988 [0.8919, 0.9053]   within 0.7914 [0.7811, 0.8035]   !! >0.98
+    mean_depth               pooled 0.9127 [0.9055, 0.9186]   within nan [nan, nan]
+  reproduction check L1 (view_frac, isolation; pooled and within depth): PASS
+  [L2_raw] N = 880,165, pos = 1,929; strata used 3/5; 3,219 blocks of side 0.1528
+    view_frac                pooled 0.5001 [0.4514, 0.5378]   within 0.5261 [0.4861, 0.5704]
+    isolation                pooled 0.9569 [0.9262, 0.9842]   within 0.9678 [0.9428, 0.9880]   !! >0.98
+    contrib_ratio            pooled 0.4011 [0.3698, 0.4364]   within 0.4255 [0.3866, 0.4579]
+    anisotropy               pooled 0.6073 [0.5626, 0.6398]   within 0.6346 [0.5965, 0.6700]
+    max_parallax_deg         pooled 0.7355 [0.6987, 0.7621]   within 0.7495 [0.7129, 0.7872]   !! >0.98
+    opacity                  pooled 0.2902 [0.2613, 0.3157]   within 0.3104 [0.2695, 0.3392]
+    volume                   pooled 0.7111 [0.6714, 0.7523]   within 0.7405 [0.7096, 0.7737]
+    scale_max                pooled 0.8915 [0.8536, 0.9268]   within 0.9096 [0.8765, 0.9380]   !! >0.98
+    splataudit_confidence    pooled 0.6146 [0.5930, 0.6313]   within 0.6558 [0.6320, 0.6758]
+    refine_view_weight       pooled 0.4763 [0.4489, 0.4991]   within 0.5057 [0.4764, 0.5306]
+    tidi_isolation_k16       pooled 0.9807 [0.9587, 0.9966]   within 0.9863 [0.9696, 0.9978]   !! >0.98
+    mean_depth               pooled 0.4912 [0.4422, 0.5298]   within nan [nan, nan]
+    dist_to_reference        pooled 0.9802 [0.9758, 0.9839]   within 0.9711 [0.9650, 0.9769]   !! >0.98
+  L2_raw: first result of this scene, no earlier value to reproduce
+!! AUC above 0.98 for: L1/tidi_isolation_k16, L2_raw/isolation, L2_raw/max_parallax_deg, L2_raw/scale_max, L2_raw/tidi_isolation_k16, L2_raw/dist_to_reference -> shared-input check required
+               signal  rho_view_frac  rho_isolation
+            view_frac          1.000         -0.379
+            isolation         -0.379          1.000
+        contrib_ratio          0.596         -0.292
+           anisotropy          0.160         -0.166
+     max_parallax_deg          0.744         -0.433
+              opacity          0.039          0.266
+               volume         -0.289          0.442
+            scale_max         -0.174          0.335
+splataudit_confidence          0.036         -0.404
+   refine_view_weight          0.117          0.121
+   tidi_isolation_k16         -0.424          0.985
+           mean_depth         -0.957          0.408
+    dist_to_reference         -0.438          0.551
+wrote out/reports/paper_v1/Barn_gsdefault_*.csv

@@ -1,0 +1,14 @@
+[Meetingroom_sub40] 902,396 Gaussians, 40 evidence views
+  splataudit pass 1: 5,357,605 edges, 66 s
+  splataudit pass 2: 50 s
+splataudit_confidence: 117 s; zero-confidence (d < 4) = 59.70%
+wrote out/features/Meetingroom_sub40_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 9.024e+05 0.06423  0.1558  ...       0       0 0.9702
+splataudit_n_cover    9.024e+05   5.937    10.7  ...       2       6    199
+splataudit_n_mutual   9.024e+05   1.414    5.03  ...       0       1    137
+refine_view_weight    9.024e+05  0.1514  0.1855  ... 0.06841  0.2354  1.423
+knn_mean_k4           9.024e+05 0.02464 0.05951  ... 0.01407 0.02603  16.03
+knn_mean_k16          9.024e+05 0.04051  0.1001  ... 0.02371 0.04177  16.45
+
+[6 rows x 8 columns]

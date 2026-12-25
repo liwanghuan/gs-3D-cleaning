@@ -1,0 +1,14 @@
+[eth3d_terrace] 1,135,538 Gaussians, 20 evidence views
+  splataudit pass 1: 2,051,049 edges, 107 s
+  splataudit pass 2: 60 s
+splataudit_confidence: 167 s; zero-confidence (d < 4) = 85.53%
+wrote out/features/eth3d_terrace_paper_baselines.parquet
+                          count    mean     std  ...     50%     75%    max
+splataudit_confidence 1.136e+06   0.015 0.08462  ...       0       0 0.9806
+splataudit_n_cover    1.136e+06   1.806   4.111  ...       1       2    133
+splataudit_n_mutual   1.136e+06  0.2694   2.334  ...       0       0    115
+refine_view_weight    1.136e+06  0.1008  0.1694  ... 0.02506  0.1142  2.301
+knn_mean_k4           1.136e+06 0.02987 0.04427  ... 0.01712  0.0342  5.824
+knn_mean_k16          1.136e+06  0.0499 0.06859  ... 0.02993 0.05614  6.634
+
+[6 rows x 8 columns]

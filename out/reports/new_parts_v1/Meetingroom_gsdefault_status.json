@@ -1,0 +1,16 @@
+{
+ "name": "Meetingroom_gsdefault",
+ "heldout_30000": {
+  "psnr": 24.834028244018555,
+  "ssim": 0.8706567287445068,
+  "lpips": 0.14077651500701904
+ },
+ "part": "gsdefault",
+ "scene": "Meetingroom",
+ "n_gaussians": 2039258,
+ "n_images": null,
+ "laser_label": "yes",
+ "tau_scan_m": 0.553,
+ "laser_positives": 23879,
+ "laser_scope": 1997586
+}

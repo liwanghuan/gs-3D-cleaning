@@ -1,0 +1,5 @@
+transform against the official run Caterpillar: largest difference 0
+L1 tau 0.30391 x scale 1.566770 -> tau_scan 0.476 m; camera-centre RMS 0.00438 m, limit 0.04760 m
+  v1 rule, all 383 cameras: RMS 0.00438 m, limit 0.04760 m -> PASS
+  rule of 2026-12-20, 0 camera(s) with orientation error > 90 deg excluded: RMS 0.00438 m -> PASS; excluded []
+wrote configs/L2_Caterpillar_gsdefault.yaml

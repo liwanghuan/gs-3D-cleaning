@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_terrains",
+ "n_train": 36,
+ "n_test": 6,
+ "n_cameras": 2,
+ "principal_point_offset_px": [
+  1.647,
+  -1.856
+ ],
+ "scan_points": 47625847,
+ "part": "eth3d",
+ "scene": "terrains",
+ "n_gaussians": 1244408,
+ "n_images": 42,
+ "laser_label": "yes",
+ "tau_scan_m": 0.182,
+ "frame_check_median_m": 0.002407086693408721,
+ "frame_check": "PASS",
+ "laser_positives": 116396,
+ "laser_scope": 1227243
+}

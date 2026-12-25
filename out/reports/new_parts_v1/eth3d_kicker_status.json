@@ -1,0 +1,21 @@
+{
+ "name": "eth3d_kicker",
+ "n_train": 27,
+ "n_test": 4,
+ "n_cameras": 1,
+ "principal_point_offset_px": [
+  2.488,
+  -0.225
+ ],
+ "scan_points": 51237256,
+ "part": "eth3d",
+ "scene": "kicker",
+ "n_gaussians": 969135,
+ "n_images": 31,
+ "laser_label": "yes",
+ "tau_scan_m": 0.379,
+ "frame_check_median_m": 0.006526435459369261,
+ "frame_check": "PASS",
+ "laser_positives": 9756,
+ "laser_scope": 928552
+}
